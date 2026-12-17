@@ -153,60 +153,60 @@ export function Insights({ runs }: InsightsProps) {
       </section>
 
       <section className="panel lift-section">
-        <h3 className="lift-title">Win vs loss skew</h3>
-        <div className="lift-head">
-          <div className="lift-controls">
-            <label className="field inline-field">
-              <span>Item type</span>
-              <select
-                value={liftKind}
-                onChange={(e) => setLiftKind(e.target.value as LiftKind)}
-              >
-                <option value="cards">Cards</option>
-                <option value="relics">Relics</option>
-                <option value="elites">Elites faced</option>
-                <option value="bosses">Bosses faced</option>
-              </select>
-            </label>
-            <label className="field inline-field">
-              <span>Character</span>
-              <select
-                value={skewCharacter}
-                onChange={(e) => setSkewCharacter(e.target.value)}
-              >
-                <option value="all">All characters</option>
-                {characterOptions.map((c) => (
-                  <option key={c} value={c}>
-                    {formatCharacter(c)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field inline-field">
-              <span>Ascension</span>
-              <select
-                value={skewAscension}
-                onChange={(e) => setSkewAscension(e.target.value)}
-              >
-                <option value="all">All ascensions</option>
-                {ascensionOptions.map((a) => (
-                  <option key={a} value={String(a)}>
-                    A{a}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field inline-field">
-              <span>Min appearances</span>
-              <input
-                type="number"
-                min={1}
-                max={50}
-                value={minAppearances}
-                onChange={(e) => setMinAppearances(Number(e.target.value))}
-              />
-            </label>
+        <div className="lift-toolbar" role="group" aria-label="Skew filters">
+          <div className="lift-toolbar-title">
+            <h3>Win vs loss skew</h3>
           </div>
+          <label className="lift-field">
+            <span>Item type</span>
+            <select
+              value={liftKind}
+              onChange={(e) => setLiftKind(e.target.value as LiftKind)}
+            >
+              <option value="cards">Cards</option>
+              <option value="relics">Relics</option>
+              <option value="elites">Elites faced</option>
+              <option value="bosses">Bosses faced</option>
+            </select>
+          </label>
+          <label className="lift-field">
+            <span>Character</span>
+            <select
+              value={skewCharacter}
+              onChange={(e) => setSkewCharacter(e.target.value)}
+            >
+              <option value="all">All characters</option>
+              {characterOptions.map((c) => (
+                <option key={c} value={c}>
+                  {formatCharacter(c)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="lift-field">
+            <span>Ascension</span>
+            <select
+              value={skewAscension}
+              onChange={(e) => setSkewAscension(e.target.value)}
+            >
+              <option value="all">All ascensions</option>
+              {ascensionOptions.map((a) => (
+                <option key={a} value={String(a)}>
+                  A{a}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="lift-field lift-field--narrow">
+            <span>Min appearances</span>
+            <input
+              type="number"
+              min={1}
+              max={50}
+              value={minAppearances}
+              onChange={(e) => setMinAppearances(Number(e.target.value))}
+            />
+          </label>
         </div>
 
         {missingData && <p className="lift-warning">{missingData}</p>}
@@ -408,45 +408,73 @@ function LiftSkewGrid({
   const bothEmpty = rowCount === 0;
 
   return (
-    <div className="lift-skew-grid">
-      <div className="lift-skew-headers">
-        <div className="lift-card">
-          <h4>Shows up more in wins</h4>
-          <p className="hint">Positive Δ</p>
-        </div>
-        <div className="lift-card">
-          <h4>Shows up more in losses</h4>
-          <p className="hint">Negative Δ</p>
-        </div>
-      </div>
-
+    <div className="lift-skew-board">
       {bothEmpty ? (
-        <div className="lift-skew-empty-row">
+        <div className="lift-skew-empty">
           <p className="muted">{winEmpty}</p>
           <p className="muted">{lossEmpty}</p>
         </div>
       ) : (
         <>
-          <div className="lift-skew-colhead lift-skew-row">
-            <LiftSkewColHead />
-            <LiftSkewColHead />
+          <div className="lift-skew-row lift-skew-banners">
+            <LiftPaneBanner
+              title="Shows up more in wins"
+              hint="Positive Δ"
+              tone="win"
+            />
+            <LiftPaneBanner
+              title="Shows up more in losses"
+              hint="Negative Δ"
+              tone="loss"
+            />
+          </div>
+          <div className="lift-skew-row">
+            <div className="lift-pane">
+              <LiftSkewColHead />
+            </div>
+            <div className="lift-pane">
+              <LiftSkewColHead />
+            </div>
           </div>
           {Array.from({ length: rowCount }, (_, i) => (
             <div className="lift-skew-row" key={i}>
-              <LiftSkewSide
-                row={winRows[i]}
-                iconKind={iconKind}
-                emptyNote={i === 0 && winRows.length === 0 ? winEmpty : null}
-              />
-              <LiftSkewSide
-                row={lossRows[i]}
-                iconKind={iconKind}
-                emptyNote={i === 0 && lossRows.length === 0 ? lossEmpty : null}
-              />
+              <div className="lift-pane">
+                <LiftSkewSide
+                  row={winRows[i]}
+                  iconKind={iconKind}
+                  emptyNote={i === 0 && winRows.length === 0 ? winEmpty : null}
+                />
+              </div>
+              <div className="lift-pane">
+                <LiftSkewSide
+                  row={lossRows[i]}
+                  iconKind={iconKind}
+                  emptyNote={
+                    i === 0 && lossRows.length === 0 ? lossEmpty : null
+                  }
+                />
+              </div>
             </div>
           ))}
         </>
       )}
+    </div>
+  );
+}
+
+function LiftPaneBanner({
+  title,
+  hint,
+  tone,
+}: {
+  title: string;
+  hint: string;
+  tone: "win" | "loss";
+}) {
+  return (
+    <div className={`lift-pane lift-pane--banner lift-pane--${tone}`}>
+      <span className="lift-pane-banner-title">{title}</span>
+      <span className={`lift-pane-banner-hint ${tone}`}>{hint}</span>
     </div>
   );
 }
