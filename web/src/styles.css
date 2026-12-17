@@ -794,6 +794,26 @@ button:disabled {
   border-radius: 6px;
 }
 
+/* Table rows: inline with text, must not increase row height */
+.game-icon.row-icon {
+  width: 1.35em;
+  height: 1.35em;
+  max-width: 20px;
+  max-height: 20px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.rank-table.compact-rank.lift-rank td,
+.rank-table.compact-rank.lift-rank th {
+  padding: 0.28rem 0.35rem;
+}
+
+.rank-table.compact-rank .name-cell {
+  gap: 0.35rem;
+  line-height: 1.25;
+}
+
 .death-matrix-panel h3 {
   margin: 0 0 0.25rem;
 }

@@ -20,17 +20,16 @@ export function relicIconUrl(relicId: string): string {
 }
 
 /**
- * Colored top-bar boss portrait (44px assets from map placeholder + Godot HSV, or boss_node).
- * @param actIndex 0-based act column (0 ⇒ Act 1 file suffix `_act1`).
+ * Colored combat top-bar boss portrait (`ui/run_history/*_boss`, 44px composite).
+ * Act column does not change the art (same as in-game `NTopBarBossIcon`).
  */
 export function bossEncounterIconUrl(
   encounterId: string,
-  actIndex?: number,
+  _actIndex?: number,
 ): string | null {
   const slug = bossSlugFromEncounterId(encounterId);
   if (!slug) return null;
-  const act = actIndex != null && actIndex >= 0 ? actIndex + 1 : 1;
-  return `${assetBase}bosses/${slug}_act${act}.png`;
+  return `${assetBase}bosses/${slug}.png`;
 }
 
 export type GameIconKind = "relic" | "boss";

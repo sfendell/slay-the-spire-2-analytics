@@ -288,6 +288,7 @@ function DeathCell({
               <td className="name-cell">
                 {tier === "boss" && row.id ? (
                   <GameIcon
+                    className="game-icon row-icon"
                     src={bossEncounterIconUrl(row.id, actIndex)}
                     alt={row.label}
                   />
@@ -400,7 +401,7 @@ function LiftTable({
       {rows.length === 0 ? (
         <p className="muted">{emptyReason}</p>
       ) : (
-        <table className="rank-table">
+        <table className="rank-table compact-rank lift-rank">
           <thead>
             <tr>
               <th>Name</th>
@@ -415,6 +416,7 @@ function LiftTable({
                 <td className="name-cell">
                   {iconKind ? (
                     <GameIcon
+                      className="game-icon row-icon"
                       src={iconUrlForGameId(row.id, iconKind)}
                       alt={row.label}
                     />

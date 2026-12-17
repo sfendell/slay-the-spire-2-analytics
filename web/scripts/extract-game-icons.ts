@@ -1,6 +1,6 @@
 /**
  * Extract relic + top-bar boss icons from STS2 .pck into public/assets/.
- * Boss portraits: map placeholders (white) + Godot HSV tint per act; boss_node PNGs for 3 bosses.
+ * Boss portraits: ui/run_history/{encounter}_boss + outline (same as combat top bar).
  *
  *   STS2_GAME_PATH="…" npm run extract-icons
  */
@@ -16,30 +16,18 @@ import {
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openPck } from "godot-pck-reader";
-import {
-  ACT_TOP_BAR_HSV,
-  BOSS_ENCOUNTER_SLUG,
-  BOSS_NODE_ONLY,
-} from "../shared/bossTopBar";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
 const ctexTool = join(repoRoot, "scripts/bcdec/ctex2png");
 const ctexSrc = join(repoRoot, "scripts/bcdec/ctex2png.c");
-const hsvTint = join(repoRoot, "scripts/godot_hsv_tint.py");
-
 const DEFAULT_MAC_PCK =
   join(
     process.env.HOME ?? "",
     "Library/Application Support/Steam/steamapps/common/Slay the Spire 2/SlayTheSpire2.app/Contents/Resources/Slay the Spire 2.pck",
   );
 
-const BOSS_NODE_IMPORT: Record<string, string> = {
-  ceremonial_beast: "animations/map/ceremonial_beast_boss/boss_node_ceremonial_beast.png.import",
-  queen: "animations/map/queen_boss/boss_node_false_queen.png.import",
-  the_insatiable:
-    "animations/map/the_insatiable_boss/boss_node_the_insatiable.png.import",
-};
+const compositeTopBar = join(repoRoot, "scripts/composite_top_bar_boss.py");
 
 function resolvePckPath(): string {
   if (process.env.STS2_PCK_PATH) return resolve(process.env.STS2_PCK_PATH);
@@ -122,33 +110,14 @@ async function ctexToPng(
   );
 }
 
-function resizeTopBarIcon(src: string, dest: string): void {
-  execFileSync(
-    python(),
-    [
-      "-c",
-      `from PIL import Image
-src, dest = __import__('sys').argv[1:3]
-im = Image.open(src).convert("RGBA")
-w, h = im.size
-side = min(w, h)
-left = (w - side) // 2
-top = (h - side) // 2
-im = im.crop((left, top, left + side, top + side))
-im = im.resize((44, 44), Image.Resampling.LANCZOS)
-im.save(dest)`,
-      src,
-      dest,
-    ],
-    { stdio: "pipe" },
-  );
-}
-
-function tintTopBar(src: string, dest: string, h: number, s: number, v: number): void {
-  execFileSync(python(), [hsvTint, src, dest, String(h), String(s), String(v)], {
+function compositeRunHistoryBoss(
+  fill: string,
+  outline: string,
+  dest: string,
+): void {
+  execFileSync(python(), [compositeTopBar, fill, outline, dest], {
     stdio: "pipe",
   });
-  resizeTopBarIcon(dest, dest);
 }
 
 async function main(): Promise<void> {
@@ -186,52 +155,44 @@ async function main(): Promise<void> {
     else relicFail += 1;
   }
 
-  const placeholderWhite = new Map<string, string>();
+  let bossOk = 0;
+  let bossFail = 0;
 
   for (const entry of pck.getEntries()) {
     const path = entry.getPath();
     const m = path.match(
-      /^images\/map\/placeholder\/([a-z0-9_]+)_boss_icon\.png\.import$/,
+      /^images\/ui\/run_history\/([a-z0-9_]+_boss)\.png\.import$/,
     );
     if (!m) continue;
-    const slug = m[1];
+    const slug = m[1]!;
+    const outlineImportPath = `images/ui/run_history/${slug}_outline.png.import`;
+    const outlineImp = pck.getEntryByPath(outlineImportPath);
+    if (!outlineImp) {
+      bossFail += 1;
+      console.warn(`Missing outline for ${slug}`);
+      continue;
+    }
     const importText = (await entry.getContent()).toString("utf8");
     const ctexPath = parseImportCtexPath(importText);
-    if (!ctexPath) continue;
-    const rawOut = join(tmpDir, `${slug}_raw.png`);
-    if (!(await ctexToPng(pck, ctexPath, rawOut, tmpDir))) continue;
-    placeholderWhite.set(slug, rawOut);
-  }
-
-  for (const slug of Object.values(BOSS_ENCOUNTER_SLUG)) {
-    if (BOSS_NODE_ONLY.has(slug)) continue;
-    const raw = placeholderWhite.get(slug);
-    if (!raw) {
-      console.warn(`Missing placeholder icon for ${slug}`);
+    const outlineText = (await outlineImp.getContent()).toString("utf8");
+    const outlineCtex = parseImportCtexPath(outlineText);
+    if (!ctexPath || !outlineCtex) {
+      bossFail += 1;
       continue;
     }
-    for (let act = 0; act < ACT_TOP_BAR_HSV.length; act++) {
-      const { h, s, v } = ACT_TOP_BAR_HSV[act]!;
-      const out = join(bossDir, `${slug}_act${act + 1}.png`);
-      tintTopBar(raw, out, h, s, v);
-    }
-  }
-
-  for (const [slug, importPath] of Object.entries(BOSS_NODE_IMPORT)) {
-    const imp = pck.getEntryByPath(importPath);
-    if (!imp) {
-      console.warn(`Missing boss node import for ${slug}`);
+    const fillRaw = join(tmpDir, `${slug}_fill.png`);
+    const outlineRaw = join(tmpDir, `${slug}_outline.png`);
+    if (!(await ctexToPng(pck, ctexPath, fillRaw, tmpDir))) {
+      bossFail += 1;
       continue;
     }
-    const importText = (await imp.getContent()).toString("utf8");
-    const ctexPath = parseImportCtexPath(importText);
-    if (!ctexPath) continue;
-    const rawOut = join(tmpDir, `${slug}_node.png`);
-    if (!(await ctexToPng(pck, ctexPath, rawOut, tmpDir))) continue;
-    for (let act = 1; act <= 3; act++) {
-      const out = join(bossDir, `${slug}_act${act}.png`);
-      resizeTopBarIcon(rawOut, out);
+    if (!(await ctexToPng(pck, outlineCtex, outlineRaw, tmpDir))) {
+      bossFail += 1;
+      continue;
     }
+    const out = join(bossDir, `${slug}.png`);
+    compositeRunHistoryBoss(fillRaw, outlineRaw, out);
+    bossOk += 1;
   }
 
   await pck.close();
@@ -239,7 +200,7 @@ async function main(): Promise<void> {
 
   console.log(`Relics: ${relicOk} ok, ${relicFail} failed → public/assets/relics/`);
   console.log(
-    `Boss top-bar icons → public/assets/bosses/ (${placeholderWhite.size} placeholders, ${Object.keys(BOSS_NODE_IMPORT).length} boss nodes)`,
+    `Boss top-bar icons → public/assets/bosses/ (${bossOk} ok, ${bossFail} failed, run_history composite)`,
   );
 }
 

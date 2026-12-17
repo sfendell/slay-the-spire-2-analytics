@@ -45,4 +45,4 @@ cd web && npm run extract-icons
 # optional: STS2_GAME_PATH="/path/to/Slay the Spire 2"
 ```
 
-Requires **clang** (builds `scripts/bcdec/ctex2png` once) and **Pillow** in `../.venv-icons` (or system `python3` with Pillow) for the rare WebP payloads. Boss portraits use the in-game `*_boss_icon` art; elite/normal death rows have no per-enemy icon in the shipped assets.
+Requires **clang** (builds `scripts/bcdec/ctex2png` once) and **Pillow** in `../.venv-icons` (or system `python3` with Pillow) for WebP payloads and top-bar compositing. Boss portraits are the same `images/ui/run_history/*_boss` assets as the combat top bar (`NTopBarBossIcon`); elite/normal death rows have no per-enemy icons in the shipped data.
