@@ -1,6 +1,22 @@
-import type { RunSummary, RunsPayload } from "./types";
+import type { FacedEncounter, RunSummary, RunsPayload } from "./types";
+
+function migrateEncounters(
+  ids: string[] | undefined,
+  structured: FacedEncounter[] | undefined,
+): FacedEncounter[] {
+  if (structured?.length) return structured;
+  return (ids ?? []).map((id) => ({ id, actIndex: -1 }));
+}
 
 export function normalizeRun(run: RunSummary): RunSummary {
+  const eliteEncounters = migrateEncounters(
+    run.elitesFaced,
+    run.eliteEncounters,
+  );
+  const bossEncounters = migrateEncounters(
+    run.bossesFaced,
+    run.bossEncounters,
+  );
   return {
     ...run,
     floorsVisited: run.floorsVisited ?? 0,
@@ -8,8 +24,13 @@ export function normalizeRun(run: RunSummary): RunSummary {
     relicCount: run.relicCount ?? run.relics?.length ?? 0,
     relics: run.relics ?? [],
     deckCards: run.deckCards ?? [],
-    elitesFaced: run.elitesFaced ?? [],
-    bossesFaced: run.bossesFaced ?? [],
+    elitesFaced: run.elitesFaced ?? eliteEncounters.map((e) => e.id),
+    bossesFaced: run.bossesFaced ?? bossEncounters.map((e) => e.id),
+    eliteEncounters,
+    bossEncounters,
+    actsReached:
+      run.actsReached ?? Math.max(run.acts?.length ?? 0, 0),
+    deathActIndex: run.deathActIndex ?? null,
     badges: run.badges ?? [],
     modifiers: run.modifiers ?? [],
     acts: run.acts ?? [],
@@ -20,7 +41,7 @@ export function normalizeRun(run: RunSummary): RunSummary {
 }
 
 /** Bump when stored run shape changes so stale caches are not silently empty. */
-const RUNS_KEY = "sts2-analytics-runs-v3";
+const RUNS_KEY = "sts2-analytics-runs-v4";
 const STEAM_KEY = "sts2-analytics-steam-id";
 
 export function loadSteamId(): number | undefined {

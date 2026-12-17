@@ -12,6 +12,9 @@ web/dist/
 build/
 data/
 web/public/runs.json
+web/.icon-extract-tmp/
+.venv-icons/
+scripts/bcdec/ctex2png
 *.save
 *.run
 *.tsbuildinfo

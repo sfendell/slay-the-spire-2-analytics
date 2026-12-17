@@ -1,9 +1,16 @@
 import { useMemo, useState, type ReactNode } from "react";
+import {
+  parseEncounterItemKey,
+  runsMissingActEncounterData,
+} from "../shared/encounters";
+import { GameIcon } from "./GameIcon";
+import { bossEncounterIconUrl, iconUrlForGameId } from "./gameIcons";
 import { deckCardsForAnalytics } from "../shared/startingCards";
 import {
   computeLift,
   deathsByEncounterTier,
   defeatRuns,
+  encounterLiftKeys,
   filterRunsForSkew,
   lossRuns,
   runsWithBossData,
@@ -14,7 +21,7 @@ import {
   winRuns,
 } from "./analytics";
 import type { RunSummary } from "./types";
-import { formatCharacter } from "./utils";
+import { formatCharacter, formatGameId } from "./utils";
 
 type InsightsProps = {
   runs: RunSummary[];
@@ -22,17 +29,42 @@ type InsightsProps = {
 
 type LiftKind = "cards" | "relics" | "elites" | "bosses";
 
+type EncounterTier = "boss" | "elite" | "normal";
+
+const DEATH_ROWS: { tier: EncounterTier; label: string }[] = [
+  { tier: "boss", label: "Bosses" },
+  { tier: "elite", label: "Elites" },
+  { tier: "normal", label: "Normals" },
+];
+
+const ACT_COLUMNS = [0, 1, 2] as const;
+
 export function Insights({ runs }: InsightsProps) {
-  const bosses = useMemo(() => deathsByEncounterTier(runs, "boss"), [runs]);
-  const elites = useMemo(() => deathsByEncounterTier(runs, "elite"), [runs]);
-  const normals = useMemo(() => deathsByEncounterTier(runs, "normal"), [runs]);
+  const deathGrid = useMemo(() => {
+    const grid: Record<EncounterTier, Record<number, ReturnType<typeof deathsByEncounterTier>>> = {
+      boss: {},
+      elite: {},
+      normal: {},
+    };
+    for (const { tier } of DEATH_ROWS) {
+      for (const act of ACT_COLUMNS) {
+        grid[tier][act] = deathsByEncounterTier(runs, tier, act);
+      }
+    }
+    return grid;
+  }, [runs]);
+
+  const needsActReimport = useMemo(
+    () => runsMissingActEncounterData(runs),
+    [runs],
+  );
 
   const characterOptions = useMemo(
     () => [...new Set(runs.map((r) => r.character))].sort(),
     [runs],
   );
   const ascensionOptions = useMemo(
-  () => [...new Set(runs.map((r) => r.ascension))].sort((a, b) => a - b),
+    () => [...new Set(runs.map((r) => r.ascension))].sort((a, b) => a - b),
     [runs],
   );
 
@@ -48,7 +80,11 @@ export function Insights({ runs }: InsightsProps) {
 
   const liftStats = useMemo(() => {
     const getter = liftGetter(liftKind);
-    return computeLift(skewRuns, getter, minAppearances);
+    const labelForItem =
+      liftKind === "elites" || liftKind === "bosses"
+        ? (key: string) => formatGameId(parseEncounterItemKey(key).id)
+        : undefined;
+    return computeLift(skewRuns, getter, minAppearances, labelForItem);
   }, [skewRuns, liftKind, minAppearances]);
 
   const skewWin = useMemo(() => topLift(liftStats, "wins"), [liftStats]);
@@ -84,36 +120,47 @@ export function Insights({ runs }: InsightsProps) {
       <header className="insights-intro">
         <h2>Insights</h2>
         <p className="hint">
-          Death tables use sidebar filters. Win/loss skew has its own character
-          and ascension filters below. Cards exclude strikes, defends, and other
-          starters.
+          Death tables use sidebar filters, split by act (columns) and encounter
+          type (rows). Win/loss skew has its own character and ascension
+          filters below. Cards exclude strikes, defends, and other starters.
         </p>
+        {needsActReimport && (
+          <p className="lift-warning">
+            Act columns need a fresh import — re-upload your <code>.run</code>{" "}
+            files so deaths include act from map history.
+          </p>
+        )}
         <p className="insights-summary muted">
           {wins} wins · {losses} losses ({defeats} in-combat defeats) ·{" "}
           {runs.length} runs
         </p>
       </header>
 
-      <div className="insights-grid insights-grid-3">
-        <DeathTable
-          title="Bosses that kill you most"
-          caption="Combat defeats (boss encounters)"
-          rows={bosses}
-          empty="No boss defeats in filtered runs."
-        />
-        <DeathTable
-          title="Elites that kill you most"
-          caption="Combat defeats (elite encounters)"
-          rows={elites}
-          empty="No elite defeats in filtered runs."
-        />
-        <DeathTable
-          title="Other encounters (normal)"
-          caption="Non-elite, non-boss combat deaths"
-          rows={normals}
-          empty="None in filtered runs."
-        />
-      </div>
+      <section className="panel death-matrix-panel">
+        <h3>What kills you (by act)</h3>
+        <p className="hint">Combat defeats only — in-combat losses by act.</p>
+        <div className="death-matrix">
+          <div className="death-matrix-corner" />
+          {ACT_COLUMNS.map((act) => (
+            <div key={act} className="death-matrix-col-head">
+              Act {act + 1}
+            </div>
+          ))}
+          {DEATH_ROWS.map(({ tier, label }) => (
+            <div key={tier} className="death-matrix-row">
+              <div className="death-matrix-row-head">{label}</div>
+              {ACT_COLUMNS.map((act) => (
+                <DeathCell
+                  key={`${tier}-${act}`}
+                  rows={deathGrid[tier][act]}
+                  tier={tier}
+                  actIndex={act}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="panel lift-section">
         <div className="lift-head">
@@ -198,17 +245,76 @@ export function Insights({ runs }: InsightsProps) {
             subtitle="Positive Δ"
             rows={skewWin}
             emptyReason={emptyReason.wins}
+            iconKind={skewIconKind(liftKind)}
+            rowKey={(row) => row.label}
           />
           <LiftTable
             title="Shows up more in losses"
             subtitle="Negative Δ"
             rows={skewLoss}
             emptyReason={emptyReason.losses}
+            iconKind={skewIconKind(liftKind)}
+            rowKey={(row) => row.label}
           />
         </div>
       </section>
     </div>
   );
+}
+
+function DeathCell({
+  rows,
+  tier,
+  actIndex,
+}: {
+  rows: { label: string; count: number; id?: string; actIndex?: number | null }[];
+  tier: EncounterTier;
+  actIndex: number;
+}) {
+  const max = rows[0]?.count ?? 1;
+  if (rows.length === 0) {
+    return (
+      <div className="death-matrix-cell empty">
+        <p className="muted">—</p>
+      </div>
+    );
+  }
+  return (
+    <div className="death-matrix-cell">
+      <table className="rank-table compact-rank">
+        <tbody>
+          {rows.slice(0, 8).map((row) => (
+            <tr key={`${row.id ?? row.label}#${row.actIndex ?? ""}`}>
+              <td className="name-cell">
+                {tier === "boss" && row.id ? (
+                  <GameIcon
+                    src={bossEncounterIconUrl(row.id, actIndex)}
+                    alt={row.label}
+                  />
+                ) : null}
+                <span>{row.label}</span>
+              </td>
+              <td className="num">{row.count}</td>
+              <td className="bar-cell">
+                <div className="bar-track">
+                  <div
+                    className="bar-fill bar-loss"
+                    style={{ width: `${(row.count / max) * 100}%` }}
+                  />
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function skewIconKind(kind: LiftKind): "relic" | "boss" | null {
+  if (kind === "relics") return "relic";
+  if (kind === "bosses") return "boss";
+  return null;
 }
 
 function liftGetter(kind: LiftKind): (run: RunSummary) => string[] {
@@ -218,9 +324,9 @@ function liftGetter(kind: LiftKind): (run: RunSummary) => string[] {
     case "relics":
       return (r) => r.relics ?? [];
     case "elites":
-      return (r) => r.elitesFaced ?? [];
+      return (r) => encounterLiftKeys(r, "elites", "all");
     case "bosses":
-      return (r) => r.bossesFaced ?? [];
+      return (r) => encounterLiftKeys(r, "bosses", "all");
   }
 }
 
@@ -229,7 +335,7 @@ function missingMessage(
   total: number,
   cov: { deck: number; relic: number; elite: number; boss: number },
 ): string | null {
-  if (total === 0) return "No runs match the skew character/ascension filters.";
+  if (total === 0) return "No runs match the skew filters.";
   if (kind === "cards" && cov.deck === 0)
     return "No deck data — re-upload your .run files to refresh card lists.";
   if (kind === "relics" && cov.relic === 0)
@@ -264,65 +370,21 @@ function buildEmptyReason(
   };
 }
 
-function DeathTable({
-  title,
-  caption,
-  rows,
-  empty,
-}: {
-  title: string;
-  caption: string;
-  rows: { label: string; count: number }[];
-  empty: string;
-}) {
-  const max = rows[0]?.count ?? 1;
-  return (
-    <section className="panel insight-card">
-      <h3>{title}</h3>
-      <p className="hint">{caption}</p>
-      {rows.length === 0 ? (
-        <p className="muted">{empty}</p>
-      ) : (
-        <table className="rank-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Defeats</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, 15).map((row) => (
-              <tr key={row.label}>
-                <td>{row.label}</td>
-                <td className="num">{row.count}</td>
-                <td className="bar-cell">
-                  <div className="bar-track">
-                    <div
-                      className="bar-fill bar-loss"
-                      style={{ width: `${(row.count / max) * 100}%` }}
-                    />
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </section>
-  );
-}
-
 function LiftTable({
   title,
   subtitle,
   rows,
   emptyReason,
+  rowKey,
+  iconKind,
 }: {
   title: string;
   subtitle: string;
   emptyReason: string;
+  rowKey: (row: { label: string }) => string;
+  iconKind: "relic" | "boss" | null;
   rows: {
+    id: string;
     label: string;
     winWith: number;
     lossWith: number;
@@ -349,8 +411,16 @@ function LiftTable({
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.label}>
-                <td>{row.label}</td>
+              <tr key={rowKey(row)}>
+                <td className="name-cell">
+                  {iconKind ? (
+                    <GameIcon
+                      src={iconUrlForGameId(row.id, iconKind)}
+                      alt={row.label}
+                    />
+                  ) : null}
+                  <span>{row.label}</span>
+                </td>
                 <td className="num">
                   {row.winWith}/{row.winTotal}
                   <span className="sub"> {pct(row.winRate)}</span>

@@ -1,3 +1,5 @@
+export type FacedEncounter = { id: string; actIndex: number };
+
 export type RunSummary = {
   id: string;
   startTime: number | null;
@@ -18,8 +20,16 @@ export type RunSummary = {
   relicCount: number;
   relics: string[];
   deckCards: string[];
+  /** @deprecated use eliteEncounters */
   elitesFaced: string[];
+  /** @deprecated use bossEncounters */
   bossesFaced: string[];
+  eliteEncounters: FacedEncounter[];
+  bossEncounters: FacedEncounter[];
+  /** Acts present in map history (1–3 typical). */
+  actsReached: number;
+  /** Act index where killed_by_encounter occurred, if known. */
+  deathActIndex: number | null;
   badges: string[];
   modifiers: string[];
   isCustomGame: boolean;

@@ -8,6 +8,7 @@
     "dev": "tsx scripts/ingest.ts && vite",
     "build": "tsc && vite build",
     "build:pages": "tsc && vite build --base=/slay-the-spire-2-analytics/",
+    "extract-icons": "tsx scripts/extract-game-icons.ts",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
+    "godot-pck-reader": "^1.2.1",
     "tsx": "^4.19.4",
     "typescript": "~5.8.3",
     "vite": "^6.3.5"

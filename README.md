@@ -35,3 +35,14 @@ Redeploy after changes:
 ```bash
 cd web && npm run build:pages && npx gh-pages -d dist
 ```
+
+### Relic & boss icons (Insights UI)
+
+Icons are decoded from the game’s `Slay the Spire 2.pck` (not from save files) and shipped under `web/public/assets/`. The repo includes a extracted set so GitHub Pages works without a local install. To refresh after a game patch:
+
+```bash
+cd web && npm run extract-icons
+# optional: STS2_GAME_PATH="/path/to/Slay the Spire 2"
+```
+
+Requires **clang** (builds `scripts/bcdec/ctex2png` once) and **Pillow** in `../.venv-icons` (or system `python3` with Pillow) for the rare WebP payloads. Boss portraits use the in-game `*_boss_icon` art; elite/normal death rows have no per-enemy icon in the shipped assets.

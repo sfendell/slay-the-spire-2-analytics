@@ -1,3 +1,9 @@
+import {
+  encounterItemKey,
+  facedEncounterKeys,
+  parseEncounterItemKey,
+  runReachedAct,
+} from "../shared/encounters";
 import type { RunSummary } from "./types";
 import { formatGameId } from "./utils";
 
@@ -5,6 +11,7 @@ export type DeathStat = {
   id: string;
   label: string;
   count: number;
+  actIndex?: number | null;
 };
 
 export type LiftStat = {
@@ -44,26 +51,54 @@ export function encounterTier(
   return "unknown";
 }
 
+export function filterInsightsByAct(
+  runs: RunSummary[],
+  actFilter: number | "all",
+): RunSummary[] {
+  if (actFilter === "all") return runs;
+  return runs.filter((r) => runReachedAct(r, actFilter));
+}
+
 export function deathsByEncounterTier(
   runs: RunSummary[],
   tier: "boss" | "elite" | "normal",
+  actFilter: number | "all" = "all",
 ): DeathStat[] {
+  const withAct = tier === "boss" || tier === "elite";
   const map = new Map<string, number>();
   for (const run of defeatRuns(runs)) {
     const enc = run.killedByEncounter;
     if (encounterTier(enc) !== tier) continue;
-    map.set(enc, (map.get(enc) ?? 0) + 1);
+    if (actFilter !== "all") {
+      if (run.deathActIndex == null || run.deathActIndex !== actFilter) {
+        continue;
+      }
+    }
+    const key = withAct
+      ? encounterItemKey(enc, run.deathActIndex ?? -1)
+      : enc;
+    map.set(key, (map.get(key) ?? 0) + 1);
   }
-  return toSortedDeathStats(map);
+  return toSortedDeathStats(map, withAct);
 }
 
-function toSortedDeathStats(map: Map<string, number>): DeathStat[] {
+function toSortedDeathStats(
+  map: Map<string, number>,
+  withAct: boolean,
+): DeathStat[] {
   return [...map.entries()]
-    .map(([id, count]) => ({
-      id,
-      label: formatGameId(id),
-      count,
-    }))
+    .map(([key, count]) => {
+      if (!withAct) {
+        return { id: key, label: formatGameId(key), count };
+      }
+      const { id, actIndex } = parseEncounterItemKey(key);
+      return {
+        id,
+        actIndex: actIndex >= 0 ? actIndex : null,
+        label: formatGameId(id),
+        count,
+      };
+    })
     .sort((a, b) => b.count - a.count);
 }
 
@@ -71,6 +106,7 @@ export function computeLift(
   runs: RunSummary[],
   itemIds: (run: RunSummary) => string[],
   minAppearances = 5,
+  labelForItem?: (itemKey: string) => string,
 ): LiftStat[] {
   const wins = winRuns(runs);
   const losses = lossRuns(runs);
@@ -101,9 +137,10 @@ export function computeLift(
     if (w + l < minAppearances) continue;
     const winRate = winTotal > 0 ? w / winTotal : 0;
     const lossRate = lossTotal > 0 ? l / lossTotal : 0;
+    const { id: bareId } = parseEncounterItemKey(id);
     stats.push({
-      id,
-      label: formatGameId(id),
+      id: bareId,
+      label: labelForItem ? labelForItem(id) : formatGameId(bareId),
       winWith: w,
       lossWith: l,
       winTotal,
@@ -137,11 +174,29 @@ export function runsWithRelics(runs: RunSummary[]): number {
 }
 
 export function runsWithEliteData(runs: RunSummary[]): number {
-  return runs.filter((r) => (r.elitesFaced?.length ?? 0) > 0).length;
+  return runs.filter(
+    (r) => (r.eliteEncounters?.length ?? r.elitesFaced?.length ?? 0) > 0,
+  ).length;
 }
 
 export function runsWithBossData(runs: RunSummary[]): number {
-  return runs.filter((r) => (r.bossesFaced?.length ?? 0) > 0).length;
+  return runs.filter(
+    (r) => (r.bossEncounters?.length ?? r.bossesFaced?.length ?? 0) > 0,
+  ).length;
+}
+
+export function encounterLiftKeys(
+  run: RunSummary,
+  kind: "elites" | "bosses",
+  actFilter: number | "all",
+): string[] {
+  const list =
+    kind === "elites"
+      ? (run.eliteEncounters ??
+        (run.elitesFaced ?? []).map((id) => ({ id, actIndex: -1 })))
+      : (run.bossEncounters ??
+        (run.bossesFaced ?? []).map((id) => ({ id, actIndex: -1 })));
+  return facedEncounterKeys(list, actFilter);
 }
 
 export function filterRunsForSkew(

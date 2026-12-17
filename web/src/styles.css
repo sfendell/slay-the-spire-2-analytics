@@ -717,6 +717,10 @@ button:disabled {
   margin: 0 0 0.35rem;
 }
 
+.insights-toolbar {
+  margin: 0.5rem 0 0.25rem;
+}
+
 .insights-summary {
   margin: 0.35rem 0 1rem;
   font-size: 0.88rem;
@@ -762,6 +766,103 @@ button:disabled {
   padding: 0.35rem 0.4rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
+}
+
+.rank-table .name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.rank-table .name-cell > span {
+  min-width: 0;
+}
+
+.game-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  object-fit: contain;
+  image-rendering: auto;
+  border-radius: 3px;
+}
+
+.game-icon.top-bar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+
+.death-matrix-panel h3 {
+  margin: 0 0 0.25rem;
+}
+
+.death-matrix {
+  display: grid;
+  grid-template-columns: 5.5rem repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  align-items: start;
+}
+
+.death-matrix-col-head {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 600;
+}
+
+.death-matrix-row {
+  display: contents;
+}
+
+.death-matrix-row-head {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding-top: 0.5rem;
+}
+
+.death-matrix-cell {
+  min-height: 3rem;
+}
+
+.death-matrix-cell.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+}
+
+.compact-rank .name-cell {
+  font-size: 0.82rem;
+}
+
+.compact-rank td {
+  padding: 0.28rem 0.35rem;
+}
+
+.compact-rank .bar-cell {
+  width: 28%;
+}
+
+@media (max-width: 1100px) {
+  .death-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .death-matrix-corner,
+  .death-matrix-col-head {
+    display: none;
+  }
+
+  .death-matrix-row-head {
+    grid-column: 1;
+    padding: 1rem 0 0.25rem;
+    border-top: 1px solid var(--border);
+  }
 }
 
 .rank-table th {
