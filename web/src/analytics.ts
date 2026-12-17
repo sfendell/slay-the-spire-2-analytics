@@ -1,0 +1,139 @@
+import type { RunSummary } from "./types";
+import { formatGameId } from "./utils";
+
+export type DeathStat = {
+  id: string;
+  label: string;
+  count: number;
+};
+
+export type LiftStat = {
+  id: string;
+  label: string;
+  winWith: number;
+  lossWith: number;
+  winTotal: number;
+  lossTotal: number;
+  /** Share of winning runs that included this item */
+  winRate: number;
+  /** Share of losing runs that included this item */
+  lossRate: number;
+  /** winRate − lossRate; positive ⇒ skews toward wins */
+  delta: number;
+};
+
+export function winRuns(runs: RunSummary[]): RunSummary[] {
+  return runs.filter((r) => r.win && !r.wasAbandoned);
+}
+
+export function lossRuns(runs: RunSummary[]): RunSummary[] {
+  return runs.filter((r) => !r.win);
+}
+
+export function defeatRuns(runs: RunSummary[]): RunSummary[] {
+  return runs.filter((r) => !r.win && !r.wasAbandoned);
+}
+
+export function encounterTier(
+  id: string,
+): "boss" | "elite" | "normal" | "unknown" {
+  if (!id || id === "NONE.NONE") return "unknown";
+  if (id.endsWith("_BOSS")) return "boss";
+  if (id.endsWith("_ELITE")) return "elite";
+  if (id.endsWith("_NORMAL")) return "normal";
+  return "unknown";
+}
+
+export function deathsByEncounterTier(
+  runs: RunSummary[],
+  tier: "boss" | "elite" | "normal",
+): DeathStat[] {
+  const map = new Map<string, number>();
+  for (const run of defeatRuns(runs)) {
+    const enc = run.killedByEncounter;
+    if (encounterTier(enc) !== tier) continue;
+    map.set(enc, (map.get(enc) ?? 0) + 1);
+  }
+  return toSortedDeathStats(map);
+}
+
+export function deathsByEvent(runs: RunSummary[]): DeathStat[] {
+  const map = new Map<string, number>();
+  for (const run of defeatRuns(runs)) {
+    const ev = run.killedByEvent;
+    if (!ev || ev === "NONE.NONE") continue;
+    map.set(ev, (map.get(ev) ?? 0) + 1);
+  }
+  return toSortedDeathStats(map);
+}
+
+function toSortedDeathStats(map: Map<string, number>): DeathStat[] {
+  return [...map.entries()]
+    .map(([id, count]) => ({
+      id,
+      label: formatGameId(id),
+      count,
+    }))
+    .sort((a, b) => b.count - a.count);
+}
+
+export function computeLift(
+  runs: RunSummary[],
+  itemIds: (run: RunSummary) => string[],
+  minAppearances = 5,
+): LiftStat[] {
+  const wins = winRuns(runs);
+  const losses = lossRuns(runs);
+  const winTotal = wins.length;
+  const lossTotal = losses.length;
+  if (winTotal === 0 && lossTotal === 0) return [];
+
+  const winWith = new Map<string, number>();
+  const lossWith = new Map<string, number>();
+
+  for (const run of wins) {
+    for (const id of itemIds(run)) {
+      winWith.set(id, (winWith.get(id) ?? 0) + 1);
+    }
+  }
+  for (const run of losses) {
+    for (const id of itemIds(run)) {
+      lossWith.set(id, (lossWith.get(id) ?? 0) + 1);
+    }
+  }
+
+  const allIds = new Set([...winWith.keys(), ...lossWith.keys()]);
+  const stats: LiftStat[] = [];
+
+  for (const id of allIds) {
+    const w = winWith.get(id) ?? 0;
+    const l = lossWith.get(id) ?? 0;
+    if (w + l < minAppearances) continue;
+    const winRate = winTotal > 0 ? w / winTotal : 0;
+    const lossRate = lossTotal > 0 ? l / lossTotal : 0;
+    stats.push({
+      id,
+      label: formatGameId(id),
+      winWith: w,
+      lossWith: l,
+      winTotal,
+      lossTotal,
+      winRate,
+      lossRate,
+      delta: winRate - lossRate,
+    });
+  }
+
+  return stats;
+}
+
+export function topLift(
+  stats: LiftStat[],
+  direction: "wins" | "losses",
+  limit = 25,
+): LiftStat[] {
+  const sorted = [...stats].sort((a, b) =>
+    direction === "wins" ? b.delta - a.delta : a.delta - b.delta,
+  );
+  return sorted.slice(0, limit);
+}

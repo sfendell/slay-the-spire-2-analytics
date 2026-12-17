@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { mergeRuns } from "../shared/parseRun";
 import type { CellSelection, Filters, RunSummary, RunsPayload } from "./types";
 import { Drilldown } from "./Drilldown";
+import { Insights } from "./Insights";
 import { UploadPanel } from "./UploadPanel";
 import {
   clearStoredRuns,
@@ -94,6 +95,7 @@ export function App() {
     null,
   );
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
+  const [view, setView] = useState<"matrix" | "insights">("matrix");
 
   const applyPayload = useCallback((next: RunsPayload, resetFilters: boolean) => {
     setPayload(next);
@@ -325,6 +327,23 @@ export function App() {
         <>
           <StatsStrip summary={summary} />
 
+          <div className="view-tabs">
+            <button
+              type="button"
+              className={view === "matrix" ? "tab on" : "tab"}
+              onClick={() => setView("matrix")}
+            >
+              Record matrix
+            </button>
+            <button
+              type="button"
+              className={view === "insights" ? "tab on" : "tab"}
+              onClick={() => setView("insights")}
+            >
+              Insights
+            </button>
+          </div>
+
           <div className="layout">
             <aside className="filters panel">
               <h2>Filters</h2>
@@ -463,6 +482,11 @@ export function App() {
               </button>
             </aside>
 
+            <div className="main-stack">
+            {view === "insights" ? (
+              <Insights runs={filtered} />
+            ) : (
+              <>
             <main className="panel matrix-wrap">
               <h2>Record matrix</h2>
               <p className="hint">
@@ -524,20 +548,23 @@ export function App() {
                 </table>
               </div>
             </main>
-          </div>
 
-          {cellSelection && (
-            <Drilldown
-              selection={cellSelection}
-              runs={drilldownRuns}
-              selectedRunId={selectedRunId}
-              onSelectRun={setSelectedRunId}
-              onClose={() => {
-                setCellSelection(null);
-                setSelectedRunId(null);
-              }}
-            />
-          )}
+              {cellSelection && (
+                <Drilldown
+                  selection={cellSelection}
+                  runs={drilldownRuns}
+                  selectedRunId={selectedRunId}
+                  onSelectRun={setSelectedRunId}
+                  onClose={() => {
+                    setCellSelection(null);
+                    setSelectedRunId(null);
+                  }}
+                />
+              )}
+              </>
+            )}
+            </div>
+          </div>
         </>
       )}
     </div>

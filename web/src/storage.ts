@@ -7,6 +7,7 @@ export function normalizeRun(run: RunSummary): RunSummary {
     deckSize: run.deckSize ?? 0,
     relicCount: run.relicCount ?? run.relics?.length ?? 0,
     relics: run.relics ?? [],
+    deckCards: run.deckCards ?? [],
     badges: run.badges ?? [],
     modifiers: run.modifiers ?? [],
     acts: run.acts ?? [],

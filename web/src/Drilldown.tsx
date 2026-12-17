@@ -158,6 +158,13 @@ function RunDetail({ run }: { run: RunSummary }) {
           items={run.relics.map(formatGameId)}
         />
       )}
+
+      {(run.deckCards?.length ?? 0) > 0 && (
+        <DetailList
+          title="Cards (final deck, unique)"
+          items={run.deckCards.map(formatGameId)}
+        />
+      )}
     </div>
   );
 }

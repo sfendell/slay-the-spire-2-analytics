@@ -76,6 +76,13 @@ export function parseRunFromText(
   const relics =
     player?.relics?.map((r) => r.id).filter((x): x is string => Boolean(x)) ??
     [];
+  const deckCardIds = [
+    ...new Set(
+      player?.deck
+        ?.map((c) => (c as { id?: string }).id)
+        .filter((x): x is string => Boolean(x)) ?? [],
+    ),
+  ];
   const badges =
     player?.badges
       ?.map((b) => {
@@ -103,6 +110,7 @@ export function parseRunFromText(
     deckSize: player?.deck?.length ?? 0,
     relicCount: relics.length,
     relics,
+    deckCards: deckCardIds,
     badges,
     modifiers: raw.modifiers ?? [],
     isCustomGame: Boolean(raw.is_custom_game),
