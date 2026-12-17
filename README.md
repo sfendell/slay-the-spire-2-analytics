@@ -26,4 +26,8 @@ cd web && npm install && npm run dev
 
 [http://localhost:5173](http://localhost:5173) — in dev, the Vite server can also read your Mac save folder directly (`STS2_HISTORY_PATH`, `STS2_STEAM_ID`).
 
-Deploy to Pages happens automatically on push to `main` (`.github/workflows/deploy-pages.yml`).
+Redeploy after changes:
+
+```bash
+cd web && npm run build:pages && npx gh-pages -d dist
+```
