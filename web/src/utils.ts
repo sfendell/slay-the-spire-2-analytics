@@ -19,12 +19,12 @@ export function runMatchesFilters(run: RunSummary, f: Filters): boolean {
   if (run.ascension < f.minAscension || run.ascension > f.maxAscension) {
     return false;
   }
-  if (!f.includeAbandoned && run.wasAbandoned) return false;
   if (!f.includeMultiplayer && run.playerCount > 1) return false;
   if (!f.buildIds.has(run.buildId)) return false;
 
   if (f.outcome === "wins" && !run.win) return false;
   if (f.outcome === "losses" && run.win) return false;
+  if (f.outcome === "abandoned" && !run.wasAbandoned) return false;
 
   if (f.dateFrom) {
     const from = new Date(f.dateFrom).getTime() / 1000;
@@ -53,7 +53,7 @@ export function aggregateMatrix(
 
   for (const c of characters) {
     for (const a of ascensions) {
-      map.set(key(c, a), { wins: 0, losses: 0, abandoned: 0, total: 0 });
+      map.set(key(c, a), { wins: 0, losses: 0, total: 0 });
     }
   }
 
@@ -63,8 +63,7 @@ export function aggregateMatrix(
     const cell = map.get(key(run.character, run.ascension));
     if (!cell) continue;
     cell.total += 1;
-    if (run.wasAbandoned) cell.abandoned += 1;
-    else if (run.win) cell.wins += 1;
+    if (run.win && !run.wasAbandoned) cell.wins += 1;
     else cell.losses += 1;
   }
 
@@ -72,5 +71,5 @@ export function aggregateMatrix(
 }
 
 export function emptyCell(): CellStats {
-  return { wins: 0, losses: 0, abandoned: 0, total: 0 };
+  return { wins: 0, losses: 0, total: 0 };
 }

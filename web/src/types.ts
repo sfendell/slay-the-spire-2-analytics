@@ -27,9 +27,9 @@ export type Filters = {
   characters: Set<string>;
   minAscension: number;
   maxAscension: number;
-  includeAbandoned: boolean;
   includeMultiplayer: boolean;
-  outcome: "all" | "wins" | "losses";
+  /** losses = defeat in-run; abandoned = quit/surrender; all non-wins count as L in the matrix */
+  outcome: "all" | "wins" | "losses" | "abandoned";
   dateFrom: string;
   dateTo: string;
   buildIds: Set<string>;
@@ -39,6 +39,5 @@ export type Filters = {
 export type CellStats = {
   wins: number;
   losses: number;
-  abandoned: number;
   total: number;
 };

@@ -45,7 +45,6 @@ function defaultFilters(runs: RunSummary[]): Filters {
     characters,
     minAscension: minA,
     maxAscension: maxA,
-    includeAbandoned: true,
     includeMultiplayer: true,
     outcome: "all",
     dateFrom: "",
@@ -198,13 +197,11 @@ export function App() {
   const summary = useMemo(() => {
     let wins = 0;
     let losses = 0;
-    let abandoned = 0;
     for (const r of filtered) {
-      if (r.wasAbandoned) abandoned += 1;
-      else if (r.win) wins += 1;
+      if (r.win && !r.wasAbandoned) wins += 1;
       else losses += 1;
     }
-    return { wins, losses, abandoned, total: filtered.length };
+    return { wins, losses, total: filtered.length };
   }, [filtered]);
 
   const characters = useMemo(() => {
@@ -314,11 +311,12 @@ export function App() {
                     })
                   }
                 >
-                  <option value="all">All outcomes</option>
-                  <option value="wins">Wins only</option>
-                  <option value="losses">Losses only</option>
-                </select>
-              </label>
+              <option value="all">All runs</option>
+              <option value="wins">Wins only</option>
+              <option value="losses">Losses only (includes abandoned)</option>
+              <option value="abandoned">Abandoned only</option>
+            </select>
+          </label>
 
               <div className="field">
                 <span>Ascension range</span>
@@ -357,34 +355,19 @@ export function App() {
                 </div>
               </div>
 
-              <div className="field toggles">
-                <label className="check">
-                  <input
-                    type="checkbox"
-                    checked={filters.includeAbandoned}
-                    onChange={(e) =>
-                      setFilters({
-                        ...filters,
-                        includeAbandoned: e.target.checked,
-                      })
-                    }
-                  />
-                  Include abandoned runs
-                </label>
-                <label className="check">
-                  <input
-                    type="checkbox"
-                    checked={filters.includeMultiplayer}
-                    onChange={(e) =>
-                      setFilters({
-                        ...filters,
-                        includeMultiplayer: e.target.checked,
-                      })
-                    }
-                  />
-                  Include multiplayer runs
-                </label>
-              </div>
+          <label className="check field toggles">
+            <input
+              type="checkbox"
+              checked={filters.includeMultiplayer}
+              onChange={(e) =>
+                setFilters({
+                  ...filters,
+                  includeMultiplayer: e.target.checked,
+                })
+              }
+            />
+            Include multiplayer runs
+          </label>
 
               <div className="field">
                 <span>Date range (optional)</span>
@@ -454,8 +437,9 @@ export function App() {
             <main className="panel matrix-wrap">
               <h2>Record matrix</h2>
               <p className="hint">
-                Each cell shows wins–losses (abandoned counted separately). Bar =
-                win rate excluding abandoned.
+                Each cell shows wins–losses. Abandoned runs count as losses (same
+                column). Use Outcome to filter wins, all losses, or abandoned
+                only.
               </p>
               <div className="matrix-scroll">
                 <table className="matrix">
@@ -472,7 +456,6 @@ export function App() {
                     {characters.map((char) => {
                       let tW = 0;
                       let tL = 0;
-                      let tA = 0;
                       return (
                         <tr key={char}>
                           <th scope="row">{formatCharacter(char)}</th>
@@ -480,12 +463,10 @@ export function App() {
                             const cell = matrix.get(`${char}|${a}`) ?? {
                               wins: 0,
                               losses: 0,
-                              abandoned: 0,
                               total: 0,
                             };
                             tW += cell.wins;
                             tL += cell.losses;
-                            tA += cell.abandoned;
                             return (
                               <td key={a}>
                                 <Cell cell={cell} />
@@ -497,8 +478,7 @@ export function App() {
                               cell={{
                                 wins: tW,
                                 losses: tL,
-                                abandoned: tA,
-                                total: tW + tL + tA,
+                                total: tW + tL,
                               }}
                             />
                           </td>
@@ -519,15 +499,12 @@ export function App() {
 function Cell({
   cell,
 }: {
-  cell: { wins: number; losses: number; abandoned: number; total: number };
+  cell: { wins: number; losses: number; total: number };
 }) {
   const decided = cell.wins + cell.losses;
   const rate = decided > 0 ? cell.wins / decided : 0;
   return (
-    <div
-      className="cell"
-      title={`${cell.wins}W / ${cell.losses}L / ${cell.abandoned} abandoned`}
-    >
+    <div className="cell" title={`${cell.wins}W / ${cell.losses}L`}>
       {cell.total === 0 ? (
         <span className="cell-empty">—</span>
       ) : (
@@ -536,9 +513,6 @@ function Cell({
             <span className="w">{cell.wins}</span>
             <span className="sep">–</span>
             <span className="l">{cell.losses}</span>
-            {cell.abandoned > 0 && (
-              <span className="a"> ({cell.abandoned}↩)</span>
-            )}
           </div>
           <div className="bar-track">
             <div className="bar-fill" style={{ width: `${rate * 100}%` }} />
@@ -553,20 +527,14 @@ function Cell({
 function StatsStrip({
   summary,
 }: {
-  summary: {
-    wins: number;
-    losses: number;
-    abandoned: number;
-    total: number;
-  };
+  summary: { wins: number; losses: number; total: number };
 }) {
   const decided = summary.wins + summary.losses;
   const rate = decided > 0 ? Math.round((summary.wins / decided) * 100) : 0;
   return (
-    <div className="stats-strip">
+    <div className="stats-strip stats-strip-3">
       <Stat label="Wins" value={String(summary.wins)} tone="win" />
       <Stat label="Losses" value={String(summary.losses)} tone="loss" />
-      <Stat label="Abandoned" value={String(summary.abandoned)} tone="muted" />
       <Stat label="Win rate" value={decided ? `${rate}%` : "—"} tone="accent" />
     </div>
   );

@@ -8,13 +8,17 @@ Win/loss analytics for [Slay the Spire 2](https://store.steampowered.com/app/286
 
 Upload your own `.run` files (or a zip / folder of `saves/history`) in the browser. Parsing stays on your machine; optional summaries are cached in `localStorage` only.
 
-### Where to find run files (macOS, Steam)
+### Where to find `.run` files
 
-```
-~/Library/Application Support/SlayTheSpire2/steam/<your_steam_id>/profile1/saves/history/*.run
-```
+**Not** in `SteamApps/common` — saves live in Godot user data:
 
-On Windows, saves are typically under `%APPDATA%/../Local/SlayTheSpire2/` (same `steam/…/profile1/saves/history` layout).
+| OS | Path |
+|----|------|
+| **Windows** | `%AppData%\SlayTheSpire2\steam\<Steam ID>\profile1\saves\history\` (Win+R → `%appdata%`) |
+| **macOS** | `~/Library/Application Support/SlayTheSpire2/steam/<Steam ID>/profile1/saves/history/` |
+| **Linux / Deck** | `~/.local/share/SlayTheSpire2/steam/<Steam ID>/profile1/saves/history/` |
+
+Use `profile2` / `profile3` for other save slots. The `<Steam ID>` folder is the long numeric id under `steam\`, not the short id in `Steam\userdata\`.
 
 Each `.run` file is JSON (`RunHistory` v12). Ignore `*.run.backup` duplicates.
 

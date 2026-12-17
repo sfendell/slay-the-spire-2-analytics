@@ -40,12 +40,46 @@ export function UploadPanel({
     <section className="upload panel">
       <h2>Import run history</h2>
       <p className="hint">
-        Upload <code>.run</code> files from{" "}
-        <code>…/profile1/saves/history/</code> (macOS:{" "}
-        <code>~/Library/Application Support/SlayTheSpire2/…</code>). You can
-        select multiple files, a folder, or a <code>.zip</code> of your history.
+        Finished runs are saved as <code>.run</code> JSON files. They are{" "}
+        <strong>not</strong> in your Steam game install folder (
+        <code>SteamApps/common/…</code>) — look in the per-platform user-data
+        paths below. Pick multiple <code>.run</code> files, the{" "}
+        <code>history</code> folder, or a <code>.zip</code> of that folder.
         Parsing happens in your browser — nothing is sent to a server.
       </p>
+
+      <div className="path-list">
+        <p className="path-list-title">Run history folder (replace profile slot if needed)</p>
+        <ul>
+          <li>
+            <strong>Windows</strong> — press Win+R, type <code>%appdata%</code>
+            , Enter, then open{" "}
+            <code>
+              SlayTheSpire2\steam\&lt;your Steam ID&gt;\profile1\saves\history
+            </code>
+          </li>
+          <li>
+            <strong>macOS</strong> —{" "}
+            <code>
+              ~/Library/Application
+              Support/SlayTheSpire2/steam/&lt;Steam ID&gt;/profile1/saves/history
+            </code>
+          </li>
+          <li>
+            <strong>Linux / Steam Deck</strong> —{" "}
+            <code>
+              ~/.local/share/SlayTheSpire2/steam/&lt;Steam ID&gt;/profile1/saves/history
+            </code>
+          </li>
+        </ul>
+        <p className="hint path-note">
+          <code>&lt;Steam ID&gt;</code> is a long number folder under{" "}
+          <code>steam\</code> (not the short id in{" "}
+          <code>Steam\userdata\</code>). Use <code>profile2</code> or{" "}
+          <code>profile3</code> for other save slots. Ignore{" "}
+          <code>*.run.backup</code> files.
+        </p>
+      </div>
 
       <label className="field">
         <span>Your Steam ID (optional, for multiplayer)</span>
