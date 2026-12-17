@@ -835,6 +835,11 @@ button:disabled {
   grid-template-columns: 1fr 1fr;
   gap: 1px;
   background: var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.lift-skew-board > .lift-skew-row:last-child {
+  border-bottom: none;
 }
 
 .lift-pane {
@@ -966,6 +971,17 @@ button:disabled {
   grid-template-rows: repeat(var(--death-rows, 1), minmax(2.15rem, auto));
 }
 
+.death-tier-block + .death-tier-block {
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid color-mix(in srgb, var(--border) 85%, var(--muted));
+}
+
+.death-tier-block--no-data .death-matrix-row-head {
+  grid-row: auto;
+  padding-bottom: 0.15rem;
+}
+
 .death-matrix-col-head {
   font-size: 0.72rem;
   text-transform: uppercase;
@@ -1012,7 +1028,7 @@ button:disabled {
 }
 
 .death-matrix-entry.empty {
-  justify-items: center;
+  border-bottom-color: color-mix(in srgb, var(--border) 55%, transparent);
 }
 
 .death-matrix-entry .num {

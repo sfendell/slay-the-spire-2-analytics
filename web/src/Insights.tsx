@@ -250,31 +250,30 @@ function DeathTierRows({
 }) {
   const perAct = byAct.map((rows) => rows.slice(0, DEATH_ROWS_PER_ACT));
   const maxLen = Math.max(0, ...perAct.map((rows) => rows.length));
-  const rowCount = maxLen === 0 ? 1 : maxLen;
 
   return (
     <div
-      className="death-tier-block"
-      style={{ ["--death-rows" as string]: String(rowCount) }}
+      className={`death-tier-block${maxLen === 0 ? " death-tier-block--no-data" : ""}`}
+      style={{ ["--death-rows" as string]: String(Math.max(maxLen, 1)) }}
     >
       <div className="death-matrix-row-head">{label}</div>
-      {Array.from({ length: rowCount }, (_, rowIndex) =>
-        ACT_COLUMNS.map((actIndex, colIndex) => {
-          const rows = perAct[colIndex]!;
-          const row = rows[rowIndex];
-          const max = rows[0]?.count ?? 1;
-          return (
-            <DeathMatrixEntry
-              key={`${actIndex}-${rowIndex}`}
-              row={row}
-              tier={tier}
-              actIndex={actIndex}
-              maxCount={max}
-              tierEmpty={maxLen === 0}
-            />
-          );
-        }),
-      )}
+      {maxLen > 0 &&
+        Array.from({ length: maxLen }, (_, rowIndex) =>
+          ACT_COLUMNS.map((actIndex, colIndex) => {
+            const rows = perAct[colIndex]!;
+            const row = rows[rowIndex];
+            const max = rows[0]?.count ?? 1;
+            return (
+              <DeathMatrixEntry
+                key={`${actIndex}-${rowIndex}`}
+                row={row}
+                tier={tier}
+                actIndex={actIndex}
+                maxCount={max}
+              />
+            );
+          }),
+        )}
     </div>
   );
 }
@@ -284,20 +283,14 @@ function DeathMatrixEntry({
   tier,
   actIndex,
   maxCount,
-  tierEmpty,
 }: {
   row?: DeathRow;
   tier: EncounterTier;
   actIndex: number;
   maxCount: number;
-  tierEmpty: boolean;
 }) {
-  if (tierEmpty || !row) {
-    return (
-      <div className="death-matrix-entry empty">
-        <span className="muted">—</span>
-      </div>
-    );
+  if (!row) {
+    return <div className="death-matrix-entry empty" aria-hidden />;
   }
 
   const showBossIcon = tier === "boss" && row.id;
