@@ -290,6 +290,13 @@ export function App() {
           <p className="tagline">Win / loss by character & ascension</p>
         </div>
         <div className="hero-actions">
+          <UploadPanel
+            steamIdInput={steamIdInput}
+            onSteamIdChange={handleSteamIdChange}
+            onFiles={handleUpload}
+            busy={uploadBusy}
+            message={uploadMsg}
+          />
           {import.meta.env.DEV && (
             <button
               type="button"
@@ -310,14 +317,6 @@ export function App() {
           </span>
         </div>
       </header>
-
-      <UploadPanel
-        steamIdInput={steamIdInput}
-        onSteamIdChange={handleSteamIdChange}
-        onFiles={handleUpload}
-        busy={uploadBusy}
-        message={uploadMsg}
-      />
 
       {payload.runs.length === 0 ? (
         <p className="panel hint center-msg">

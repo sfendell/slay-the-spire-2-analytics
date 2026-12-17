@@ -1,7 +1,17 @@
 import type { CellStats, Filters, RunSummary } from "./types";
 
+function titleCasePhrase(text: string): string {
+  return text
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
 export function formatCharacter(id: string): string {
-  return id.replace(/^CHARACTER\./, "").replaceAll("_", " ");
+  const core = id.replace(/^CHARACTER\./, "").replaceAll("_", " ");
+  return titleCasePhrase(core);
 }
 
 export function formatMode(mode: string): string {
@@ -11,8 +21,9 @@ export function formatMode(mode: string): string {
 export function formatGameId(id: string): string {
   if (id === "NONE.NONE") return "—";
   const dot = id.lastIndexOf(".");
-  const core = dot >= 0 ? id.slice(dot + 1) : id;
-  return core.replaceAll("_", " ");
+  let core = dot >= 0 ? id.slice(dot + 1) : id;
+  core = core.replace(/_(BOSS|ELITE|NORMAL|WEAK)$/i, "");
+  return titleCasePhrase(core.replaceAll("_", " "));
 }
 
 export function formatRunDate(startTime: number | null): string {

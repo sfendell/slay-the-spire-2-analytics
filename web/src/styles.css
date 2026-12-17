@@ -376,8 +376,56 @@ button:disabled {
   color: var(--loss);
 }
 
-.upload {
-  margin-bottom: 1rem;
+.import-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.upload-msg.inline {
+  margin: 0;
+  font-size: 0.85rem;
+  max-width: 14rem;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal {
+  width: min(560px, 100%);
+  max-height: min(90vh, 720px);
+  overflow-y: auto;
+  margin: 0;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-head h2 {
+  margin: 0;
+}
+
+.modal-close {
+  padding: 0.25rem 0.5rem;
+  line-height: 1;
+}
+
+.hero-actions .import-toolbar button:first-child {
+  white-space: nowrap;
 }
 
 .upload code {
