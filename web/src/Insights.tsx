@@ -412,12 +412,10 @@ function LiftSkewGrid({
           <div className="lift-skew-row lift-skew-banners">
             <LiftPaneBanner
               title="Shows up more in wins"
-              hint="Positive Δ"
               tone="win"
             />
             <LiftPaneBanner
               title="Shows up more in losses"
-              hint="Negative Δ"
               tone="loss"
             />
           </div>
@@ -457,17 +455,14 @@ function LiftSkewGrid({
 
 function LiftPaneBanner({
   title,
-  hint,
   tone,
 }: {
   title: string;
-  hint: string;
   tone: "win" | "loss";
 }) {
   return (
     <div className={`lift-pane lift-pane--banner lift-pane--${tone}`}>
       <span className="lift-pane-banner-title">{title}</span>
-      <span className={`lift-pane-banner-hint ${tone}`}>{hint}</span>
     </div>
   );
 }
@@ -478,7 +473,6 @@ function LiftSkewColHead() {
       <span>Name</span>
       <span>Win runs</span>
       <span>Loss runs</span>
-      <span>Δ</span>
     </div>
   );
 }
@@ -514,17 +508,17 @@ function LiftSkewSide({
           {row.label}
         </span>
       </div>
-      <span className="num">
-        {row.winWith}/{row.winTotal}
-        <span className="sub"> {pct(row.winRate)}</span>
+      <span className="num lift-rate-cell">
+        <span className="lift-rate-count">
+          {row.winWith}/{row.appearances}
+        </span>
+        <span className="lift-rate-pct">{pct(row.winRate)}</span>
       </span>
-      <span className="num">
-        {row.lossWith}/{row.lossTotal}
-        <span className="sub"> {pct(row.lossRate)}</span>
-      </span>
-      <span className={`num delta ${row.delta >= 0 ? "pos" : "neg"}`}>
-        {row.delta >= 0 ? "+" : ""}
-        {pct(row.delta)}
+      <span className="num lift-rate-cell">
+        <span className="lift-rate-count">
+          {row.lossWith}/{row.appearances}
+        </span>
+        <span className="lift-rate-pct">{pct(row.lossRate)}</span>
       </span>
     </div>
   );

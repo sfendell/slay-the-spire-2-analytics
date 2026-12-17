@@ -19,15 +19,24 @@ export type LiftStat = {
   label: string;
   winWith: number;
   lossWith: number;
-  winTotal: number;
-  lossTotal: number;
-  /** Share of winning runs that included this item */
+  /** Runs (in the skew sample) that included this item */
+  appearances: number;
+  /** Share of those runs that were wins: winWith / appearances */
   winRate: number;
-  /** Share of losing runs that included this item */
+  /** Share of those runs that were losses: lossWith / appearances */
   lossRate: number;
-  /** winRate − lossRate; positive ⇒ skews toward wins */
+  /** (winRate/lossRate − 1)×100; +∞ when lossRate is 0 and winRate > 0 */
   delta: number;
 };
+
+/** Relative lift: (win share ÷ loss share − 1)×100 among runs with the item. */
+export function liftRelativeDelta(winShare: number, lossShare: number): number {
+  if (lossShare <= 0) {
+    return winShare > 0 ? Infinity : 0;
+  }
+  if (winShare <= 0) return -100;
+  return (winShare / lossShare - 1) * 100;
+}
 
 export function winRuns(runs: RunSummary[]): RunSummary[] {
   return runs.filter((r) => r.win && !r.wasAbandoned);
@@ -135,19 +144,19 @@ export function computeLift(
     const w = winWith.get(id) ?? 0;
     const l = lossWith.get(id) ?? 0;
     if (w + l < minAppearances) continue;
-    const winRate = winTotal > 0 ? w / winTotal : 0;
-    const lossRate = lossTotal > 0 ? l / lossTotal : 0;
+    const appearances = w + l;
+    const winRate = appearances > 0 ? w / appearances : 0;
+    const lossRate = appearances > 0 ? l / appearances : 0;
     const { id: bareId } = parseEncounterItemKey(id);
     stats.push({
       id: bareId,
       label: labelForItem ? labelForItem(id) : formatGameId(bareId),
       winWith: w,
       lossWith: l,
-      winTotal,
-      lossTotal,
+      appearances,
       winRate,
       lossRate,
-      delta: winRate - lossRate,
+      delta: liftRelativeDelta(winRate, lossRate),
     });
   }
 

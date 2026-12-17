@@ -886,7 +886,7 @@ button:disabled {
 
 .lift-skew-side {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(5rem, 0.85fr) minmax(5rem, 0.85fr) minmax(3.25rem, 0.55fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(5.25rem, 0.95fr) minmax(5.25rem, 0.95fr);
   gap: 0.35rem;
   align-items: center;
   padding: 0.32rem 0.75rem;
@@ -918,6 +918,27 @@ button:disabled {
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+.lift-skew-side .lift-rate-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.12rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.lift-skew-side .lift-rate-count {
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.lift-skew-side .lift-rate-pct {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
 }
 
 .lift-skew-side .name-cell {
