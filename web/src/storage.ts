@@ -17,7 +17,8 @@ export function normalizeRun(run: RunSummary): RunSummary {
   };
 }
 
-const RUNS_KEY = "sts2-analytics-runs-v1";
+/** Bump when stored run shape changes so stale caches are not silently empty. */
+const RUNS_KEY = "sts2-analytics-runs-v2";
 const STEAM_KEY = "sts2-analytics-steam-id";
 
 export function loadSteamId(): number | undefined {

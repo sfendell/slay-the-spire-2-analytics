@@ -137,3 +137,11 @@ export function topLift(
   );
   return sorted.slice(0, limit);
 }
+
+export function runsWithDeckCards(runs: RunSummary[]): number {
+  return runs.filter((r) => (r.deckCards?.length ?? 0) > 0).length;
+}
+
+export function runsWithRelics(runs: RunSummary[]): number {
+  return runs.filter((r) => (r.relics?.length ?? 0) > 0).length;
+}

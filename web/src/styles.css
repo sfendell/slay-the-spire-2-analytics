@@ -780,3 +780,16 @@ button:disabled {
 .delta.neg {
   color: var(--loss);
 }
+
+.lift-warning {
+  margin: 0 0 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: rgba(201, 162, 39, 0.08);
+  font-size: 0.9rem;
+}
+
+.lift-coverage {
+  margin: 0 0 0.75rem;
+}

@@ -5,6 +5,8 @@ import {
   deathsByEvent,
   defeatRuns,
   lossRuns,
+  runsWithDeckCards,
+  runsWithRelics,
   topLift,
   winRuns,
 } from "./analytics";
@@ -35,6 +37,13 @@ export function Insights({ runs }: InsightsProps) {
 
   const skewWin = useMemo(() => topLift(liftStats, "wins"), [liftStats]);
   const skewLoss = useMemo(() => topLift(liftStats, "losses"), [liftStats]);
+
+  const deckCoverage = runsWithDeckCards(runs);
+  const relicCoverage = runsWithRelics(runs);
+  const missingCardData = liftKind === "cards" && runs.length > 0 && deckCoverage === 0;
+  const missingRelicData =
+    liftKind === "relics" && runs.length > 0 && relicCoverage === 0;
+  const needBothOutcomes = winRuns(runs).length === 0 || lossRuns(runs).length === 0;
 
   const defeats = defeatRuns(runs).length;
   const wins = winRuns(runs).length;
@@ -114,16 +123,60 @@ export function Insights({ runs }: InsightsProps) {
           </div>
         </div>
 
+        {missingCardData && (
+          <p className="lift-warning">
+            No card lists on these runs — usually because they were saved in this
+            browser before deck parsing was added. Re-upload your{" "}
+            <code>.run</code> files (or history folder) at the top; nothing is
+            lost if you upload the same files again.
+          </p>
+        )}
+        {missingRelicData && (
+          <p className="lift-warning">
+            No relic data on filtered runs. Re-upload your run history or widen
+            filters.
+          </p>
+        )}
+        {needBothOutcomes && !missingCardData && !missingRelicData && (
+          <p className="lift-warning muted">
+            Skew needs both wins and losses in the filtered set — try Outcome:
+            All runs, or include more characters / ascensions.
+          </p>
+        )}
+
+        <p className="hint lift-coverage">
+          Data coverage: {deckCoverage}/{runs.length} runs with deck cards ·{" "}
+          {relicCoverage}/{runs.length} with relics
+        </p>
+
         <div className="lift-tables">
           <LiftTable
             title="Shows up more in wins"
             subtitle="Positive Δ — more common on winning runs"
             rows={skewWin}
+            emptyReason={
+              missingCardData || missingRelicData
+                ? "Re-import runs to populate item lists."
+                : needBothOutcomes
+                  ? "Need both wins and losses in the filtered set."
+                  : liftStats.length === 0
+                    ? "No items meet the min appearances threshold — try lowering it."
+                    : "No items skew strongly toward wins."
+            }
           />
           <LiftTable
             title="Shows up more in losses"
             subtitle="Negative Δ — more common on losing runs"
             rows={skewLoss}
+            emptyReason={
+              missingCardData || missingRelicData
+                ? "Re-import runs to populate item lists."
+                : needBothOutcomes
+                  ? "Need both wins and losses in the filtered set."
+                  : liftStats.length === 0
+                    ? "No items meet the min appearances threshold — try lowering it."
+                    : "No items skew strongly toward losses."
+            }
           />
         </div>
       </section>
@@ -184,9 +237,11 @@ function LiftTable({
   title,
   subtitle,
   rows,
+  emptyReason,
 }: {
   title: string;
   subtitle: string;
+  emptyReason: string;
   rows: {
     label: string;
     winWith: number;
@@ -201,7 +256,7 @@ function LiftTable({
   return (
     <LiftCard title={title} subtitle={subtitle}>
       {rows.length === 0 ? (
-        <p className="muted">Not enough data at this threshold.</p>
+        <p className="muted">{emptyReason}</p>
       ) : (
         <table className="rank-table">
           <thead>
