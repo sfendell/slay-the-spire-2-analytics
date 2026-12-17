@@ -1,56 +1,29 @@
 # Slay the Spire 2 Analytics
 
-Personal analytics tooling for [Slay the Spire 2](https://store.steampowered.com/app/2868840/) save and run-history data.
+Win/loss analytics for [Slay the Spire 2](https://store.steampowered.com/app/2868840/) run history.
 
-## Local data locations (macOS, Steam)
+## Live site (GitHub Pages)
 
-Game install:
+**https://sfendell.github.io/slay-the-spire-2-analytics/**
 
-```
-~/Library/Application Support/Steam/steamapps/common/Slay the Spire 2/
-```
+Upload your own `.run` files (or a zip / folder of `saves/history`) in the browser. Parsing stays on your machine; optional summaries are cached in `localStorage` only.
 
-User saves and run history (Godot user data):
+### Where to find run files (macOS, Steam)
 
 ```
-~/Library/Application Support/SlayTheSpire2/
+~/Library/Application Support/SlayTheSpire2/steam/<your_steam_id>/profile1/saves/history/*.run
 ```
 
-Steam account root (64-bit Steam ID):
+On Windows, saves are typically under `%APPDATA%/../Local/SlayTheSpire2/` (same `steam/…/profile1/saves/history` layout).
 
-```
-~/Library/Application Support/SlayTheSpire2/steam/76561197993307435/
-```
+Each `.run` file is JSON (`RunHistory` v12). Ignore `*.run.backup` duplicates.
 
-### Run history
+## Local development
 
-Completed runs are stored as **JSON** files named `{unix_timestamp}.run` (plus optional `.run.backup`):
-
-```
-~/Library/Application Support/SlayTheSpire2/steam/76561197993307435/profile{N}/saves/history/
+```bash
+cd web && npm install && npm run dev
 ```
 
-Save schema versions (from game logs): `RunHistory v12`, `SerializableRun v22`.
+[http://localhost:5173](http://localhost:5173) — in dev, the Vite server can also read your Mac save folder directly (`STS2_HISTORY_PATH`, `STS2_STEAM_ID`).
 
-### Other related saves (same profile)
-
-| File / folder | Role |
-|---------------|------|
-| `profile{N}/saves/current_run.save` | In-progress run |
-| `profile{N}/saves/progress.save` | Account progress, stats, discoveries (`SerializableProgress v27`) |
-| `profile{N}/saves/prefs.save` | Profile prefs (`PrefsSave v2`) |
-| `profile{N}/replays/` | Replay data (e.g. `latest.mcr`) |
-| `profile.save` / `settings.save` | Last profile id, global settings |
-| `logs/godot*.log` | Confirms save paths and `Saved run history: …run` events |
-
-Replace `{N}` with profile slot (`profile1`, `profile2`, …).
-
-### Steam Cloud mirror
-
-Steam also keeps a cloud copy under your numeric Steam3 account folder (app id `2868840`):
-
-```
-~/Library/Application Support/Steam/userdata/33041707/2868840/remote/
-```
-
-Layout mirrors the `SlayTheSpire2/steam/…` tree (including `profile1/saves/history/*.run`). The live game reads/writes the `SlayTheSpire2` path first; cloud sync updates the `userdata/…/remote/` copy.
+Deploy to Pages happens automatically on push to `main` (`.github/workflows/deploy-pages.yml`).
