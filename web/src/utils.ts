@@ -8,6 +8,47 @@ export function formatMode(mode: string): string {
   return mode.charAt(0).toUpperCase() + mode.slice(1);
 }
 
+export function formatGameId(id: string): string {
+  if (id === "NONE.NONE") return "—";
+  const dot = id.lastIndexOf(".");
+  const core = dot >= 0 ? id.slice(dot + 1) : id;
+  return core.replaceAll("_", " ");
+}
+
+export function formatRunDate(startTime: number | null): string {
+  if (startTime == null) return "Unknown date";
+  return new Date(startTime * 1000).toLocaleString();
+}
+
+export function formatDuration(seconds: number | null): string {
+  if (seconds == null || seconds <= 0) return "—";
+  const m = Math.floor(seconds / 60);
+  const s = Math.round(seconds % 60);
+  return m > 0 ? `${m}m ${s}s` : `${s}s`;
+}
+
+export function outcomeLabel(run: RunSummary): string {
+  if (run.wasAbandoned) return "Abandoned";
+  if (run.win) return "Win";
+  return "Loss";
+}
+
+export function outcomeTone(run: RunSummary): "win" | "loss" | "muted" {
+  if (run.wasAbandoned) return "muted";
+  if (run.win) return "win";
+  return "loss";
+}
+
+export function runsForCell(
+  runs: RunSummary[],
+  character: string,
+  ascension: number,
+): RunSummary[] {
+  return runs
+    .filter((r) => r.character === character && r.ascension === ascension)
+    .sort((a, b) => (b.startTime ?? 0) - (a.startTime ?? 0));
+}
+
 export function formatPct(wins: number, total: number): string {
   if (total === 0) return "—";
   return `${Math.round((wins / total) * 100)}%`;

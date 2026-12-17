@@ -1,5 +1,14 @@
 import type { RunSummary } from "../src/types";
 
+type RawPlayer = {
+  id?: number;
+  character?: string;
+  deck?: unknown[];
+  relics?: Array<{ id?: string }>;
+  badges?: Array<{ id?: string; rarity?: string }>;
+  potions?: unknown[];
+};
+
 type RawRun = {
   ascension?: number;
   game_mode?: string;
@@ -12,19 +21,33 @@ type RawRun = {
   start_time?: number;
   run_time?: number;
   seed?: string;
-  players?: Array<{ id?: number; character?: string }>;
+  players?: RawPlayer[];
+  map_point_history?: unknown[][];
+  modifiers?: string[];
+  is_custom_game?: boolean;
+  dread_streak?: number;
+  platform_type?: string;
 };
 
-function pickCharacter(
-  players: RawRun["players"],
+function pickPlayer(
+  players: RawPlayer[] | undefined,
   steamId: number | undefined,
-): string {
-  if (!players?.length) return "UNKNOWN";
+): RawPlayer | null {
+  if (!players?.length) return null;
   if (steamId != null) {
     const mine = players.find((p) => p.id === steamId);
-    if (mine?.character) return mine.character;
+    if (mine) return mine;
   }
-  return players[0].character ?? "UNKNOWN";
+  return players[0];
+}
+
+function countFloors(map: RawRun["map_point_history"]): number {
+  if (!map?.length) return 0;
+  let n = 0;
+  for (const act of map) {
+    if (Array.isArray(act)) n += act.length;
+  }
+  return n;
 }
 
 export function isRunHistoryFilename(name: string): boolean {
@@ -46,8 +69,20 @@ export function parseRunFromText(
     return null;
   }
 
+  const player = pickPlayer(raw.players, steamId);
   const id = (fileName.split("/").pop() ?? fileName).replace(/\.run$/, "");
   const startFromName = /^\d+$/.test(id) ? Number(id) : null;
+
+  const relics =
+    player?.relics?.map((r) => r.id).filter((x): x is string => Boolean(x)) ??
+    [];
+  const badges =
+    player?.badges
+      ?.map((b) => {
+        if (!b.id) return null;
+        return b.rarity ? `${b.id} (${b.rarity})` : b.id;
+      })
+      .filter((x): x is string => x != null) ?? [];
 
   return {
     id,
@@ -57,13 +92,22 @@ export function parseRunFromText(
     gameMode: raw.game_mode ?? "unknown",
     win: Boolean(raw.win),
     wasAbandoned: Boolean(raw.was_abandoned),
-    character: pickCharacter(raw.players, steamId),
+    character: player?.character ?? "UNKNOWN",
     buildId: raw.build_id ?? "unknown",
     killedByEncounter: raw.killed_by_encounter ?? "NONE.NONE",
     killedByEvent: raw.killed_by_event ?? "NONE.NONE",
     acts: raw.acts ?? [],
     playerCount: raw.players?.length ?? 0,
     seed: raw.seed ?? null,
+    floorsVisited: countFloors(raw.map_point_history),
+    deckSize: player?.deck?.length ?? 0,
+    relicCount: relics.length,
+    relics,
+    badges,
+    modifiers: raw.modifiers ?? [],
+    isCustomGame: Boolean(raw.is_custom_game),
+    dreadStreak: raw.dread_streak ?? null,
+    platformType: raw.platform_type ?? null,
   };
 }
 

@@ -13,6 +13,15 @@ export type RunSummary = {
   acts: string[];
   playerCount: number;
   seed: string | null;
+  floorsVisited: number;
+  deckSize: number;
+  relicCount: number;
+  relics: string[];
+  badges: string[];
+  modifiers: string[];
+  isCustomGame: boolean;
+  dreadStreak: number | null;
+  platformType: string | null;
 };
 
 export type RunsPayload = {
@@ -28,7 +37,6 @@ export type Filters = {
   minAscension: number;
   maxAscension: number;
   includeMultiplayer: boolean;
-  /** losses = defeat in-run; abandoned = quit/surrender; all non-wins count as L in the matrix */
   outcome: "all" | "wins" | "losses" | "abandoned";
   dateFrom: string;
   dateTo: string;
@@ -40,4 +48,9 @@ export type CellStats = {
   wins: number;
   losses: number;
   total: number;
+};
+
+export type CellSelection = {
+  character: string;
+  ascension: number;
 };

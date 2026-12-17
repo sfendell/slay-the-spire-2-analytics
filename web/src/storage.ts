@@ -1,5 +1,21 @@
 import type { RunSummary, RunsPayload } from "./types";
 
+export function normalizeRun(run: RunSummary): RunSummary {
+  return {
+    ...run,
+    floorsVisited: run.floorsVisited ?? 0,
+    deckSize: run.deckSize ?? 0,
+    relicCount: run.relicCount ?? run.relics?.length ?? 0,
+    relics: run.relics ?? [],
+    badges: run.badges ?? [],
+    modifiers: run.modifiers ?? [],
+    acts: run.acts ?? [],
+    isCustomGame: run.isCustomGame ?? false,
+    dreadStreak: run.dreadStreak ?? null,
+    platformType: run.platformType ?? null,
+  };
+}
+
 const RUNS_KEY = "sts2-analytics-runs-v1";
 const STEAM_KEY = "sts2-analytics-steam-id";
 
@@ -19,8 +35,9 @@ export function loadStoredPayload(): RunsPayload | null {
   try {
     const raw = localStorage.getItem(RUNS_KEY);
     if (!raw) return null;
-    const runs = JSON.parse(raw) as RunSummary[];
-    if (!Array.isArray(runs)) return null;
+    const parsed = JSON.parse(raw) as RunSummary[];
+    if (!Array.isArray(parsed)) return null;
+    const runs = parsed.map(normalizeRun);
     return {
       loadedAt: new Date().toISOString(),
       source: "Saved in this browser",

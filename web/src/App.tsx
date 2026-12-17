@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { mergeRuns } from "../shared/parseRun";
-import type { Filters, RunSummary, RunsPayload } from "./types";
+import type { CellSelection, Filters, RunSummary, RunsPayload } from "./types";
+import { Drilldown } from "./Drilldown";
 import { UploadPanel } from "./UploadPanel";
 import {
   clearStoredRuns,
@@ -16,6 +17,7 @@ import {
   formatMode,
   formatPct,
   runMatchesFilters,
+  runsForCell,
 } from "./utils";
 
 const CHARACTER_ORDER = [
@@ -88,6 +90,10 @@ export function App() {
     const id = loadSteamId();
     return id != null ? String(id) : "";
   });
+  const [cellSelection, setCellSelection] = useState<CellSelection | null>(
+    null,
+  );
+  const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
 
   const applyPayload = useCallback((next: RunsPayload, resetFilters: boolean) => {
     setPayload(next);
@@ -231,6 +237,29 @@ export function App() {
     () => aggregateMatrix(filtered, characters, ascensions),
     [filtered, characters, ascensions],
   );
+
+  const drilldownRuns = useMemo(() => {
+    if (!cellSelection) return [];
+    return runsForCell(
+      filtered,
+      cellSelection.character,
+      cellSelection.ascension,
+    );
+  }, [filtered, cellSelection]);
+
+  useEffect(() => {
+    if (!cellSelection) return;
+    const stillVisible = drilldownRuns.some((r) => r.id === selectedRunId);
+    if (!stillVisible) setSelectedRunId(drilldownRuns[0]?.id ?? null);
+  }, [cellSelection, drilldownRuns, selectedRunId]);
+
+  const openCell = (character: string, ascension: number, total: number) => {
+    if (total === 0) return;
+    const next = { character, ascension };
+    setCellSelection(next);
+    const list = runsForCell(filtered, character, ascension);
+    setSelectedRunId(list[0]?.id ?? null);
+  };
 
   if (loading || !payload || !filters) {
     return (
@@ -437,9 +466,8 @@ export function App() {
             <main className="panel matrix-wrap">
               <h2>Record matrix</h2>
               <p className="hint">
-                Each cell shows wins–losses. Abandoned runs count as losses (same
-                column). Use Outcome to filter wins, all losses, or abandoned
-                only.
+                Each cell shows wins–losses (abandoned = loss). Click a cell to
+                list matching runs and open one for details.
               </p>
               <div className="matrix-scroll">
                 <table className="matrix">
@@ -467,9 +495,16 @@ export function App() {
                             };
                             tW += cell.wins;
                             tL += cell.losses;
+                            const selected =
+                              cellSelection?.character === char &&
+                              cellSelection.ascension === a;
                             return (
-                              <td key={a}>
-                                <Cell cell={cell} />
+                              <td key={a} className={selected ? "td-selected" : ""}>
+                                <Cell
+                                  cell={cell}
+                                  selected={selected}
+                                  onClick={() => openCell(char, a, cell.total)}
+                                />
                               </td>
                             );
                           })}
@@ -490,6 +525,19 @@ export function App() {
               </div>
             </main>
           </div>
+
+          {cellSelection && (
+            <Drilldown
+              selection={cellSelection}
+              runs={drilldownRuns}
+              selectedRunId={selectedRunId}
+              onSelectRun={setSelectedRunId}
+              onClose={() => {
+                setCellSelection(null);
+                setSelectedRunId(null);
+              }}
+            />
+          )}
         </>
       )}
     </div>
@@ -498,29 +546,50 @@ export function App() {
 
 function Cell({
   cell,
+  selected,
+  onClick,
 }: {
   cell: { wins: number; losses: number; total: number };
+  selected?: boolean;
+  onClick?: () => void;
 }) {
   const decided = cell.wins + cell.losses;
   const rate = decided > 0 ? cell.wins / decided : 0;
+  const body = (
+    <>
+      <div className="cell-nums">
+        <span className="w">{cell.wins}</span>
+        <span className="sep">–</span>
+        <span className="l">{cell.losses}</span>
+      </div>
+      <div className="bar-track">
+        <div className="bar-fill" style={{ width: `${rate * 100}%` }} />
+      </div>
+      <div className="cell-pct">{formatPct(cell.wins, decided)}</div>
+    </>
+  );
+
+  if (cell.total === 0) {
+    return <div className="cell cell-empty-wrap">—</div>;
+  }
+
+  if (!onClick) {
+    return (
+      <div className="cell" title={`${cell.wins}W / ${cell.losses}L`}>
+        {body}
+      </div>
+    );
+  }
+
   return (
-    <div className="cell" title={`${cell.wins}W / ${cell.losses}L`}>
-      {cell.total === 0 ? (
-        <span className="cell-empty">—</span>
-      ) : (
-        <>
-          <div className="cell-nums">
-            <span className="w">{cell.wins}</span>
-            <span className="sep">–</span>
-            <span className="l">{cell.losses}</span>
-          </div>
-          <div className="bar-track">
-            <div className="bar-fill" style={{ width: `${rate * 100}%` }} />
-          </div>
-          <div className="cell-pct">{formatPct(cell.wins, decided)}</div>
-        </>
-      )}
-    </div>
+    <button
+      type="button"
+      className={`cell cell-btn ${selected ? "cell-selected" : ""}`}
+      title={`${cell.wins}W / ${cell.losses}L — view runs`}
+      onClick={onClick}
+    >
+      {body}
+    </button>
   );
 }
 
