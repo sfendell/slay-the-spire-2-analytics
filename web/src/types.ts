@@ -18,6 +18,8 @@ export type RunSummary = {
   relicCount: number;
   relics: string[];
   deckCards: string[];
+  elitesFaced: string[];
+  bossesFaced: string[];
   badges: string[];
   modifiers: string[];
   isCustomGame: boolean;

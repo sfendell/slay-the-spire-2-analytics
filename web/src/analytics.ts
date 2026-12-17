@@ -57,16 +57,6 @@ export function deathsByEncounterTier(
   return toSortedDeathStats(map);
 }
 
-export function deathsByEvent(runs: RunSummary[]): DeathStat[] {
-  const map = new Map<string, number>();
-  for (const run of defeatRuns(runs)) {
-    const ev = run.killedByEvent;
-    if (!ev || ev === "NONE.NONE") continue;
-    map.set(ev, (map.get(ev) ?? 0) + 1);
-  }
-  return toSortedDeathStats(map);
-}
-
 function toSortedDeathStats(map: Map<string, number>): DeathStat[] {
   return [...map.entries()]
     .map(([id, count]) => ({
@@ -144,4 +134,24 @@ export function runsWithDeckCards(runs: RunSummary[]): number {
 
 export function runsWithRelics(runs: RunSummary[]): number {
   return runs.filter((r) => (r.relics?.length ?? 0) > 0).length;
+}
+
+export function runsWithEliteData(runs: RunSummary[]): number {
+  return runs.filter((r) => (r.elitesFaced?.length ?? 0) > 0).length;
+}
+
+export function runsWithBossData(runs: RunSummary[]): number {
+  return runs.filter((r) => (r.bossesFaced?.length ?? 0) > 0).length;
+}
+
+export function filterRunsForSkew(
+  runs: RunSummary[],
+  character: string,
+  ascension: string,
+): RunSummary[] {
+  return runs.filter((r) => {
+    if (character !== "all" && r.character !== character) return false;
+    if (ascension !== "all" && r.ascension !== Number(ascension)) return false;
+    return true;
+  });
 }

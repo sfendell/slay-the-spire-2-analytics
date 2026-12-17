@@ -1,78 +1,109 @@
 import { useMemo, useState, type ReactNode } from "react";
+import { deckCardsForAnalytics } from "../shared/startingCards";
 import {
   computeLift,
   deathsByEncounterTier,
-  deathsByEvent,
   defeatRuns,
+  filterRunsForSkew,
   lossRuns,
+  runsWithBossData,
   runsWithDeckCards,
+  runsWithEliteData,
   runsWithRelics,
   topLift,
   winRuns,
 } from "./analytics";
 import type { RunSummary } from "./types";
+import { formatCharacter } from "./utils";
 
 type InsightsProps = {
   runs: RunSummary[];
 };
 
-type LiftKind = "cards" | "relics";
+type LiftKind = "cards" | "relics" | "elites" | "bosses";
 
 export function Insights({ runs }: InsightsProps) {
-  const [minAppearances, setMinAppearances] = useState(5);
-  const [liftKind, setLiftKind] = useState<LiftKind>("cards");
-
   const bosses = useMemo(() => deathsByEncounterTier(runs, "boss"), [runs]);
   const elites = useMemo(() => deathsByEncounterTier(runs, "elite"), [runs]);
   const normals = useMemo(() => deathsByEncounterTier(runs, "normal"), [runs]);
-  const events = useMemo(() => deathsByEvent(runs), [runs]);
+
+  const characterOptions = useMemo(
+    () => [...new Set(runs.map((r) => r.character))].sort(),
+    [runs],
+  );
+  const ascensionOptions = useMemo(
+  () => [...new Set(runs.map((r) => r.ascension))].sort((a, b) => a - b),
+    [runs],
+  );
+
+  const [minAppearances, setMinAppearances] = useState(5);
+  const [liftKind, setLiftKind] = useState<LiftKind>("cards");
+  const [skewCharacter, setSkewCharacter] = useState("all");
+  const [skewAscension, setSkewAscension] = useState("all");
+
+  const skewRuns = useMemo(
+    () => filterRunsForSkew(runs, skewCharacter, skewAscension),
+    [runs, skewCharacter, skewAscension],
+  );
 
   const liftStats = useMemo(() => {
-    const getter =
-      liftKind === "cards"
-        ? (r: RunSummary) => r.deckCards ?? []
-        : (r: RunSummary) => r.relics ?? [];
-    return computeLift(runs, getter, minAppearances);
-  }, [runs, liftKind, minAppearances]);
+    const getter = liftGetter(liftKind);
+    return computeLift(skewRuns, getter, minAppearances);
+  }, [skewRuns, liftKind, minAppearances]);
 
   const skewWin = useMemo(() => topLift(liftStats, "wins"), [liftStats]);
   const skewLoss = useMemo(() => topLift(liftStats, "losses"), [liftStats]);
 
-  const deckCoverage = runsWithDeckCards(runs);
-  const relicCoverage = runsWithRelics(runs);
-  const missingCardData = liftKind === "cards" && runs.length > 0 && deckCoverage === 0;
-  const missingRelicData =
-    liftKind === "relics" && runs.length > 0 && relicCoverage === 0;
-  const needBothOutcomes = winRuns(runs).length === 0 || lossRuns(runs).length === 0;
+  const deckCoverage = runsWithDeckCards(skewRuns);
+  const relicCoverage = runsWithRelics(skewRuns);
+  const eliteCoverage = runsWithEliteData(skewRuns);
+  const bossCoverage = runsWithBossData(skewRuns);
+
+  const missingData = missingMessage(liftKind, skewRuns.length, {
+    deck: deckCoverage,
+    relic: relicCoverage,
+    elite: eliteCoverage,
+    boss: bossCoverage,
+  });
+
+  const needBothOutcomes =
+    winRuns(skewRuns).length === 0 || lossRuns(skewRuns).length === 0;
 
   const defeats = defeatRuns(runs).length;
   const wins = winRuns(runs).length;
   const losses = lossRuns(runs).length;
+
+  const emptyReason = buildEmptyReason(
+    missingData,
+    needBothOutcomes,
+    liftStats.length === 0,
+  );
 
   return (
     <div className="insights">
       <header className="insights-intro">
         <h2>Insights</h2>
         <p className="hint">
-          Uses the same filters as the matrix. Deaths count in-run defeats only
-          (not abandoned). Cards and relics use final deck / relic list per run.
+          Death tables use sidebar filters. Win/loss skew has its own character
+          and ascension filters below. Cards exclude strikes, defends, and other
+          starters.
         </p>
         <p className="insights-summary muted">
-          {wins} wins · {losses} losses ({defeats} defeats in combat/events) ·{" "}
-          {runs.length} runs total
+          {wins} wins · {losses} losses ({defeats} in-combat defeats) ·{" "}
+          {runs.length} runs
         </p>
       </header>
 
-      <div className="insights-grid">
+      <div className="insights-grid insights-grid-3">
         <DeathTable
           title="Bosses that kill you most"
-          caption="Combat defeats where killed_by_encounter is a boss"
+          caption="Combat defeats (boss encounters)"
           rows={bosses}
           empty="No boss defeats in filtered runs."
         />
         <DeathTable
           title="Elites that kill you most"
-          caption="Combat defeats where killed_by_encounter is an elite"
+          caption="Combat defeats (elite encounters)"
           rows={elites}
           empty="No elite defeats in filtered runs."
         />
@@ -82,12 +113,6 @@ export function Insights({ runs }: InsightsProps) {
           rows={normals}
           empty="None in filtered runs."
         />
-        <DeathTable
-          title="Events that end your run"
-          caption="Defeats attributed to killed_by_event"
-          rows={events}
-          empty="No event deaths in filtered runs."
-        />
       </div>
 
       <section className="panel lift-section">
@@ -95,8 +120,9 @@ export function Insights({ runs }: InsightsProps) {
           <div>
             <h3>Win vs loss skew</h3>
             <p className="hint">
-              Compare how often an item appears in winning runs vs losing runs
-              (Δ = win rate − loss rate among filtered runs).
+              How often something appears on winning runs vs losing runs (Δ =
+              win rate − loss rate). Elites/bosses use encounters faced in the
+              run map (re-import runs if coverage is 0).
             </p>
           </div>
           <div className="lift-controls">
@@ -106,8 +132,38 @@ export function Insights({ runs }: InsightsProps) {
                 value={liftKind}
                 onChange={(e) => setLiftKind(e.target.value as LiftKind)}
               >
-                <option value="cards">Cards (final deck)</option>
+                <option value="cards">Cards (deck, no starters)</option>
                 <option value="relics">Relics</option>
+                <option value="elites">Elites faced</option>
+                <option value="bosses">Bosses faced</option>
+              </select>
+            </label>
+            <label className="field inline-field">
+              <span>Character</span>
+              <select
+                value={skewCharacter}
+                onChange={(e) => setSkewCharacter(e.target.value)}
+              >
+                <option value="all">All characters</option>
+                {characterOptions.map((c) => (
+                  <option key={c} value={c}>
+                    {formatCharacter(c)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field inline-field">
+              <span>Ascension</span>
+              <select
+                value={skewAscension}
+                onChange={(e) => setSkewAscension(e.target.value)}
+              >
+                <option value="all">All ascensions</option>
+                {ascensionOptions.map((a) => (
+                  <option key={a} value={String(a)}>
+                    A{a}
+                  </option>
+                ))}
               </select>
             </label>
             <label className="field inline-field">
@@ -123,65 +179,89 @@ export function Insights({ runs }: InsightsProps) {
           </div>
         </div>
 
-        {missingCardData && (
-          <p className="lift-warning">
-            No card lists on these runs — usually because they were saved in this
-            browser before deck parsing was added. Re-upload your{" "}
-            <code>.run</code> files (or history folder) at the top; nothing is
-            lost if you upload the same files again.
-          </p>
-        )}
-        {missingRelicData && (
-          <p className="lift-warning">
-            No relic data on filtered runs. Re-upload your run history or widen
-            filters.
-          </p>
-        )}
-        {needBothOutcomes && !missingCardData && !missingRelicData && (
+        {missingData && <p className="lift-warning">{missingData}</p>}
+        {needBothOutcomes && !missingData && (
           <p className="lift-warning muted">
-            Skew needs both wins and losses in the filtered set — try Outcome:
-            All runs, or include more characters / ascensions.
+            Skew needs both wins and losses — widen character/ascension or set
+            Outcome to All runs in the sidebar.
           </p>
         )}
 
         <p className="hint lift-coverage">
-          Data coverage: {deckCoverage}/{runs.length} runs with deck cards ·{" "}
-          {relicCoverage}/{runs.length} with relics
+          Skew sample: {skewRuns.length} runs · cards {deckCoverage} · relics{" "}
+          {relicCoverage} · elites {eliteCoverage} · bosses {bossCoverage}
         </p>
 
         <div className="lift-tables">
           <LiftTable
             title="Shows up more in wins"
-            subtitle="Positive Δ — more common on winning runs"
+            subtitle="Positive Δ"
             rows={skewWin}
-            emptyReason={
-              missingCardData || missingRelicData
-                ? "Re-import runs to populate item lists."
-                : needBothOutcomes
-                  ? "Need both wins and losses in the filtered set."
-                  : liftStats.length === 0
-                    ? "No items meet the min appearances threshold — try lowering it."
-                    : "No items skew strongly toward wins."
-            }
+            emptyReason={emptyReason.wins}
           />
           <LiftTable
             title="Shows up more in losses"
-            subtitle="Negative Δ — more common on losing runs"
+            subtitle="Negative Δ"
             rows={skewLoss}
-            emptyReason={
-              missingCardData || missingRelicData
-                ? "Re-import runs to populate item lists."
-                : needBothOutcomes
-                  ? "Need both wins and losses in the filtered set."
-                  : liftStats.length === 0
-                    ? "No items meet the min appearances threshold — try lowering it."
-                    : "No items skew strongly toward losses."
-            }
+            emptyReason={emptyReason.losses}
           />
         </div>
       </section>
     </div>
   );
+}
+
+function liftGetter(kind: LiftKind): (run: RunSummary) => string[] {
+  switch (kind) {
+    case "cards":
+      return (r) => deckCardsForAnalytics(r.deckCards ?? []);
+    case "relics":
+      return (r) => r.relics ?? [];
+    case "elites":
+      return (r) => r.elitesFaced ?? [];
+    case "bosses":
+      return (r) => r.bossesFaced ?? [];
+  }
+}
+
+function missingMessage(
+  kind: LiftKind,
+  total: number,
+  cov: { deck: number; relic: number; elite: number; boss: number },
+): string | null {
+  if (total === 0) return "No runs match the skew character/ascension filters.";
+  if (kind === "cards" && cov.deck === 0)
+    return "No deck data — re-upload your .run files to refresh card lists.";
+  if (kind === "relics" && cov.relic === 0)
+    return "No relic data on these runs.";
+  if (kind === "elites" && cov.elite === 0)
+    return "No elite encounter data — re-upload runs (map history is parsed on import).";
+  if (kind === "bosses" && cov.boss === 0)
+    return "No boss encounter data — re-upload runs (map history is parsed on import).";
+  return null;
+}
+
+function buildEmptyReason(
+  missing: string | null,
+  needBoth: boolean,
+  noItems: boolean,
+): { wins: string; losses: string } {
+  if (missing) {
+    const m = missing;
+    return { wins: m, losses: m };
+  }
+  if (needBoth) {
+    const m = "Need both wins and losses in the skew sample.";
+    return { wins: m, losses: m };
+  }
+  if (noItems) {
+    const m = "No items meet min appearances — try lowering the threshold.";
+    return { wins: m, losses: m };
+  }
+  return {
+    wins: "No strong win skew at this threshold.",
+    losses: "No strong loss skew at this threshold.",
+  };
 }
 
 function DeathTable({

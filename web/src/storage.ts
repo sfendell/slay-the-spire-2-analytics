@@ -8,6 +8,8 @@ export function normalizeRun(run: RunSummary): RunSummary {
     relicCount: run.relicCount ?? run.relics?.length ?? 0,
     relics: run.relics ?? [],
     deckCards: run.deckCards ?? [],
+    elitesFaced: run.elitesFaced ?? [],
+    bossesFaced: run.bossesFaced ?? [],
     badges: run.badges ?? [],
     modifiers: run.modifiers ?? [],
     acts: run.acts ?? [],
@@ -18,7 +20,7 @@ export function normalizeRun(run: RunSummary): RunSummary {
 }
 
 /** Bump when stored run shape changes so stale caches are not silently empty. */
-const RUNS_KEY = "sts2-analytics-runs-v2";
+const RUNS_KEY = "sts2-analytics-runs-v3";
 const STEAM_KEY = "sts2-analytics-steam-id";
 
 export function loadSteamId(): number | undefined {

@@ -50,6 +50,35 @@ function countFloors(map: RawRun["map_point_history"]): number {
   return n;
 }
 
+function extractFacedEncounters(map: RawRun["map_point_history"]): {
+  elitesFaced: string[];
+  bossesFaced: string[];
+} {
+  const elites = new Set<string>();
+  const bosses = new Set<string>();
+
+  for (const act of map ?? []) {
+    if (!Array.isArray(act)) continue;
+    for (const node of act) {
+      if (!node || typeof node !== "object") continue;
+      const rooms = (node as { rooms?: unknown[] }).rooms;
+      for (const room of rooms ?? []) {
+        if (!room || typeof room !== "object") continue;
+        const r = room as { model_id?: string; room_type?: string };
+        const mid = r.model_id;
+        if (!mid?.startsWith("ENCOUNTER.")) continue;
+        if (r.room_type === "elite" || mid.endsWith("_ELITE")) elites.add(mid);
+        if (r.room_type === "boss" || mid.endsWith("_BOSS")) bosses.add(mid);
+      }
+    }
+  }
+
+  return {
+    elitesFaced: [...elites],
+    bossesFaced: [...bosses],
+  };
+}
+
 export function isRunHistoryFilename(name: string): boolean {
   const base = name.split("/").pop() ?? name;
   return base.endsWith(".run") && !base.endsWith(".run.backup");
@@ -91,6 +120,11 @@ export function parseRunFromText(
       })
       .filter((x): x is string => x != null) ?? [];
 
+  const faced = extractFacedEncounters(raw.map_point_history);
+  const killed = raw.killed_by_encounter ?? "NONE.NONE";
+  if (killed.endsWith("_ELITE")) faced.elitesFaced.push(killed);
+  if (killed.endsWith("_BOSS")) faced.bossesFaced.push(killed);
+
   return {
     id,
     startTime: raw.start_time ?? startFromName,
@@ -111,6 +145,8 @@ export function parseRunFromText(
     relicCount: relics.length,
     relics,
     deckCards: deckCardIds,
+    elitesFaced: [...new Set(faced.elitesFaced)],
+    bossesFaced: [...new Set(faced.bossesFaced)],
     badges,
     modifiers: raw.modifiers ?? [],
     isCustomGame: Boolean(raw.is_custom_game),
