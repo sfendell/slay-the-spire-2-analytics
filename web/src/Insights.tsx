@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import {
   parseEncounterItemKey,
   runsMissingActEncounterData,
@@ -18,6 +18,7 @@ import {
   runsWithEliteData,
   runsWithRelics,
   topLift,
+  type LiftStat,
   winRuns,
 } from "./analytics";
 import type { RunSummary } from "./types";
@@ -68,7 +69,7 @@ export function Insights({ runs }: InsightsProps) {
     [runs],
   );
 
-  const [minAppearances, setMinAppearances] = useState(5);
+  const [minAppearances, setMinAppearances] = useState(1);
   const [liftKind, setLiftKind] = useState<LiftKind>("cards");
   const [skewCharacter, setSkewCharacter] = useState("all");
   const [skewAscension, setSkewAscension] = useState("all");
@@ -119,11 +120,6 @@ export function Insights({ runs }: InsightsProps) {
     <div className="insights">
       <header className="insights-intro">
         <h2>Insights</h2>
-        <p className="hint">
-          Death tables use sidebar filters, split by act (columns) and encounter
-          type (rows). Win/loss skew has its own character and ascension
-          filters below. Cards exclude strikes, defends, and other starters.
-        </p>
         {needsActReimport && (
           <p className="lift-warning">
             Act columns need a fresh import — re-upload your <code>.run</code>{" "}
@@ -137,8 +133,7 @@ export function Insights({ runs }: InsightsProps) {
       </header>
 
       <section className="panel death-matrix-panel">
-        <h3>What kills you (by act)</h3>
-        <p className="hint">Combat defeats only — in-combat losses by act.</p>
+        <h3>What kills you</h3>
         <div className="death-matrix">
           <div className="death-matrix-corner" />
           {ACT_COLUMNS.map((act) => (
@@ -147,31 +142,19 @@ export function Insights({ runs }: InsightsProps) {
             </div>
           ))}
           {DEATH_ROWS.map(({ tier, label }) => (
-            <div key={tier} className="death-matrix-row">
-              <div className="death-matrix-row-head">{label}</div>
-              {ACT_COLUMNS.map((act) => (
-                <DeathCell
-                  key={`${tier}-${act}`}
-                  rows={deathGrid[tier][act]}
-                  tier={tier}
-                  actIndex={act}
-                />
-              ))}
-            </div>
+            <DeathTierRows
+              key={tier}
+              tier={tier}
+              label={label}
+              byAct={ACT_COLUMNS.map((act) => deathGrid[tier][act])}
+            />
           ))}
         </div>
       </section>
 
       <section className="panel lift-section">
+        <h3 className="lift-title">Win vs loss skew</h3>
         <div className="lift-head">
-          <div>
-            <h3>Win vs loss skew</h3>
-            <p className="hint">
-              How often something appears on winning runs vs losing runs (Δ =
-              win rate − loss rate). Elites/bosses use encounters faced in the
-              run map (re-import runs if coverage is 0).
-            </p>
-          </div>
           <div className="lift-controls">
             <label className="field inline-field">
               <span>Item type</span>
@@ -179,7 +162,7 @@ export function Insights({ runs }: InsightsProps) {
                 value={liftKind}
                 onChange={(e) => setLiftKind(e.target.value as LiftKind)}
               >
-                <option value="cards">Cards (deck, no starters)</option>
+                <option value="cards">Cards</option>
                 <option value="relics">Relics</option>
                 <option value="elites">Elites faced</option>
                 <option value="bosses">Bosses faced</option>
@@ -217,7 +200,7 @@ export function Insights({ runs }: InsightsProps) {
               <span>Min appearances</span>
               <input
                 type="number"
-                min={2}
+                min={1}
                 max={50}
                 value={minAppearances}
                 onChange={(e) => setMinAppearances(Number(e.target.value))}
@@ -234,80 +217,116 @@ export function Insights({ runs }: InsightsProps) {
           </p>
         )}
 
-        <p className="hint lift-coverage">
-          Skew sample: {skewRuns.length} runs · cards {deckCoverage} · relics{" "}
-          {relicCoverage} · elites {eliteCoverage} · bosses {bossCoverage}
-        </p>
-
-        <div className="lift-tables">
-          <LiftTable
-            title="Shows up more in wins"
-            subtitle="Positive Δ"
-            rows={skewWin}
-            emptyReason={emptyReason.wins}
-            iconKind={skewIconKind(liftKind)}
-            rowKey={(row) => row.label}
-          />
-          <LiftTable
-            title="Shows up more in losses"
-            subtitle="Negative Δ"
-            rows={skewLoss}
-            emptyReason={emptyReason.losses}
-            iconKind={skewIconKind(liftKind)}
-            rowKey={(row) => row.label}
-          />
-        </div>
+        <LiftSkewGrid
+          winRows={skewWin}
+          lossRows={skewLoss}
+          winEmpty={emptyReason.wins}
+          lossEmpty={emptyReason.losses}
+          iconKind={skewIconKind(liftKind)}
+        />
       </section>
     </div>
   );
 }
 
-function DeathCell({
-  rows,
+type DeathRow = {
+  label: string;
+  count: number;
+  id?: string;
+  actIndex?: number | null;
+};
+
+const DEATH_ROWS_PER_ACT = 8;
+
+/** One horizontal band per rank index so Act 1–3 stay aligned. */
+function DeathTierRows({
+  tier,
+  label,
+  byAct,
+}: {
+  tier: EncounterTier;
+  label: string;
+  byAct: DeathRow[][];
+}) {
+  const perAct = byAct.map((rows) => rows.slice(0, DEATH_ROWS_PER_ACT));
+  const maxLen = Math.max(0, ...perAct.map((rows) => rows.length));
+  const rowCount = maxLen === 0 ? 1 : maxLen;
+
+  return (
+    <div
+      className="death-tier-block"
+      style={{ ["--death-rows" as string]: String(rowCount) }}
+    >
+      <div className="death-matrix-row-head">{label}</div>
+      {Array.from({ length: rowCount }, (_, rowIndex) =>
+        ACT_COLUMNS.map((actIndex, colIndex) => {
+          const rows = perAct[colIndex]!;
+          const row = rows[rowIndex];
+          const max = rows[0]?.count ?? 1;
+          return (
+            <DeathMatrixEntry
+              key={`${actIndex}-${rowIndex}`}
+              row={row}
+              tier={tier}
+              actIndex={actIndex}
+              maxCount={max}
+              tierEmpty={maxLen === 0}
+            />
+          );
+        }),
+      )}
+    </div>
+  );
+}
+
+function DeathMatrixEntry({
+  row,
   tier,
   actIndex,
+  maxCount,
+  tierEmpty,
 }: {
-  rows: { label: string; count: number; id?: string; actIndex?: number | null }[];
+  row?: DeathRow;
   tier: EncounterTier;
   actIndex: number;
+  maxCount: number;
+  tierEmpty: boolean;
 }) {
-  const max = rows[0]?.count ?? 1;
-  if (rows.length === 0) {
+  if (tierEmpty || !row) {
     return (
-      <div className="death-matrix-cell empty">
-        <p className="muted">—</p>
+      <div className="death-matrix-entry empty">
+        <span className="muted">—</span>
       </div>
     );
   }
+
+  const showBossIcon = tier === "boss" && row.id;
+
   return (
-    <div className="death-matrix-cell">
-      <table className="rank-table compact-rank">
-        <tbody>
-          {rows.slice(0, 8).map((row) => (
-            <tr key={`${row.id ?? row.label}#${row.actIndex ?? ""}`}>
-              <td className="name-cell">
-                {tier === "boss" && row.id ? (
-                  <GameIcon
-                    className="game-icon row-icon"
-                    src={bossEncounterIconUrl(row.id, actIndex)}
-                    alt={row.label}
-                  />
-                ) : null}
-                <span>{row.label}</span>
-              </td>
-              <td className="num">{row.count}</td>
-              <td className="bar-cell">
-                <div className="bar-track">
-                  <div
-                    className="bar-fill bar-loss"
-                    style={{ width: `${(row.count / max) * 100}%` }}
-                  />
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="death-matrix-entry">
+      <div className="name-cell">
+        {showBossIcon ? (
+          <GameIcon
+            className="game-icon row-icon"
+            src={bossEncounterIconUrl(row.id!, actIndex)}
+            alt={row.label}
+          />
+        ) : (
+          <span className="death-icon-slot" aria-hidden />
+        )}
+        <span className="death-name" title={row.label}>
+          {row.label}
+        </span>
+      </div>
+      <span className="num">{row.count}</span>
+      <div className="bar-cell">
+        <div className="bar-track">
+          <div
+            className="bar-fill bar-loss"
+            style={{ width: `${(row.count / maxCount) * 100}%` }}
+          />
+        </div>
+      </div>
     </div>
   );
 }
@@ -371,93 +390,121 @@ function buildEmptyReason(
   };
 }
 
-function LiftTable({
-  title,
-  subtitle,
-  rows,
-  emptyReason,
-  rowKey,
+/** Win/loss skew tables share row bands so borders line up across columns. */
+function LiftSkewGrid({
+  winRows,
+  lossRows,
+  winEmpty,
+  lossEmpty,
   iconKind,
 }: {
-  title: string;
-  subtitle: string;
-  emptyReason: string;
-  rowKey: (row: { label: string }) => string;
+  winRows: LiftStat[];
+  lossRows: LiftStat[];
+  winEmpty: string;
+  lossEmpty: string;
   iconKind: "relic" | "boss" | null;
-  rows: {
-    id: string;
-    label: string;
-    winWith: number;
-    lossWith: number;
-    winTotal: number;
-    lossTotal: number;
-    winRate: number;
-    lossRate: number;
-    delta: number;
-  }[];
 }) {
+  const rowCount = Math.max(winRows.length, lossRows.length);
+  const bothEmpty = rowCount === 0;
+
   return (
-    <LiftCard title={title} subtitle={subtitle}>
-      {rows.length === 0 ? (
-        <p className="muted">{emptyReason}</p>
+    <div className="lift-skew-grid">
+      <div className="lift-skew-headers">
+        <div className="lift-card">
+          <h4>Shows up more in wins</h4>
+          <p className="hint">Positive Δ</p>
+        </div>
+        <div className="lift-card">
+          <h4>Shows up more in losses</h4>
+          <p className="hint">Negative Δ</p>
+        </div>
+      </div>
+
+      {bothEmpty ? (
+        <div className="lift-skew-empty-row">
+          <p className="muted">{winEmpty}</p>
+          <p className="muted">{lossEmpty}</p>
+        </div>
       ) : (
-        <table className="rank-table compact-rank lift-rank">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Win runs</th>
-              <th>Loss runs</th>
-              <th>Δ</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={rowKey(row)}>
-                <td className="name-cell">
-                  {iconKind ? (
-                    <GameIcon
-                      className="game-icon row-icon"
-                      src={iconUrlForGameId(row.id, iconKind)}
-                      alt={row.label}
-                    />
-                  ) : null}
-                  <span>{row.label}</span>
-                </td>
-                <td className="num">
-                  {row.winWith}/{row.winTotal}
-                  <span className="sub"> {pct(row.winRate)}</span>
-                </td>
-                <td className="num">
-                  {row.lossWith}/{row.lossTotal}
-                  <span className="sub"> {pct(row.lossRate)}</span>
-                </td>
-                <td className={`num delta ${row.delta >= 0 ? "pos" : "neg"}`}>
-                  {row.delta >= 0 ? "+" : ""}
-                  {pct(row.delta)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <>
+          <div className="lift-skew-colhead lift-skew-row">
+            <LiftSkewColHead />
+            <LiftSkewColHead />
+          </div>
+          {Array.from({ length: rowCount }, (_, i) => (
+            <div className="lift-skew-row" key={i}>
+              <LiftSkewSide
+                row={winRows[i]}
+                iconKind={iconKind}
+                emptyNote={i === 0 && winRows.length === 0 ? winEmpty : null}
+              />
+              <LiftSkewSide
+                row={lossRows[i]}
+                iconKind={iconKind}
+                emptyNote={i === 0 && lossRows.length === 0 ? lossEmpty : null}
+              />
+            </div>
+          ))}
+        </>
       )}
-    </LiftCard>
+    </div>
   );
 }
 
-function LiftCard({
-  title,
-  subtitle,
-  children,
-}: {
-  title: string;
-  subtitle: string;
-  children: ReactNode;
-}) {
+function LiftSkewColHead() {
   return (
-    <div className="lift-card">
-      <h4>{title}</h4>
-      <p className="hint">{subtitle}</p>
-      {children}
+    <div className="lift-skew-side lift-skew-side--head">
+      <span>Name</span>
+      <span>Win runs</span>
+      <span>Loss runs</span>
+      <span>Δ</span>
+    </div>
+  );
+}
+
+function LiftSkewSide({
+  row,
+  iconKind,
+  emptyNote,
+}: {
+  row?: LiftStat;
+  iconKind: "relic" | "boss" | null;
+  emptyNote: string | null;
+}) {
+  if (!row) {
+    return (
+      <div className="lift-skew-side lift-skew-side--blank" aria-hidden>
+        {emptyNote ? <p className="muted lift-skew-empty-note">{emptyNote}</p> : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className="lift-skew-side">
+      <div className="name-cell">
+        {iconKind ? (
+          <GameIcon
+            className="game-icon row-icon"
+            src={iconUrlForGameId(row.id, iconKind)}
+            alt={row.label}
+          />
+        ) : null}
+        <span className="lift-name" title={row.label}>
+          {row.label}
+        </span>
+      </div>
+      <span className="num">
+        {row.winWith}/{row.winTotal}
+        <span className="sub"> {pct(row.winRate)}</span>
+      </span>
+      <span className="num">
+        {row.lossWith}/{row.lossTotal}
+        <span className="sub"> {pct(row.lossRate)}</span>
+      </span>
+      <span className={`num delta ${row.delta >= 0 ? "pos" : "neg"}`}>
+        {row.delta >= 0 ? "+" : ""}
+        {pct(row.delta)}
+      </span>
     </div>
   );
 }
