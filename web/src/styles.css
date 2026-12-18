@@ -107,10 +107,14 @@ h2 {
   color: var(--win);
 }
 
-.run-summary-sep,
-.run-summary-total {
+.run-summary-sep {
   color: var(--muted);
   font-weight: 500;
+}
+
+.run-summary-losses {
+  color: var(--loss);
+  font-weight: 600;
 }
 
 .matrix-title-row {

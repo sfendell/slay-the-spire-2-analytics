@@ -60,10 +60,12 @@ export function MultiplayerStats({
 
   const summary = useMemo(() => {
     let wins = 0;
+    let losses = 0;
     for (const r of runs) {
       if (r.win && !r.wasAbandoned) wins += 1;
+      else losses += 1;
     }
-    return { wins, total: runs.length };
+    return { wins, losses };
   }, [runs]);
 
   if (runs.length === 0) {
@@ -82,7 +84,7 @@ export function MultiplayerStats({
     <main className="panel mp-page">
       <header className="mp-header">
         <h2>Multiplayer statistics</h2>
-        <CompactRunSummary wins={summary.wins} total={summary.total} />
+        <CompactRunSummary wins={summary.wins} losses={summary.losses} />
       </header>
 
       {missingPartnerIds > 0 && (

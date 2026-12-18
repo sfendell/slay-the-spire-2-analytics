@@ -520,7 +520,7 @@ export function App() {
                 <h2>Record matrix</h2>
                 <CompactRunSummary
                   wins={summary.wins}
-                  total={summary.total}
+                  losses={summary.losses}
                 />
               </div>
               <p className="hint">
