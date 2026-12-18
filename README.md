@@ -54,3 +54,5 @@ cd web && npm run extract-icons
 ```
 
 Requires **clang** (builds `scripts/bcdec/ctex2png` once) and **Pillow** in `../.venv-icons` (or system `python3` with Pillow) for WebP payloads and top-bar compositing. Boss portraits are the same `images/ui/run_history/*_boss` assets as the combat top bar (`NTopBarBossIcon`); elite/normal death rows have no per-enemy icons in the shipped data.
+
+**Card portraits** (Insights hover tooltips) live under `web/public/assets/cards/` (gitignored). `npm run extract-icons` pulls them from the `.pck`; `npm run compress-cards` resizes to 200px and writes opaque WebP (~4 MB total). `npm run build:pages` runs compression automatically before deploy.
