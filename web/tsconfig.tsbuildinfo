@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/utils.ts","./src/vite-env.d.ts","./scripts/ingest-core.ts","./scripts/ingest.ts","./scripts/vite-api-plugin.ts","./vite.config.ts"],"version":"5.8.3"}
