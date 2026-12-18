@@ -36,6 +36,8 @@ export type RunSummary = {
   deathActIndex: number | null;
   badges: string[];
   runBadges: RunBadge[];
+  /** Co-op only: badges earned per Steam player in that run. */
+  partyBadges?: Record<string, RunBadge[]>;
   modifiers: string[];
   isCustomGame: boolean;
   dreadStreak: number | null;

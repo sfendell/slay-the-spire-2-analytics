@@ -28,6 +28,24 @@ function slugToCardId(slug: string): string {
   return `CARD.${slug.toUpperCase()}`;
 }
 
+/** Portrait folder on disk for tooltips (includes curse / status / token / quest). */
+const PORTRAIT_ONLY_FOLDERS = ["curse", "status", "token", "quest"] as const;
+
+export function resolvePortraitFolder(
+  slug: string,
+  folders: Iterable<string>,
+): string | null {
+  const pool = resolveCardPool(slug, folders);
+  if (pool) return pool;
+  const set = new Set(folders);
+  for (const f of PORTRAIT_ONLY_FOLDERS) {
+    if (set.has(f)) return f;
+  }
+  if (set.has("event")) return "event";
+  const only = [...set];
+  return only.length === 1 ? only[0]! : null;
+}
+
 export function resolveCardPool(
   slug: string,
   folders: Iterable<string>,
@@ -54,6 +72,8 @@ export type CardCategoryCatalog = {
   source: string;
   byCardId: Record<string, CardPool | null>;
   bySlug: Record<string, CardPool | null>;
+  portraitFolderByCardId: Record<string, string | null>;
+  portraitFolderBySlug: Record<string, string | null>;
 };
 
 export function buildCardCategoryCatalog(
@@ -74,11 +94,16 @@ export function buildCardCategoryCatalog(
 
   const bySlug: Record<string, CardPool | null> = {};
   const byCardId: Record<string, CardPool | null> = {};
+  const portraitFolderBySlug: Record<string, string | null> = {};
+  const portraitFolderByCardId: Record<string, string | null> = {};
 
   for (const [slug, folders] of bySlugFolders) {
     const pool = resolveCardPool(slug, folders);
+    const portraitFolder = resolvePortraitFolder(slug, folders);
     bySlug[slug] = pool;
     byCardId[slugToCardId(slug)] = pool;
+    portraitFolderBySlug[slug] = portraitFolder;
+    portraitFolderByCardId[slugToCardId(slug)] = portraitFolder;
   }
 
   return {
@@ -86,5 +111,7 @@ export function buildCardCategoryCatalog(
     source,
     byCardId,
     bySlug,
+    portraitFolderByCardId,
+    portraitFolderBySlug,
   };
 }

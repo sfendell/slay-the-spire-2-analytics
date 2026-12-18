@@ -4,8 +4,14 @@ import { sanitizeProfilePlayerIds } from "../shared/partnerAscension";
 import type { CellSelection, Filters, RunSummary, RunsPayload } from "./types";
 import { CompactRunSummary } from "./CompactRunSummary";
 import { Drilldown } from "./Drilldown";
+import { MatrixCell } from "./MatrixCell";
 import { Insights } from "./Insights";
 import { MultiplayerStats } from "./MultiplayerStats";
+import {
+  readAppViewFromUrl,
+  writeAppViewToUrl,
+  type AppView,
+} from "./appViewUrl";
 import { UploadPanel } from "./UploadPanel";
 import {
   clearStoredRuns,
@@ -18,7 +24,6 @@ import {
   defaultGameModesFromRuns,
   formatCharacter,
   formatMode,
-  formatPct,
   isSingleplayerRun,
   runMatchesFilters,
   runsForCell,
@@ -80,9 +85,12 @@ export function App() {
     null,
   );
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
-  const [view, setView] = useState<"matrix" | "insights" | "multiplayer">(
-    "matrix",
-  );
+  const [view, setViewState] = useState<AppView>(readAppViewFromUrl);
+
+  const setView = useCallback((next: AppView) => {
+    setViewState(next);
+    writeAppViewToUrl(next);
+  }, []);
 
   const applyPayload = useCallback((next: RunsPayload, resetFilters: boolean) => {
     const profilePlayerIds = sanitizeProfilePlayerIds(
@@ -464,7 +472,7 @@ export function App() {
                               cellSelection.ascension === a;
                             return (
                               <td key={a} className={selected ? "td-selected" : ""}>
-                                <Cell
+                                <MatrixCell
                                   cell={cell}
                                   selected={selected}
                                   onClick={() => openCell(char, a, cell.total)}
@@ -473,7 +481,7 @@ export function App() {
                             );
                           })}
                           <td className="total-cell">
-                            <Cell
+                            <MatrixCell
                               cell={{
                                 wins: tW,
                                 losses: tL,
@@ -508,55 +516,6 @@ export function App() {
         </>
       )}
     </div>
-  );
-}
-
-function Cell({
-  cell,
-  selected,
-  onClick,
-}: {
-  cell: { wins: number; losses: number; total: number };
-  selected?: boolean;
-  onClick?: () => void;
-}) {
-  const decided = cell.wins + cell.losses;
-  const rate = decided > 0 ? cell.wins / decided : 0;
-  const body = (
-    <>
-      <div className="cell-nums">
-        <span className="w">{cell.wins}</span>
-        <span className="sep">–</span>
-        <span className="l">{cell.losses}</span>
-      </div>
-      <div className="bar-track">
-        <div className="bar-fill" style={{ width: `${rate * 100}%` }} />
-      </div>
-      <div className="cell-pct">{formatPct(cell.wins, decided)}</div>
-    </>
-  );
-
-  if (cell.total === 0) {
-    return <div className="cell cell-empty-wrap">—</div>;
-  }
-
-  if (!onClick) {
-    return (
-      <div className="cell" title={`${cell.wins}W / ${cell.losses}L`}>
-        {body}
-      </div>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      className={`cell cell-btn ${selected ? "cell-selected" : ""}`}
-      title={`${cell.wins}W / ${cell.losses}L — view runs`}
-      onClick={onClick}
-    >
-      {body}
-    </button>
   );
 }
 

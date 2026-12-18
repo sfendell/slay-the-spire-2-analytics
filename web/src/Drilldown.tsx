@@ -10,7 +10,9 @@ import {
 } from "./utils";
 
 type DrilldownProps = {
-  selection: CellSelection;
+  selection?: CellSelection;
+  /** Overrides default character / ascension title when set. */
+  heading?: string;
   runs: RunSummary[];
   selectedRunId: string | null;
   onSelectRun: (id: string) => void;
@@ -19,21 +21,24 @@ type DrilldownProps = {
 
 export function Drilldown({
   selection,
+  heading,
   runs,
   selectedRunId,
   onSelectRun,
   onClose,
 }: DrilldownProps) {
   const selected = runs.find((r) => r.id === selectedRunId) ?? null;
+  const title =
+    heading ??
+    (selection
+      ? `${formatCharacter(selection.character)} · Ascension ${selection.ascension}`
+      : "Runs");
 
   return (
     <section className="drilldown panel">
       <div className="drilldown-head">
         <div>
-          <h2>
-            {formatCharacter(selection.character)} · Ascension{" "}
-            {selection.ascension}
-          </h2>
+          <h2>{title}</h2>
           <p className="hint">
             {runs.length} run{runs.length === 1 ? "" : "s"} matching current
             filters · click a row for full details

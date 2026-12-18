@@ -35,6 +35,7 @@ export function normalizeRun(run: RunSummary): RunSummary {
     deathActIndex: run.deathActIndex ?? null,
     badges: run.badges ?? [],
     runBadges: migrateRunBadges(run.badges, run.runBadges),
+    partyBadges: run.partyBadges,
     modifiers: run.modifiers ?? [],
     acts: run.acts ?? [],
     isCustomGame: run.isCustomGame ?? false,

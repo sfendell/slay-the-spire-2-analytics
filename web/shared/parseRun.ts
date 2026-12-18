@@ -8,7 +8,7 @@ import {
   normalizePlayerId,
   quoteSteamIdsInRunJson,
 } from "./steamIdString";
-import type { RunSummary } from "../src/types";
+import type { RunBadge, RunSummary } from "../src/types";
 
 type RawPlayer = {
   id?: string | number;
@@ -153,6 +153,27 @@ export function parseRunFromText(
     ),
   ];
 
+  let partyBadges: Record<string, RunBadge[]> | undefined;
+  if ((raw.players?.length ?? 0) > 1) {
+    const map: Record<string, RunBadge[]> = {};
+    for (const p of raw.players ?? []) {
+      if (p.id == null || !isLikelySteamId(p.id)) continue;
+      const pid = normalizePlayerId(p.id);
+      const list =
+        p.badges
+          ?.map((b) => {
+            if (!b.id) return null;
+            return {
+              id: b.id.toUpperCase(),
+              rarity: b.rarity?.toLowerCase() ?? "unknown",
+            };
+          })
+          .filter((x): x is { id: string; rarity: string } => x != null) ?? [];
+      if (list.length) map[pid] = list;
+    }
+    if (Object.keys(map).length > 0) partyBadges = map;
+  }
+
   return {
     id,
     startTime: raw.start_time ?? startFromName,
@@ -182,6 +203,7 @@ export function parseRunFromText(
     deathActIndex: killAct,
     badges,
     runBadges,
+    partyBadges,
     modifiers: raw.modifiers ?? [],
     isCustomGame: Boolean(raw.is_custom_game),
     dreadStreak: raw.dread_streak ?? null,

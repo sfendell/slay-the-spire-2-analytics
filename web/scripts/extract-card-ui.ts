@@ -129,5 +129,13 @@ export async function extractCardUiAssets(
     );
   }
 
+  const badgeLocEntry = pck.getEntryByPath("localization/eng/badges.json");
+  if (badgeLocEntry) {
+    writeFileSync(
+      join(__dirname, "../shared/badgeLocalizationEng.json"),
+      await badgeLocEntry.getContent(),
+    );
+  }
+
   return { ok, fail };
 }

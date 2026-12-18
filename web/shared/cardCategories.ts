@@ -6,6 +6,8 @@ export { CARD_POOLS, type CardPool };
 const catalog = rawCatalog as {
   byCardId: Record<string, CardPool | null>;
   bySlug: Record<string, CardPool | null>;
+  portraitFolderByCardId?: Record<string, string | null>;
+  portraitFolderBySlug?: Record<string, string | null>;
 };
 
 export function cardIdToSlug(cardId: string): string {
@@ -17,6 +19,17 @@ export function cardPoolForId(cardId: string): CardPool | null {
     catalog.byCardId[cardId] ??
     catalog.bySlug[cardIdToSlug(cardId)] ??
     null
+  );
+}
+
+/** Disk folder under `assets/cards/` for portraits (works for curse / status / event too). */
+export function portraitFolderForId(cardId: string): string | null {
+  const norm = cardId.startsWith("CARD.") ? cardId : `CARD.${cardId}`;
+  const slug = cardIdToSlug(norm);
+  return (
+    catalog.portraitFolderByCardId?.[norm] ??
+    catalog.portraitFolderBySlug?.[slug] ??
+    cardPoolForId(norm)
   );
 }
 

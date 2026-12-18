@@ -1,4 +1,8 @@
-import { cardPoolForId, type CardPool } from "./cardCategories";
+import { type CardPool } from "./cardCategories";
+import {
+  portraitFolderForCardPortrait,
+  portraitSlugForCardId,
+} from "./cardPortraitPaths";
 
 export type CardFrameKind = "attack" | "skill" | "power";
 
@@ -72,10 +76,10 @@ export function energyIconUrl(pool: CardPool | null): string {
 }
 
 export function cardPortraitUrl(cardId: string): string | null {
-  const pool = cardPoolForId(normalizeCardId(cardId));
-  if (!pool || pool === "event") return null;
-  const slug = cardKey(cardId).toLowerCase();
-  return `${assetBase}cards/${pool}/${slug}.webp`;
+  const folder = portraitFolderForCardPortrait(normalizeCardId(cardId));
+  if (!folder) return null;
+  const slug = portraitSlugForCardId(normalizeCardId(cardId));
+  return `${assetBase}cards/${folder}/${slug}.webp`;
 }
 
 export { cardKey };

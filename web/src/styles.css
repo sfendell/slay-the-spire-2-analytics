@@ -953,6 +953,13 @@ button:disabled {
   flex: 1;
 }
 
+.mp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
 .mp-page {
   display: flex;
   flex-direction: column;
@@ -980,8 +987,93 @@ button:disabled {
   margin: 0 0 0.75rem;
 }
 
-.mp-ascension-section {
-  margin-top: -0.25rem;
+.mp-party-section {
+  margin-top: 0.5rem;
+}
+
+.mp-party-matrix th,
+.mp-party-matrix td {
+  vertical-align: middle;
+}
+
+.mp-party-label {
+  font-weight: 600;
+}
+
+.mp-player-badge-section {
+  margin-top: 1.25rem;
+}
+
+.mp-player-badge-matrix th,
+.mp-player-badge-matrix td {
+  vertical-align: middle;
+}
+
+.mp-badge-col-head {
+  padding: 0.35rem 0.25rem !important;
+  min-width: 2.5rem;
+  text-align: center;
+}
+
+.mp-badge-matrix-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.mp-player-badge-matrix td.mp-badge-matrix-cell {
+  text-align: center;
+  min-width: 2.5rem;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.mp-player-badge-matrix td.mp-badge-matrix-cell--tiered {
+  min-width: 4.25rem;
+  font-size: 0.8rem;
+}
+
+.mp-badge-tier-nums {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  white-space: nowrap;
+}
+
+.mp-badge-tier-nums .rarity {
+  font-weight: 600;
+}
+
+.mp-badge-tier-nums .rarity.bronze {
+  color: #c98a5a;
+}
+
+.mp-badge-tier-nums .rarity.silver {
+  color: #a8b4c4;
+}
+
+.mp-badge-tier-nums .rarity.gold {
+  color: #d4af37;
+}
+
+.mp-badge-tier-nums .mp-badge-tier-zero {
+  opacity: 0.4;
+  font-weight: 500;
+}
+
+.mp-badge-tier-sep {
+  font-weight: 400;
+  user-select: none;
+}
+
+.mp-badge-you {
+  font-size: 0.8rem;
+  font-weight: 400;
 }
 
 .mp-ascension-matrix th,
@@ -1392,6 +1484,41 @@ button:disabled {
   border: 1px solid var(--accent);
   background: rgba(201, 162, 39, 0.08);
   font-size: 0.9rem;
+}
+
+.badge-tooltip-anchor {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.badge-tooltip-floating {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  width: min(280px, calc(100vw - 16px));
+  padding: 0.55rem 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--text);
+  background: #2a2318;
+  border: 2px solid #5c4a32;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.badge-tooltip-title {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.badge-tooltip-line {
+  margin: 0 0 0.35rem;
+}
+
+.badge-tooltip-line:last-child {
+  margin-bottom: 0;
 }
 
 .card-tooltip-anchor {
