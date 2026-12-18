@@ -1004,6 +1004,51 @@ button:disabled {
   margin-top: 1.25rem;
 }
 
+.solo-badge-section {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.solo-badge-matrix tbody th.rarity {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.solo-badge-matrix tbody th.rarity.bronze {
+  color: #c98a5a;
+}
+
+.solo-badge-matrix tbody th.rarity.silver {
+  color: #a8b4c4;
+}
+
+.solo-badge-matrix tbody th.rarity.gold {
+  color: #d4af37;
+}
+
+.mp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.mp-section-head h3 {
+  margin: 0;
+}
+
+.mp-badge-matrix-tabs {
+  flex-shrink: 0;
+}
+
+.mp-badge-player-runs {
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
 .mp-player-badge-matrix th,
 .mp-player-badge-matrix td {
   vertical-align: middle;
@@ -1035,6 +1080,14 @@ button:disabled {
 .mp-player-badge-matrix td.mp-badge-matrix-cell--tiered {
   min-width: 4.25rem;
   font-size: 0.8rem;
+}
+
+.mp-player-badge-matrix td.mp-badge-matrix-cell--proportion {
+  font-size: 0.75rem;
+}
+
+.mp-player-badge-matrix td.mp-badge-matrix-cell--tiered.mp-badge-matrix-cell--proportion {
+  min-width: 5.5rem;
 }
 
 .mp-badge-tier-nums {

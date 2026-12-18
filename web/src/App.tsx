@@ -5,6 +5,7 @@ import type { CellSelection, Filters, RunSummary, RunsPayload } from "./types";
 import { CompactRunSummary } from "./CompactRunSummary";
 import { Drilldown } from "./Drilldown";
 import { MatrixCell } from "./MatrixCell";
+import { SoloBadgeMatrixSection } from "./SoloBadgeMatrixSection";
 import { Insights } from "./Insights";
 import { MultiplayerStats } from "./MultiplayerStats";
 import {
@@ -495,6 +496,7 @@ export function App() {
                   </tbody>
                 </table>
               </div>
+              <SoloBadgeMatrixSection runs={singleplayerRuns} />
             </main>
 
               {cellSelection && (

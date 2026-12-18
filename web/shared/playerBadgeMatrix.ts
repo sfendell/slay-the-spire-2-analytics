@@ -14,6 +14,8 @@ export type PlayerBadgeMatrix = {
   playerSteamIds: string[];
   profileSteamIds: string[];
   badgeIds: string[];
+  /** Co-op runs this player appears in (with party badge data). */
+  playerRunCounts: Map<string, number>;
   /** playerId → badgeId → counts by rarity */
   counts: Map<string, Map<string, BadgeRarityCounts>>;
 };
@@ -41,6 +43,7 @@ export function buildPlayerBadgeMatrix(
   const playerSet = new Set<string>();
   const badgeSet = new Set<string>();
   const counts = new Map<string, Map<string, BadgeRarityCounts>>();
+  const playerRunCounts = new Map<string, number>();
 
   for (const run of runs) {
     const party = run.partyBadges;
@@ -48,6 +51,7 @@ export function buildPlayerBadgeMatrix(
     for (const [playerId, badges] of Object.entries(party)) {
       if (!isLikelySteamId(playerId)) continue;
       playerSet.add(playerId);
+      playerRunCounts.set(playerId, (playerRunCounts.get(playerId) ?? 0) + 1);
       let row = counts.get(playerId);
       if (!row) {
         row = new Map();
@@ -84,7 +88,13 @@ export function buildPlayerBadgeMatrix(
     (a, b) => (badgeTotals.get(b) ?? 0) - (badgeTotals.get(a) ?? 0),
   );
 
-  return { playerSteamIds, profileSteamIds, badgeIds, counts };
+  return {
+    playerSteamIds,
+    profileSteamIds,
+    badgeIds,
+    playerRunCounts,
+    counts,
+  };
 }
 
 function badgeTotal(counts: BadgeRarityCounts | undefined): number {
@@ -108,4 +118,17 @@ export function playerBadgeCount(
   return badgeTotal(
     matrix.counts.get(playerId)?.get(badgeId),
   );
+}
+
+export function playerCoopRunCount(
+  matrix: PlayerBadgeMatrix,
+  playerId: string,
+): number {
+  return matrix.playerRunCounts.get(playerId) ?? 0;
+}
+
+export function badgeRate(count: number, runs: number): number {
+  if (runs <= 0) return 0;
+  const raw = count / runs;
+  return Math.round(raw * 100) / 100;
 }

@@ -169,7 +169,7 @@ export function parseRunFromText(
             };
           })
           .filter((x): x is { id: string; rarity: string } => x != null) ?? [];
-      if (list.length) map[pid] = list;
+      map[pid] = list;
     }
     if (Object.keys(map).length > 0) partyBadges = map;
   }

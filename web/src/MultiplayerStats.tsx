@@ -1,9 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  aggregateRunBadges,
-  dominantRarity,
-  formatBadgeLabel,
-} from "../shared/badges";
+import { formatBadgeLabel } from "../shared/badges";
 import { uniqueCoopSteamIds } from "../shared/coopPartners";
 import {
   partyCombinationMatrix,
@@ -12,10 +8,16 @@ import {
 } from "../shared/partyCombination";
 import { badgeHasRarityTiers } from "../shared/badgeLocalization";
 import {
+  badgeRate,
   buildPlayerBadgeMatrix,
   playerBadgeRarityCounts,
+  playerCoopRunCount,
   type BadgeRarityCounts,
 } from "../shared/playerBadgeMatrix";
+import {
+  formatBadgeMatrixValue,
+  type BadgeMatrixMode,
+} from "../shared/soloBadgeMatrix";
 import {
   runsMissingPartnerIds,
   sanitizeProfilePlayerIds,
@@ -28,6 +30,7 @@ import type { SteamIdNameMap } from "../shared/steamDisplayNames";
 import type { RunSummary } from "./types";
 import { CompactRunSummary } from "./CompactRunSummary";
 import { Drilldown } from "./Drilldown";
+import { BadgeMatrixModeToggle } from "./BadgeMatrixModeToggle";
 import { BadgeTooltip } from "./BadgeTooltip";
 import { GameIcon } from "./GameIcon";
 import { coopBadgeIconUrl } from "./gameIcons";
@@ -66,6 +69,9 @@ export function MultiplayerStats({
     null,
   );
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
+  const [badgeMatrixMode, setBadgeMatrixMode] = useState<BadgeMatrixMode>(
+    "count",
+  );
 
   const steamIdsToResolve = useMemo(
     () => uniqueCoopSteamIds(runs, profilePlayerIds),
@@ -77,7 +83,6 @@ export function MultiplayerStats({
     void resolveSteamDisplayNames(steamIdsToResolve).then(setSteamNames);
   }, [steamIdsToResolve]);
 
-  const badges = useMemo(() => aggregateRunBadges(runs), [runs]);
   const missingPartnerIds = useMemo(() => runsMissingPartnerIds(runs), [runs]);
 
   const badgeMatrix = useMemo(
@@ -180,63 +185,18 @@ export function MultiplayerStats({
           />
         ))}
 
-        <section className="mp-section">
-          <h3>Post-game badges</h3>
-          {badges.length === 0 ? (
-            <p className="muted">No badge data in these runs.</p>
-          ) : (
-            <ul className="mp-badge-grid">
-              {badges.map((row) => {
-                const tone = dominantRarity(row);
-                return (
-                  <li
-                    key={row.id}
-                    className={`mp-badge-card mp-badge-card--${tone}`}
-                  >
-                    <BadgeTooltip badgeId={row.id}>
-                      <GameIcon
-                        className="mp-badge-icon"
-                        src={coopBadgeIconUrl(row.id)}
-                        alt={formatBadgeLabel(row.id)}
-                      />
-                    </BadgeTooltip>
-                    <div className="mp-badge-copy">
-                      <span className="mp-badge-name">
-                        {formatBadgeLabel(row.id)}
-                      </span>
-                      <span className="mp-badge-count">{row.total}×</span>
-                      <span className="mp-badge-rarities muted">
-                        {row.gold > 0 && (
-                          <span className="rarity gold">{row.gold} gold</span>
-                        )}
-                        {row.silver > 0 && (
-                          <span className="rarity silver">
-                            {row.silver} silver
-                          </span>
-                        )}
-                        {row.bronze > 0 && (
-                          <span className="rarity bronze">
-                            {row.bronze} bronze
-                          </span>
-                        )}
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-
         <section className="mp-section mp-player-badge-section">
-          <h3>Badges by player</h3>
-          <p className="hint small muted">
-            Times each player earned a badge in these co-op runs (including you).
-            Tiered badges show bronze / silver / gold counts.
-          </p>
+          <div className="mp-section-head">
+            <h3>Badges by player</h3>
+            <BadgeMatrixModeToggle
+              mode={badgeMatrixMode}
+              onChange={setBadgeMatrixMode}
+            />
+          </div>
           <PlayerBadgeMatrixTable
             matrix={badgeMatrix}
             steamNames={steamNames}
+            mode={badgeMatrixMode}
           />
         </section>
       </main>
@@ -392,9 +352,11 @@ function PartySizeSection({
 function PlayerBadgeMatrixTable({
   matrix,
   steamNames,
+  mode,
 }: {
   matrix: ReturnType<typeof buildPlayerBadgeMatrix>;
   steamNames: SteamIdNameMap;
+  mode: BadgeMatrixMode;
 }) {
   const profileSet = new Set(matrix.profileSteamIds);
   if (matrix.playerSteamIds.length === 0 || matrix.badgeIds.length === 0) {
@@ -426,41 +388,56 @@ function PlayerBadgeMatrixTable({
           </tr>
         </thead>
         <tbody>
-          {matrix.playerSteamIds.map((steamId) => (
-            <tr key={steamId}>
-              <th scope="row" className="mp-ascension-sticky">
-                <a
-                  href={steamProfileUrl(steamId)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {steamDisplayName(steamId, steamNames)}
-                </a>
-                {profileSet.has(steamId) ? (
-                  <span className="muted mp-badge-you"> · you</span>
-                ) : null}
-              </th>
-              {matrix.badgeIds.map((badgeId) => (
-                <td
-                  key={badgeId}
-                  className={`num mp-badge-matrix-cell${
-                    badgeHasRarityTiers(badgeId)
-                      ? " mp-badge-matrix-cell--tiered"
-                      : ""
-                  }`}
-                >
-                  <PlayerBadgeMatrixCell
-                    badgeId={badgeId}
-                    counts={playerBadgeRarityCounts(
-                      matrix,
-                      steamId,
-                      badgeId,
-                    )}
-                  />
-                </td>
-              ))}
-            </tr>
-          ))}
+          {matrix.playerSteamIds.map((steamId) => {
+            const playerRuns = playerCoopRunCount(matrix, steamId);
+            return (
+              <tr key={steamId}>
+                <th scope="row" className="mp-ascension-sticky">
+                  <a
+                    href={steamProfileUrl(steamId)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {steamDisplayName(steamId, steamNames)}
+                  </a>
+                  {profileSet.has(steamId) ? (
+                    <span className="muted mp-badge-you"> · you</span>
+                  ) : null}
+                  {mode === "proportion" ? (
+                    <span className="muted mp-badge-player-runs">
+                      {" "}
+                      · {playerRuns} runs
+                    </span>
+                  ) : null}
+                </th>
+                {matrix.badgeIds.map((badgeId) => (
+                  <td
+                    key={badgeId}
+                    className={`num mp-badge-matrix-cell${
+                      badgeHasRarityTiers(badgeId)
+                        ? " mp-badge-matrix-cell--tiered"
+                        : ""
+                    }${
+                      mode === "proportion"
+                        ? " mp-badge-matrix-cell--proportion"
+                        : ""
+                    }`}
+                  >
+                    <PlayerBadgeMatrixCell
+                      badgeId={badgeId}
+                      counts={playerBadgeRarityCounts(
+                        matrix,
+                        steamId,
+                        badgeId,
+                      )}
+                      mode={mode}
+                      playerRuns={playerRuns}
+                    />
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
@@ -470,9 +447,13 @@ function PlayerBadgeMatrixTable({
 function PlayerBadgeMatrixCell({
   badgeId,
   counts,
+  mode,
+  playerRuns,
 }: {
   badgeId: string;
   counts: BadgeRarityCounts;
+  mode: BadgeMatrixMode;
+  playerRuns: number;
 }) {
   const total =
     counts.bronze + counts.silver + counts.gold + counts.unknown;
@@ -481,32 +462,56 @@ function PlayerBadgeMatrixCell({
   }
 
   if (!badgeHasRarityTiers(badgeId)) {
-    return <>{total}</>;
+    return (
+      <>{formatBadgeMatrixValue(total, mode, playerRuns)}</>
+    );
   }
 
   return (
     <span className="mp-badge-tier-nums">
-      <TierCount tier="bronze" value={counts.bronze} />
+      <TierCount
+        tier="bronze"
+        count={counts.bronze}
+        mode={mode}
+        playerRuns={playerRuns}
+      />
       <span className="mp-badge-tier-sep muted">/</span>
-      <TierCount tier="silver" value={counts.silver} />
+      <TierCount
+        tier="silver"
+        count={counts.silver}
+        mode={mode}
+        playerRuns={playerRuns}
+      />
       <span className="mp-badge-tier-sep muted">/</span>
-      <TierCount tier="gold" value={counts.gold} />
+      <TierCount
+        tier="gold"
+        count={counts.gold}
+        mode={mode}
+        playerRuns={playerRuns}
+      />
     </span>
   );
 }
 
 function TierCount({
   tier,
-  value,
+  count,
+  mode,
+  playerRuns,
 }: {
   tier: "bronze" | "silver" | "gold";
-  value: number;
+  count: number;
+  mode: BadgeMatrixMode;
+  playerRuns: number;
 }) {
+  const display = formatBadgeMatrixValue(count, mode, playerRuns);
+  const isZero =
+    mode === "count" ? count === 0 : badgeRate(count, playerRuns) === 0;
   return (
     <span
-      className={`rarity ${tier}${value === 0 ? " mp-badge-tier-zero" : ""}`}
+      className={`rarity ${tier}${isZero ? " mp-badge-tier-zero" : ""}`}
     >
-      {value}
+      {display}
     </span>
   );
 }
