@@ -150,11 +150,6 @@ export function MultiplayerStats({
           <CompactRunSummary wins={summary.wins} losses={summary.losses} />
         </header>
 
-        <p className="hint">
-          Win–loss by party lineup (your Steam friends). Click a cell to list
-          matching runs below.
-        </p>
-
         {missingPartnerIds > 0 && (
           <p className="lift-warning">
             {missingPartnerIds} co-op run(s) are missing partner ids. Re-import
