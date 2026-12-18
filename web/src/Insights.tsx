@@ -141,8 +141,8 @@ export function Insights({ runs }: InsightsProps) {
           </p>
         )}
         <p className="insights-summary muted">
-          {wins} wins · {losses} losses ({defeats} in-combat defeats) ·{" "}
-          {runs.length} runs
+          Solo runs only — {wins} wins · {losses} losses ({defeats} in-combat
+          defeats) · {runs.length} runs
         </p>
       </header>
 

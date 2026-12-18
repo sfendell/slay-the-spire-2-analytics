@@ -19,6 +19,7 @@ import {
   formatCharacter,
   formatMode,
   formatPct,
+  isSingleplayerRun,
   runMatchesFilters,
   runsForCell,
 } from "./utils";
@@ -199,22 +200,25 @@ export function App() {
     return payload.runs.filter((r) => runMatchesFilters(r, filters));
   }, [payload, filters]);
 
-  const multiplayerRuns = useMemo(() => {
-    if (!payload || !filters) return [];
-    return payload.runs.filter(
-      (r) => (r.playerCount ?? 0) > 1 && runMatchesFilters(r, filters),
-    );
-  }, [payload, filters]);
+  const singleplayerRuns = useMemo(
+    () => filtered.filter(isSingleplayerRun),
+    [filtered],
+  );
 
-  const summary = useMemo(() => {
+  const multiplayerRuns = useMemo(
+    () => filtered.filter((r) => !isSingleplayerRun(r)),
+    [filtered],
+  );
+
+  const singleplayerSummary = useMemo(() => {
     let wins = 0;
     let losses = 0;
-    for (const r of filtered) {
+    for (const r of singleplayerRuns) {
       if (r.win && !r.wasAbandoned) wins += 1;
       else losses += 1;
     }
-    return { wins, losses, total: filtered.length };
-  }, [filtered]);
+    return { wins, losses, total: singleplayerRuns.length };
+  }, [singleplayerRuns]);
 
   const characters = useMemo(() => {
     if (!filters) return [];
@@ -231,23 +235,23 @@ export function App() {
   }, [filters]);
 
   const ascensions = useMemo(() => {
-    const set = new Set(filtered.map((r) => r.ascension));
+    const set = new Set(singleplayerRuns.map((r) => r.ascension));
     return [...set].sort((a, b) => a - b);
-  }, [filtered]);
+  }, [singleplayerRuns]);
 
   const matrix = useMemo(
-    () => aggregateMatrix(filtered, characters, ascensions),
-    [filtered, characters, ascensions],
+    () => aggregateMatrix(singleplayerRuns, characters, ascensions),
+    [singleplayerRuns, characters, ascensions],
   );
 
   const drilldownRuns = useMemo(() => {
     if (!cellSelection) return [];
     return runsForCell(
-      filtered,
+      singleplayerRuns,
       cellSelection.character,
       cellSelection.ascension,
     );
-  }, [filtered, cellSelection]);
+  }, [singleplayerRuns, cellSelection]);
 
   useEffect(() => {
     if (!cellSelection) return;
@@ -259,7 +263,7 @@ export function App() {
     if (total === 0) return;
     const next = { character, ascension };
     setCellSelection(next);
-    const list = runsForCell(filtered, character, ascension);
+    const list = runsForCell(singleplayerRuns, character, ascension);
     setSelectedRunId(list[0]?.id ?? null);
   };
 
@@ -301,7 +305,7 @@ export function App() {
               </button>
             )}
             <span className="meta" title={payload.source}>
-              {summary.total} runs · {payload.source}
+              {payload.runs.length} runs · {payload.source}
             </span>
           </div>
         )}
@@ -309,7 +313,7 @@ export function App() {
 
       {payload.runs.length === 0 ? (
         <p className="panel hint center-msg">
-          Upload your run history above to see the record matrix.
+          Upload your run history above to see singleplayer statistics.
         </p>
       ) : (
         <>
@@ -319,7 +323,7 @@ export function App() {
               className={view === "matrix" ? "tab on" : "tab"}
               onClick={() => setView("matrix")}
             >
-              Record matrix
+              Singleplayer statistics
             </button>
             <button
               type="button"
@@ -408,7 +412,7 @@ export function App() {
 
             <div className="main-stack">
             {view === "insights" ? (
-              <Insights runs={filtered} />
+              <Insights runs={singleplayerRuns} />
             ) : view === "multiplayer" ? (
               <MultiplayerStats
                 runs={multiplayerRuns}
@@ -418,15 +422,16 @@ export function App() {
               <>
             <main className="panel matrix-wrap">
               <div className="matrix-title-row">
-                <h2>Record matrix</h2>
+                <h2>Singleplayer statistics</h2>
                 <CompactRunSummary
-                  wins={summary.wins}
-                  losses={summary.losses}
+                  wins={singleplayerSummary.wins}
+                  losses={singleplayerSummary.losses}
                 />
               </div>
               <p className="hint">
-                Each cell shows wins–losses (abandoned = loss). Click a cell to
-                list matching runs and open one for details.
+                Solo runs only (co-op is under Multiplayer statistics). Each cell
+                shows wins–losses (abandoned = loss). Click a cell to list
+                matching runs and open one for details.
               </p>
               <div className="matrix-scroll">
                 <table className="matrix">

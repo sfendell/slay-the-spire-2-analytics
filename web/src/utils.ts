@@ -25,6 +25,11 @@ export const DEFAULT_EXCLUDED_GAME_MODES = new Set([
   "custom",
 ]);
 
+/** Solo runs only; co-op uses `playerCount` even when `gameMode` is standard. */
+export function isSingleplayerRun(run: RunSummary): boolean {
+  return (run.playerCount ?? 1) <= 1;
+}
+
 export function defaultGameModesFromRuns(runs: RunSummary[]): Set<string> {
   const modes = new Set(runs.map((r) => r.gameMode));
   for (const excluded of DEFAULT_EXCLUDED_GAME_MODES) modes.delete(excluded);
