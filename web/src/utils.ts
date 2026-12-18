@@ -18,6 +18,20 @@ export function formatMode(mode: string): string {
   return mode.charAt(0).toUpperCase() + mode.slice(1);
 }
 
+/** Game modes left off when resetting sidebar filters or loading new data. */
+export const DEFAULT_EXCLUDED_GAME_MODES = new Set([
+  "daily",
+  "blitz",
+  "custom",
+]);
+
+export function defaultGameModesFromRuns(runs: RunSummary[]): Set<string> {
+  const modes = new Set(runs.map((r) => r.gameMode));
+  for (const excluded of DEFAULT_EXCLUDED_GAME_MODES) modes.delete(excluded);
+  if (modes.size === 0) modes.add("standard");
+  return modes;
+}
+
 export function formatGameId(id: string): string {
   if (id === "NONE.NONE") return "—";
   const dot = id.lastIndexOf(".");
@@ -67,6 +81,7 @@ export function formatPct(wins: number, total: number): string {
 
 export function runMatchesFilters(run: RunSummary, f: Filters): boolean {
   if (!f.gameModes.has(run.gameMode)) return false;
+  if (run.isCustomGame && !f.gameModes.has("custom")) return false;
   if (!f.characters.has(run.character)) return false;
   if (run.ascension < f.minAscension || run.ascension > f.maxAscension) {
     return false;

@@ -14,6 +14,7 @@ import {
 import { parseUploadedFiles } from "./upload";
 import {
   aggregateMatrix,
+  defaultGameModesFromRuns,
   formatCharacter,
   formatMode,
   formatPct,
@@ -31,7 +32,7 @@ const CHARACTER_ORDER = [
 ];
 
 function defaultFilters(runs: RunSummary[]): Filters {
-  const gameModes = new Set(runs.map((r) => r.gameMode));
+  const gameModes = defaultGameModesFromRuns(runs);
   const characters = new Set(
     CHARACTER_ORDER.filter((c) => runs.some((r) => r.character === c)),
   );
@@ -48,7 +49,7 @@ function defaultFilters(runs: RunSummary[]): Filters {
     characters,
     minAscension: minA,
     maxAscension: maxA,
-    includeMultiplayer: true,
+    includeMultiplayer: false,
     outcome: "all",
     dateFrom: "",
     dateTo: "",
