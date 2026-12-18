@@ -5,7 +5,13 @@ import {
 } from "../shared/encounters";
 import { GameIcon } from "./GameIcon";
 import { bossEncounterIconUrl, iconUrlForGameId } from "./gameIcons";
-import { deckCardsForAnalytics } from "../shared/startingCards";
+import {
+  allCardPoolsSet,
+  CARD_POOLS,
+  formatCardPoolLabel,
+  type CardPool,
+} from "../shared/cardCategories";
+import { deckCardsForInsights } from "../shared/deckCardsForInsights";
 import {
   computeLift,
   deathsByEncounterTier,
@@ -73,6 +79,9 @@ export function Insights({ runs }: InsightsProps) {
   const [liftKind, setLiftKind] = useState<LiftKind>("cards");
   const [skewCharacter, setSkewCharacter] = useState("all");
   const [skewAscension, setSkewAscension] = useState("all");
+  const [cardPoolFilter, setCardPoolFilter] = useState<Set<CardPool>>(() =>
+    allCardPoolsSet(),
+  );
 
   const skewRuns = useMemo(
     () => filterRunsForSkew(runs, skewCharacter, skewAscension),
@@ -80,13 +89,17 @@ export function Insights({ runs }: InsightsProps) {
   );
 
   const liftStats = useMemo(() => {
-    const getter = liftGetter(liftKind);
+    const getter =
+      liftKind === "cards"
+        ? (r: RunSummary) =>
+            deckCardsForInsights(r.deckCards ?? [], cardPoolFilter)
+        : liftGetter(liftKind);
     const labelForItem =
       liftKind === "elites" || liftKind === "bosses"
         ? (key: string) => formatGameId(parseEncounterItemKey(key).id)
         : undefined;
     return computeLift(skewRuns, getter, minAppearances, labelForItem);
-  }, [skewRuns, liftKind, minAppearances]);
+  }, [skewRuns, liftKind, minAppearances, cardPoolFilter]);
 
   const skewWin = useMemo(() => topLift(liftStats, "wins"), [liftStats]);
   const skewLoss = useMemo(() => topLift(liftStats, "losses"), [liftStats]);
@@ -209,11 +222,37 @@ export function Insights({ runs }: InsightsProps) {
           </label>
         </div>
 
+        {liftKind === "cards" && (
+          <div className="lift-card-pools">
+            <span className="lift-card-pools-label">Card pools</span>
+            <div className="chips">
+              {CARD_POOLS.map((pool) => (
+                <button
+                  key={pool}
+                  type="button"
+                  className={cardPoolFilter.has(pool) ? "chip on" : "chip"}
+                  aria-pressed={cardPoolFilter.has(pool)}
+                  onClick={() => {
+                    setCardPoolFilter((prev) => {
+                      const next = new Set(prev);
+                      if (next.has(pool)) next.delete(pool);
+                      else next.add(pool);
+                      return next;
+                    });
+                  }}
+                >
+                  {formatCardPoolLabel(pool)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {missingData && <p className="lift-warning">{missingData}</p>}
         {needBothOutcomes && !missingData && (
           <p className="lift-warning muted">
-            Skew needs both wins and losses — widen character/ascension or set
-            Outcome to All runs in the sidebar.
+            Skew needs both wins and losses — widen character or ascension in
+            the skew filters above.
           </p>
         )}
 
@@ -333,7 +372,7 @@ function skewIconKind(kind: LiftKind): "relic" | "boss" | null {
 function liftGetter(kind: LiftKind): (run: RunSummary) => string[] {
   switch (kind) {
     case "cards":
-      return (r) => deckCardsForAnalytics(r.deckCards ?? []);
+      return (r) => deckCardsForInsights(r.deckCards ?? [], allCardPoolsSet());
     case "relics":
       return (r) => r.relics ?? [];
     case "elites":

@@ -16,6 +16,7 @@ import {
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openPck } from "godot-pck-reader";
+import { buildCardCategoryCatalog } from "../shared/buildCardCategoryCatalog";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -165,7 +166,7 @@ async function main(): Promise<void> {
   for (const entry of pck.getEntries()) {
     const path = entry.getPath();
     const m = path.match(
-      /^images\/packed\/card_portraits\/([a-z0-9_]+)\/([a-z0-9_]+)\.png\.import$/,
+      /^images\/packed\/card_portraits\/([a-z0-9_]+)\/(?:beta\/)?([a-z0-9_]+)\.png\.import$/,
     );
     if (!m) continue;
     const folder = m[1]!;
@@ -248,6 +249,10 @@ async function main(): Promise<void> {
     bossOk += 1;
   }
 
+  const cardCatalog = buildCardCategoryCatalog(pck, pckPath);
+  const catalogPath = join(__dirname, "../shared/cardCategories.json");
+  writeFileSync(catalogPath, JSON.stringify(cardCatalog, null, 2));
+
   await pck.close();
   rmSync(tmpDir, { recursive: true, force: true });
 
@@ -255,6 +260,7 @@ async function main(): Promise<void> {
   console.log(
     `Card portraits → public/assets/cards/ (${cardOk} ok, ${cardFail} failed)`,
   );
+  console.log(`Card pool catalog → shared/cardCategories.json`);
   console.log(
     `Co-op badges → public/assets/badges/ (${badgeOk} ok, ${badgeFail} failed)`,
   );

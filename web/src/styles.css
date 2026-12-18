@@ -1329,6 +1329,29 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+.lift-card-pools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0 0.05rem;
+}
+
+.lift-card-pools-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  padding-top: 0.35rem;
+  flex: 0 0 auto;
+}
+
+.lift-card-pools .chips {
+  flex: 1 1 12rem;
+}
+
 .lift-section .lift-warning {
   margin: 0 0 1rem;
 }

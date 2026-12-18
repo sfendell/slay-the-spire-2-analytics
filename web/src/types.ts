@@ -55,10 +55,6 @@ export type RunsPayload = {
 export type Filters = {
   gameModes: Set<string>;
   characters: Set<string>;
-  minAscension: number;
-  maxAscension: number;
-  includeMultiplayer: boolean;
-  outcome: "all" | "wins" | "losses" | "abandoned";
   dateFrom: string;
   dateTo: string;
   buildIds: Set<string>;

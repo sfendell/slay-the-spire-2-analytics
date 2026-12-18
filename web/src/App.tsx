@@ -41,17 +41,10 @@ function defaultFilters(runs: RunSummary[]): Filters {
     if (!CHARACTER_ORDER.includes(r.character)) characters.add(r.character);
   }
   const buildIds = new Set(runs.map((r) => r.buildId));
-  const asc = runs.map((r) => r.ascension);
-  const minA = asc.length ? Math.min(...asc) : 0;
-  const maxA = asc.length ? Math.max(...asc) : 10;
 
   return {
     gameModes,
     characters,
-    minAscension: minA,
-    maxAscension: maxA,
-    includeMultiplayer: false,
-    outcome: "all",
     dateFrom: "",
     dateTo: "",
     buildIds,
@@ -80,7 +73,6 @@ export function App() {
   const [payload, setPayload] = useState<RunsPayload | null>(null);
   const [filters, setFilters] = useState<Filters | null>(null);
   const [loading, setLoading] = useState(true);
-  const [reloading, setReloading] = useState(false);
   const [uploadBusy, setUploadBusy] = useState(false);
   const [uploadMsg, setUploadMsg] = useState<string | null>(null);
   const [cellSelection, setCellSelection] = useState<CellSelection | null>(
@@ -105,7 +97,6 @@ export function App() {
 
   const loadFromDisk = useCallback(async (reload = false) => {
     try {
-      if (reload) setReloading(true);
       const url = reload ? "/api/reload" : "/api/runs";
       const res = await fetch(url, reload ? { method: "POST" } : undefined);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -129,8 +120,6 @@ export function App() {
         }
       }
       setUploadMsg("Could not read local saves (dev server only).");
-    } finally {
-      setReloading(false);
     }
   }, [applyPayload]);
 
@@ -212,14 +201,8 @@ export function App() {
 
   const multiplayerRuns = useMemo(() => {
     if (!payload || !filters) return [];
-    const mpFilters: Filters = {
-      ...filters,
-      includeMultiplayer: true,
-      minAscension: 0,
-      maxAscension: 20,
-    };
     return payload.runs.filter(
-      (r) => (r.playerCount ?? 0) > 1 && runMatchesFilters(r, mpFilters),
+      (r) => (r.playerCount ?? 0) > 1 && runMatchesFilters(r, filters),
     );
   }, [payload, filters]);
 
@@ -248,13 +231,9 @@ export function App() {
   }, [filters]);
 
   const ascensions = useMemo(() => {
-    if (!filters) return [];
-    const list: number[] = [];
-    for (let a = filters.minAscension; a <= filters.maxAscension; a += 1) {
-      list.push(a);
-    }
-    return list;
-  }, [filters]);
+    const set = new Set(filtered.map((r) => r.ascension));
+    return [...set].sort((a, b) => a - b);
+  }, [filtered]);
 
   const matrix = useMemo(
     () => aggregateMatrix(filtered, characters, ascensions),
@@ -308,33 +287,24 @@ export function App() {
       <header className="hero">
         <div>
           <h1>Slay the Spire 2</h1>
-          <p className="tagline">Win / loss by character & ascension</p>
         </div>
-        <div className="hero-actions">
-          <UploadPanel
-            onFiles={handleUpload}
-            busy={uploadBusy}
-            message={uploadMsg}
-          />
-          {import.meta.env.DEV && (
-            <button
-              type="button"
-              className="ghost"
-              disabled={reloading}
-              onClick={() => void loadFromDisk(true)}
-            >
-              {reloading ? "Refreshing…" : "Reload local saves"}
-            </button>
-          )}
-          {payload.runs.length > 0 && (
-            <button type="button" className="ghost" onClick={clearAll}>
-              Clear browser data
-            </button>
-          )}
-          <span className="meta" title={payload.source}>
-            {summary.total} runs · {payload.source}
-          </span>
-        </div>
+        {!import.meta.env.DEV && (
+          <div className="hero-actions">
+            <UploadPanel
+              onFiles={handleUpload}
+              busy={uploadBusy}
+              message={uploadMsg}
+            />
+            {payload.runs.length > 0 && (
+              <button type="button" className="ghost" onClick={clearAll}>
+                Clear browser data
+              </button>
+            )}
+            <span className="meta" title={payload.source}>
+              {summary.total} runs · {payload.source}
+            </span>
+          </div>
+        )}
       </header>
 
       {payload.runs.length === 0 ? (
@@ -370,75 +340,6 @@ export function App() {
           <div className="layout">
             <aside className="filters panel">
               <h2>Filters</h2>
-
-              <label className="field">
-                <span>Outcome</span>
-                <select
-                  value={filters.outcome}
-                  onChange={(e) =>
-                    setFilters({
-                      ...filters,
-                      outcome: e.target.value as Filters["outcome"],
-                    })
-                  }
-                >
-              <option value="all">All runs</option>
-              <option value="wins">Wins only</option>
-              <option value="losses">Losses only (includes abandoned)</option>
-              <option value="abandoned">Abandoned only</option>
-            </select>
-          </label>
-
-              <div className="field">
-                <span>Ascension range</span>
-                <div className="range-row">
-                  <input
-                    type="number"
-                    min={0}
-                    max={20}
-                    value={filters.minAscension}
-                    onChange={(e) =>
-                      setFilters({
-                        ...filters,
-                        minAscension: Math.min(
-                          Number(e.target.value),
-                          filters.maxAscension,
-                        ),
-                      })
-                    }
-                  />
-                  <span>to</span>
-                  <input
-                    type="number"
-                    min={0}
-                    max={20}
-                    value={filters.maxAscension}
-                    onChange={(e) =>
-                      setFilters({
-                        ...filters,
-                        maxAscension: Math.max(
-                          Number(e.target.value),
-                          filters.minAscension,
-                        ),
-                      })
-                    }
-                  />
-                </div>
-              </div>
-
-          <label className="check field toggles">
-            <input
-              type="checkbox"
-              checked={filters.includeMultiplayer}
-              onChange={(e) =>
-                setFilters({
-                  ...filters,
-                  includeMultiplayer: e.target.checked,
-                })
-              }
-            />
-            Include multiplayer runs
-          </label>
 
               <div className="field">
                 <span>Date range (optional)</span>

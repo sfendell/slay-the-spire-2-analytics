@@ -83,15 +83,7 @@ export function runMatchesFilters(run: RunSummary, f: Filters): boolean {
   if (!f.gameModes.has(run.gameMode)) return false;
   if (run.isCustomGame && !f.gameModes.has("custom")) return false;
   if (!f.characters.has(run.character)) return false;
-  if (run.ascension < f.minAscension || run.ascension > f.maxAscension) {
-    return false;
-  }
-  if (!f.includeMultiplayer && run.playerCount > 1) return false;
   if (!f.buildIds.has(run.buildId)) return false;
-
-  if (f.outcome === "wins" && !run.win) return false;
-  if (f.outcome === "losses" && run.win) return false;
-  if (f.outcome === "abandoned" && !run.wasAbandoned) return false;
 
   if (f.dateFrom) {
     const from = new Date(f.dateFrom).getTime() / 1000;
