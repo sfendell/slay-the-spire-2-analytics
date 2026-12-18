@@ -19,3 +19,8 @@ scripts/bcdec/ctex2png
 *.run
 *.tsbuildinfo
 web/public/assets/cards/
+web/public/assets/card-ui/
+web/scripts/extract-card-stats/bin/
+web/scripts/extract-card-stats/obj/
+web/scripts/.icon-extract-tmp/
+*.log

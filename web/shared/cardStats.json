@@ -1,0 +1,8299 @@
+{
+  "ABRASIVE": {
+    "id": "CARD.ABRASIVE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "DexterityPower": 1,
+      "ThornsPower": 4
+    },
+    "varsUpgraded": {
+      "DexterityPower": 1,
+      "ThornsPower": 6
+    }
+  },
+  "ABUNDANCE": {
+    "id": "CARD.ABUNDANCE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ACCELERANT": {
+    "id": "CARD.ACCELERANT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Accelerant": 1
+    },
+    "varsUpgraded": {
+      "Accelerant": 2
+    }
+  },
+  "ACCURACY": {
+    "id": "CARD.ACCURACY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "AccuracyPower": 4
+    },
+    "varsUpgraded": {
+      "AccuracyPower": 6
+    }
+  },
+  "ACROBATICS": {
+    "id": "CARD.ACROBATICS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "ADAPTIVE_STRIKE": {
+    "id": "CARD.ADAPTIVE_STRIKE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 18
+    },
+    "varsUpgraded": {
+      "Damage": 23
+    }
+  },
+  "ADRENALINE": {
+    "id": "CARD.ADRENALINE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Energy": 2
+    }
+  },
+  "AFTERIMAGE": {
+    "id": "CARD.AFTERIMAGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "AfterimagePower": 1
+    },
+    "varsUpgraded": {
+      "AfterimagePower": 1
+    }
+  },
+  "AFTERLIFE": {
+    "id": "CARD.AFTERLIFE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Summon": 6
+    },
+    "varsUpgraded": {
+      "Summon": 9
+    }
+  },
+  "AGGRESSION": {
+    "id": "CARD.AGGRESSION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ALCHEMIZE": {
+    "id": "CARD.ALCHEMIZE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ALIGNMENT": {
+    "id": "CARD.ALIGNMENT",
+    "energy": 0,
+    "starCost": 2,
+    "vars": {
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Energy": 3
+    }
+  },
+  "ALL_FOR_ONE": {
+    "id": "CARD.ALL_FOR_ONE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 14
+    }
+  },
+  "ALL_IS_WELL": {
+    "id": "CARD.ALL_IS_WELL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "AllIsWellPower": 4
+    },
+    "varsUpgraded": {
+      "AllIsWellPower": 6
+    }
+  },
+  "AMNESIA": {
+    "id": "CARD.AMNESIA",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "AmnesiaPower": 1,
+      "Cards": 2,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "AmnesiaPower": 1,
+      "Cards": 2,
+      "Energy": 1
+    }
+  },
+  "ANGER": {
+    "id": "CARD.ANGER",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 8
+    }
+  },
+  "ANGUISH": {
+    "id": "CARD.ANGUISH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 6,
+      "CalculationBase": 6,
+      "ExtraDamage": 6
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 8,
+      "CalculationBase": 8,
+      "ExtraDamage": 8
+    }
+  },
+  "ANOINTED": {
+    "id": "CARD.ANOINTED",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ANTICIPATE": {
+    "id": "CARD.ANTICIPATE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "DexterityPower": 2
+    },
+    "varsUpgraded": {
+      "DexterityPower": 4
+    }
+  },
+  "APOTHEOSIS": {
+    "id": "CARD.APOTHEOSIS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "APPARITION": {
+    "id": "CARD.APPARITION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "IntangiblePower": 1
+    },
+    "varsUpgraded": {
+      "IntangiblePower": 1
+    }
+  },
+  "ARCHERY": {
+    "id": "CARD.ARCHERY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "AimPower": 6
+    },
+    "varsUpgraded": {
+      "AimPower": 8
+    }
+  },
+  "ARMAMENTS": {
+    "id": "CARD.ARMAMENTS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 5
+    }
+  },
+  "ARROW_STAB": {
+    "id": "CARD.ARROW_STAB",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "AimPower": 6,
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "AimPower": 8,
+      "Damage": 17
+    }
+  },
+  "ARSENAL": {
+    "id": "CARD.ARSENAL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "ArsenalPower": 1
+    },
+    "varsUpgraded": {
+      "ArsenalPower": 1
+    }
+  },
+  "ASCENDERS_BANE": {
+    "id": "CARD.ASCENDERS_BANE",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ASHEN_STRIKE": {
+    "id": "CARD.ASHEN_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 6,
+      "CalculationBase": 6,
+      "ExtraDamage": 3
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 6,
+      "CalculationBase": 6,
+      "ExtraDamage": 4
+    }
+  },
+  "ASSASSINATE": {
+    "id": "CARD.ASSASSINATE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 10,
+      "VulnerablePower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 13,
+      "VulnerablePower": 2
+    }
+  },
+  "ASTRAL_PULSE": {
+    "id": "CARD.ASTRAL_PULSE",
+    "energy": 0,
+    "starCost": 3,
+    "vars": {
+      "Damage": 6,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 8,
+      "HitCount": 2
+    }
+  },
+  "AUTOMATION": {
+    "id": "CARD.AUTOMATION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 1
+    }
+  },
+  "BACKFLIP": {
+    "id": "CARD.BACKFLIP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5,
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Block": 8,
+      "Cards": 2
+    }
+  },
+  "BACKSTAB": {
+    "id": "CARD.BACKSTAB",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 11
+    },
+    "varsUpgraded": {
+      "Damage": 15
+    }
+  },
+  "BAD_LUCK": {
+    "id": "CARD.BAD_LUCK",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "HpLoss": 13
+    },
+    "varsUpgraded": {
+      "HpLoss": 13
+    }
+  },
+  "BALL_LIGHTNING": {
+    "id": "CARD.BALL_LIGHTNING",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "Damage": 10
+    }
+  },
+  "BANSHEES_CRY": {
+    "id": "CARD.BANSHEES_CRY",
+    "energy": 9,
+    "starCost": null,
+    "vars": {
+      "Damage": 33,
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Damage": 33,
+      "Energy": 2
+    }
+  },
+  "BARRAGE": {
+    "id": "CARD.BARRAGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 5
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 7
+    }
+  },
+  "BARRICADE": {
+    "id": "CARD.BARRICADE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "BASH": {
+    "id": "CARD.BASH",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "VulnerablePower": 2
+    },
+    "varsUpgraded": {
+      "Damage": 10,
+      "VulnerablePower": 3
+    }
+  },
+  "BATTLE_TRANCE": {
+    "id": "CARD.BATTLE_TRANCE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "BEACON_OF_HOPE": {
+    "id": "CARD.BEACON_OF_HOPE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "BEAM_CELL": {
+    "id": "CARD.BEAM_CELL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 3,
+      "VulnerablePower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 4,
+      "VulnerablePower": 2
+    }
+  },
+  "BEAT_DOWN": {
+    "id": "CARD.BEAT_DOWN",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "BEAT_INTO_SHAPE": {
+    "id": "CARD.BEAT_INTO_SHAPE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedForge": 5,
+      "CalculationBase": 5,
+      "CalculationExtra": 5,
+      "Damage": 5
+    },
+    "varsUpgraded": {
+      "CalculatedForge": 7,
+      "CalculationBase": 7,
+      "CalculationExtra": 7,
+      "Damage": 7
+    }
+  },
+  "BECKON": {
+    "id": "CARD.BECKON",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "HpLoss": 6
+    },
+    "varsUpgraded": {
+      "HpLoss": 6
+    }
+  },
+  "BEGONE": {
+    "id": "CARD.BEGONE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "BELIEVE_IN_YOU": {
+    "id": "CARD.BELIEVE_IN_YOU",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Energy": 3
+    }
+  },
+  "BIASED_COGNITION": {
+    "id": "CARD.BIASED_COGNITION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "BiasedCognitionPower": 1,
+      "FocusPower": 5
+    },
+    "varsUpgraded": {
+      "BiasedCognitionPower": 1,
+      "FocusPower": 6
+    }
+  },
+  "BIG_BANG": {
+    "id": "CARD.BIG_BANG",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Energy": 1,
+      "Forge": 5,
+      "Stars": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Energy": 1,
+      "Forge": 5,
+      "Stars": 1
+    }
+  },
+  "BLACK_HOLE": {
+    "id": "CARD.BLACK_HOLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "BlackHolePower": 3
+    },
+    "varsUpgraded": {
+      "BlackHolePower": 4
+    }
+  },
+  "BLADE_DANCE": {
+    "id": "CARD.BLADE_DANCE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "BLADE_OF_INK": {
+    "id": "CARD.BLADE_OF_INK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "BLADE_SYMPHONY": {
+    "id": "CARD.BLADE_SYMPHONY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 2
+    }
+  },
+  "BLAZE": {
+    "id": "CARD.BLAZE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "StrengthPower": 5
+    },
+    "varsUpgraded": {
+      "StrengthPower": 7
+    }
+  },
+  "BLIGHT_STRIKE": {
+    "id": "CARD.BLIGHT_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 9
+    },
+    "varsUpgraded": {
+      "Damage": 11
+    }
+  },
+  "BLOODLETTING": {
+    "id": "CARD.BLOODLETTING",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 2,
+      "HpLoss": 3
+    },
+    "varsUpgraded": {
+      "Energy": 3,
+      "HpLoss": 3
+    }
+  },
+  "BLOOD_WALL": {
+    "id": "CARD.BLOOD_WALL",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 16,
+      "HpLoss": 2
+    },
+    "varsUpgraded": {
+      "Block": 20,
+      "HpLoss": 2
+    }
+  },
+  "BLOSSOM_SHOT": {
+    "id": "CARD.BLOSSOM_SHOT",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "Damage": 18
+    }
+  },
+  "BLOT_OUT_THE_SKY": {
+    "id": "CARD.BLOT_OUT_THE_SKY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "BLUDGEON": {
+    "id": "CARD.BLUDGEON",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 32
+    },
+    "varsUpgraded": {
+      "Damage": 42
+    }
+  },
+  "BLUR": {
+    "id": "CARD.BLUR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5,
+      "Blur": 1
+    },
+    "varsUpgraded": {
+      "Block": 8,
+      "Blur": 1
+    }
+  },
+  "BODYGUARD": {
+    "id": "CARD.BODYGUARD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Summon": 5
+    },
+    "varsUpgraded": {
+      "Summon": 7
+    }
+  },
+  "BODY_SLAM": {
+    "id": "CARD.BODY_SLAM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 1
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 1
+    }
+  },
+  "BOLAS": {
+    "id": "CARD.BOLAS",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 3
+    },
+    "varsUpgraded": {
+      "Damage": 4
+    }
+  },
+  "BOMBARDMENT": {
+    "id": "CARD.BOMBARDMENT",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 18
+    },
+    "varsUpgraded": {
+      "Damage": 24
+    }
+  },
+  "BONE_SHARDS": {
+    "id": "CARD.BONE_SHARDS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 9,
+      "OstyDamage": 9
+    },
+    "varsUpgraded": {
+      "Block": 12,
+      "OstyDamage": 12
+    }
+  },
+  "BOOST_AWAY": {
+    "id": "CARD.BOOST_AWAY",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 6
+    },
+    "varsUpgraded": {
+      "Block": 9
+    }
+  },
+  "BOOT_SEQUENCE": {
+    "id": "CARD.BOOT_SEQUENCE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 10
+    },
+    "varsUpgraded": {
+      "Block": 13
+    }
+  },
+  "BORROWED_TIME": {
+    "id": "CARD.BORROWED_TIME",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 4,
+      "ExtraCost": 1
+    },
+    "varsUpgraded": {
+      "Energy": 6,
+      "ExtraCost": 1
+    }
+  },
+  "BOUNCE": {
+    "id": "CARD.BOUNCE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StretchPower": 8
+    },
+    "varsUpgraded": {
+      "StretchPower": 11
+    }
+  },
+  "BOUNCING_FLASK": {
+    "id": "CARD.BOUNCING_FLASK",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "PoisonPower": 3,
+      "Repeat": 3
+    },
+    "varsUpgraded": {
+      "PoisonPower": 3,
+      "Repeat": 4
+    }
+  },
+  "BOW_SMACK": {
+    "id": "CARD.BOW_SMACK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Damage": 11,
+      "Energy": 1
+    }
+  },
+  "BRACE": {
+    "id": "CARD.BRACE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "AimPower": 8
+    },
+    "varsUpgraded": {
+      "AimPower": 11
+    }
+  },
+  "BRAND": {
+    "id": "CARD.BRAND",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "HpLoss": 1,
+      "StrengthPower": 1
+    },
+    "varsUpgraded": {
+      "HpLoss": 1,
+      "StrengthPower": 2
+    }
+  },
+  "BREAK": {
+    "id": "CARD.BREAK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 20,
+      "VulnerablePower": 5
+    },
+    "varsUpgraded": {
+      "Damage": 30,
+      "VulnerablePower": 7
+    }
+  },
+  "BREAKTHROUGH": {
+    "id": "CARD.BREAKTHROUGH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 9,
+      "HpLoss": 1
+    },
+    "varsUpgraded": {
+      "Damage": 13,
+      "HpLoss": 1
+    }
+  },
+  "BRIGHTEN_UP": {
+    "id": "CARD.BRIGHTEN_UP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Joy": 2,
+      "Sadness": 2
+    },
+    "varsUpgraded": {
+      "Joy": 3,
+      "Sadness": 2
+    }
+  },
+  "BRIGHTEST_FLAME": {
+    "id": "CARD.BRIGHTEST_FLAME",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Energy": 2,
+      "MaxHp": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Energy": 3,
+      "MaxHp": 2
+    }
+  },
+  "BUBBLE_BUBBLE": {
+    "id": "CARD.BUBBLE_BUBBLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "PoisonPower": 9
+    },
+    "varsUpgraded": {
+      "PoisonPower": 12
+    }
+  },
+  "BUFFER": {
+    "id": "CARD.BUFFER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "BufferPower": 1
+    },
+    "varsUpgraded": {
+      "BufferPower": 2
+    }
+  },
+  "BULK_UP": {
+    "id": "CARD.BULK_UP",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "DexterityPower": 2,
+      "OrbSlots": 1,
+      "StrengthPower": 2
+    },
+    "varsUpgraded": {
+      "DexterityPower": 3,
+      "OrbSlots": 1,
+      "StrengthPower": 3
+    }
+  },
+  "BULLET_TIME": {
+    "id": "CARD.BULLET_TIME",
+    "energy": 3,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "BULLY": {
+    "id": "CARD.BULLY",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 4,
+      "CalculationBase": 4,
+      "ExtraDamage": 2
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 4,
+      "CalculationBase": 4,
+      "ExtraDamage": 3
+    }
+  },
+  "BULWARK": {
+    "id": "CARD.BULWARK",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 12,
+      "Forge": 10
+    },
+    "varsUpgraded": {
+      "Block": 15,
+      "Forge": 13
+    }
+  },
+  "BUNDLE_OF_JOY": {
+    "id": "CARD.BUNDLE_OF_JOY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "BURN": {
+    "id": "CARD.BURN",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Damage": 2
+    },
+    "varsUpgraded": {
+      "Damage": 2
+    }
+  },
+  "BURNING_PACT": {
+    "id": "CARD.BURNING_PACT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "BURST": {
+    "id": "CARD.BURST",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Skills": 1
+    },
+    "varsUpgraded": {
+      "Skills": 2
+    }
+  },
+  "BURY": {
+    "id": "CARD.BURY",
+    "energy": 4,
+    "starCost": null,
+    "vars": {
+      "Damage": 52
+    },
+    "varsUpgraded": {
+      "Damage": 63
+    }
+  },
+  "BYRDONIS_EGG": {
+    "id": "CARD.BYRDONIS_EGG",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "BYRD_SWOOP": {
+    "id": "CARD.BYRD_SWOOP",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "Damage": 18
+    }
+  },
+  "CACOPHONY": {
+    "id": "CARD.CACOPHONY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 33,
+      "Damage": 66
+    },
+    "varsUpgraded": {
+      "Cards": 33,
+      "Damage": 99
+    }
+  },
+  "CALAMITY": {
+    "id": "CARD.CALAMITY",
+    "energy": 3,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "CALCIFY": {
+    "id": "CARD.CALCIFY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalcifyPower": 4
+    },
+    "varsUpgraded": {
+      "CalcifyPower": 6
+    }
+  },
+  "CALCULATED_GAMBLE": {
+    "id": "CARD.CALCULATED_GAMBLE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "CALL_OF_THE_VOID": {
+    "id": "CARD.CALL_OF_THE_VOID",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1
+    }
+  },
+  "CALTROPS": {
+    "id": "CARD.CALTROPS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "ThornsPower": 3
+    },
+    "varsUpgraded": {
+      "ThornsPower": 5
+    }
+  },
+  "CAPACITOR": {
+    "id": "CARD.CAPACITOR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Repeat": 2
+    },
+    "varsUpgraded": {
+      "Repeat": 3
+    }
+  },
+  "CAPTURE_SPIRIT": {
+    "id": "CARD.CAPTURE_SPIRIT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3,
+      "Damage": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4,
+      "Damage": 4
+    }
+  },
+  "CASCADE": {
+    "id": "CARD.CASCADE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "CATASTROPHE": {
+    "id": "CARD.CATASTROPHE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "CELESTIAL_MIGHT": {
+    "id": "CARD.CELESTIAL_MIGHT",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 6,
+      "HitCount": 3
+    },
+    "varsUpgraded": {
+      "Damage": 6,
+      "HitCount": 4
+    }
+  },
+  "CHAOS": {
+    "id": "CARD.CHAOS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Repeat": 1
+    },
+    "varsUpgraded": {
+      "Repeat": 2
+    }
+  },
+  "CHARGE": {
+    "id": "CARD.CHARGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 2
+    }
+  },
+  "CHARGE_BATTERY": {
+    "id": "CARD.CHARGE_BATTERY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 7,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Block": 10,
+      "Energy": 1
+    }
+  },
+  "CHILD_OF_THE_STARS": {
+    "id": "CARD.CHILD_OF_THE_STARS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "BlockForStars": 2
+    },
+    "varsUpgraded": {
+      "BlockForStars": 3
+    }
+  },
+  "CHILL": {
+    "id": "CARD.CHILL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "CHO_BARBS": {
+    "id": "CARD.CHO_BARBS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 8,
+      "ChoBarbsPower": 2
+    },
+    "varsUpgraded": {
+      "Block": 10,
+      "ChoBarbsPower": 3
+    }
+  },
+  "CHO_CHORUS": {
+    "id": "CARD.CHO_CHORUS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 10
+    },
+    "varsUpgraded": {
+      "Block": 14
+    }
+  },
+  "CHO_FIRM": {
+    "id": "CARD.CHO_FIRM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 7
+    }
+  },
+  "CHO_KI": {
+    "id": "CARD.CHO_KI",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 8
+    },
+    "varsUpgraded": {
+      "Block": 11
+    }
+  },
+  "CHO_LIMBS": {
+    "id": "CARD.CHO_LIMBS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 7
+    }
+  },
+  "CHO_READY": {
+    "id": "CARD.CHO_READY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "AimPower": 3,
+      "Block": 7
+    },
+    "varsUpgraded": {
+      "AimPower": 4,
+      "Block": 9
+    }
+  },
+  "CINDER": {
+    "id": "CARD.CINDER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 18
+    },
+    "varsUpgraded": {
+      "Damage": 24
+    }
+  },
+  "CLASH": {
+    "id": "CARD.CLASH",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "Damage": 18
+    }
+  },
+  "CLAW": {
+    "id": "CARD.CLAW",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 3,
+      "Increase": 2
+    },
+    "varsUpgraded": {
+      "Damage": 4,
+      "Increase": 3
+    }
+  },
+  "CLEANSE": {
+    "id": "CARD.CLEANSE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Summon": 3
+    },
+    "varsUpgraded": {
+      "Summon": 5
+    }
+  },
+  "CLOAK_AND_DAGGER": {
+    "id": "CARD.CLOAK_AND_DAGGER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 6,
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Block": 6,
+      "Cards": 2
+    }
+  },
+  "CLOAK_OF_STARS": {
+    "id": "CARD.CLOAK_OF_STARS",
+    "energy": 0,
+    "starCost": 1,
+    "vars": {
+      "Block": 7
+    },
+    "varsUpgraded": {
+      "Block": 10
+    }
+  },
+  "CLUMSY": {
+    "id": "CARD.CLUMSY",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "CODA": {
+    "id": "CARD.CODA",
+    "energy": 6,
+    "starCost": null,
+    "vars": {
+      "Damage": 45
+    },
+    "varsUpgraded": {
+      "Damage": 60
+    }
+  },
+  "COLD_SNAP": {
+    "id": "CARD.COLD_SNAP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "COLLISION_COURSE": {
+    "id": "CARD.COLLISION_COURSE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 14
+    }
+  },
+  "COLOSSUS": {
+    "id": "CARD.COLOSSUS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 4,
+      "Colossus": 1
+    },
+    "varsUpgraded": {
+      "Block": 7,
+      "Colossus": 1
+    }
+  },
+  "COMET": {
+    "id": "CARD.COMET",
+    "energy": 0,
+    "starCost": 5,
+    "vars": {
+      "Damage": 33,
+      "VulnerablePower": 3,
+      "WeakPower": 3
+    },
+    "varsUpgraded": {
+      "Damage": 44,
+      "VulnerablePower": 3,
+      "WeakPower": 3
+    }
+  },
+  "COMPACT": {
+    "id": "CARD.COMPACT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 6
+    },
+    "varsUpgraded": {
+      "Block": 7
+    }
+  },
+  "COMPILE_DRIVER": {
+    "id": "CARD.COMPILE_DRIVER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedCards": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "CalculatedCards": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 10
+    }
+  },
+  "COMPOST": {
+    "id": "CARD.COMPOST",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 2
+    }
+  },
+  "CONCOCT": {
+    "id": "CARD.CONCOCT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "ConcoctPower": 3
+    },
+    "varsUpgraded": {
+      "ConcoctPower": 4
+    }
+  },
+  "CONFLAGRATION": {
+    "id": "CARD.CONFLAGRATION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 2,
+      "HitCount": 4
+    },
+    "varsUpgraded": {
+      "Damage": 2,
+      "HitCount": 5
+    }
+  },
+  "CONQUEROR": {
+    "id": "CARD.CONQUEROR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Forge": 3
+    },
+    "varsUpgraded": {
+      "Forge": 5
+    }
+  },
+  "CONSTELLATION": {
+    "id": "CARD.CONSTELLATION",
+    "energy": 0,
+    "starCost": 2,
+    "vars": {
+      "Block": 9,
+      "Cards": 1,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Block": 12,
+      "Cards": 1,
+      "Energy": 1
+    }
+  },
+  "CONSUMING_SHADOW": {
+    "id": "CARD.CONSUMING_SHADOW",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "ConsumingShadowPower": 1,
+      "Repeat": 2
+    },
+    "varsUpgraded": {
+      "ConsumingShadowPower": 1,
+      "Repeat": 3
+    }
+  },
+  "CONVERGENCE": {
+    "id": "CARD.CONVERGENCE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 1,
+      "Stars": 1
+    },
+    "varsUpgraded": {
+      "Energy": 1,
+      "Stars": 2
+    }
+  },
+  "COOLANT": {
+    "id": "CARD.COOLANT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CoolantPower": 2
+    },
+    "varsUpgraded": {
+      "CoolantPower": 3
+    }
+  },
+  "COOLHEADED": {
+    "id": "CARD.COOLHEADED",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 2
+    }
+  },
+  "COORDINATE": {
+    "id": "CARD.COORDINATE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StrengthPower": 5
+    },
+    "varsUpgraded": {
+      "StrengthPower": 8
+    }
+  },
+  "CORROSIVE_WAVE": {
+    "id": "CARD.CORROSIVE_WAVE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CorrosiveWave": 2
+    },
+    "varsUpgraded": {
+      "CorrosiveWave": 3
+    }
+  },
+  "CORRUPTION": {
+    "id": "CARD.CORRUPTION",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Power": 1
+    },
+    "varsUpgraded": {
+      "Power": 1
+    }
+  },
+  "COSMIC_INDIFFERENCE": {
+    "id": "CARD.COSMIC_INDIFFERENCE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 6
+    },
+    "varsUpgraded": {
+      "Block": 9
+    }
+  },
+  "COUNTDOWN": {
+    "id": "CARD.COUNTDOWN",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CountdownPower": 6
+    },
+    "varsUpgraded": {
+      "CountdownPower": 9
+    }
+  },
+  "COVERING_FIRE": {
+    "id": "CARD.COVERING_FIRE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CoveringFirePower": 8
+    },
+    "varsUpgraded": {
+      "CoveringFirePower": 11
+    }
+  },
+  "CRASH_LANDING": {
+    "id": "CARD.CRASH_LANDING",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 21
+    },
+    "varsUpgraded": {
+      "Damage": 26
+    }
+  },
+  "CREATIVE_AI": {
+    "id": "CARD.CREATIVE_AI",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "CreativeAi": 1
+    },
+    "varsUpgraded": {
+      "CreativeAi": 1
+    }
+  },
+  "CRESCENT_SPEAR": {
+    "id": "CARD.CRESCENT_SPEAR",
+    "energy": 1,
+    "starCost": 1,
+    "vars": {
+      "CalculatedDamage": 8,
+      "CalculationBase": 8,
+      "ExtraDamage": 2
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 8,
+      "CalculationBase": 8,
+      "ExtraDamage": 3
+    }
+  },
+  "CRIMSON_MANTLE": {
+    "id": "CARD.CRIMSON_MANTLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CrimsonMantlePower": 7
+    },
+    "varsUpgraded": {
+      "CrimsonMantlePower": 10
+    }
+  },
+  "CRUELTY": {
+    "id": "CARD.CRUELTY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CrueltyPower": 25
+    },
+    "varsUpgraded": {
+      "CrueltyPower": 50
+    }
+  },
+  "CRUSH_UNDER": {
+    "id": "CARD.CRUSH_UNDER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "StrengthLoss": 1
+    },
+    "varsUpgraded": {
+      "Damage": 9,
+      "StrengthLoss": 2
+    }
+  },
+  "CURSE_OF_THE_BELL": {
+    "id": "CARD.CURSE_OF_THE_BELL",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DAGGER_SPRAY": {
+    "id": "CARD.DAGGER_SPRAY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 4,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 6,
+      "HitCount": 2
+    }
+  },
+  "DAGGER_THROW": {
+    "id": "CARD.DAGGER_THROW",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 9
+    },
+    "varsUpgraded": {
+      "Damage": 12
+    }
+  },
+  "DANSE_MACABRE": {
+    "id": "CARD.DANSE_MACABRE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "DanseMacabrePower": 4,
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "DanseMacabrePower": 6,
+      "Energy": 2
+    }
+  },
+  "DARK_EMBRACE": {
+    "id": "CARD.DARK_EMBRACE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DARKNESS": {
+    "id": "CARD.DARKNESS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DARK_SHACKLES": {
+    "id": "CARD.DARK_SHACKLES",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "StrengthLoss": 9
+    },
+    "varsUpgraded": {
+      "StrengthLoss": 15
+    }
+  },
+  "DASH": {
+    "id": "CARD.DASH",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 10,
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Block": 13,
+      "Damage": 13
+    }
+  },
+  "DAZED": {
+    "id": "CARD.DAZED",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DEADLY_POISON": {
+    "id": "CARD.DEADLY_POISON",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "PoisonPower": 5
+    },
+    "varsUpgraded": {
+      "PoisonPower": 7
+    }
+  },
+  "DEATH": {
+    "id": "CARD.DEATH",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "DoomPower": 66
+    },
+    "varsUpgraded": {
+      "DoomPower": 81
+    }
+  },
+  "DEATHBRINGER": {
+    "id": "CARD.DEATHBRINGER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "DoomPower": 21,
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "DoomPower": 26,
+      "WeakPower": 1
+    }
+  },
+  "DEATH_MARCH": {
+    "id": "CARD.DEATH_MARCH",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 4,
+      "CalculationBase": 4,
+      "ExtraDamage": 4
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 6,
+      "CalculationBase": 6,
+      "ExtraDamage": 6
+    }
+  },
+  "DEATHS_DOOR": {
+    "id": "CARD.DEATHS_DOOR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 6,
+      "Repeat": 2
+    },
+    "varsUpgraded": {
+      "Block": 7,
+      "Repeat": 2
+    }
+  },
+  "DEBILITATE": {
+    "id": "CARD.DEBILITATE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10,
+      "DebilitatePower": 2
+    },
+    "varsUpgraded": {
+      "Damage": 12,
+      "DebilitatePower": 3
+    }
+  },
+  "DEBRIS": {
+    "id": "CARD.DEBRIS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DEBT": {
+    "id": "CARD.DEBT",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Gold": 10
+    },
+    "varsUpgraded": {
+      "Gold": 10
+    }
+  },
+  "DECAY": {
+    "id": "CARD.DECAY",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Damage": 2
+    },
+    "varsUpgraded": {
+      "Damage": 2
+    }
+  },
+  "DECISIONS_DECISIONS": {
+    "id": "CARD.DECISIONS_DECISIONS",
+    "energy": 0,
+    "starCost": 6,
+    "vars": {
+      "Cards": 3,
+      "Repeat": 3
+    },
+    "varsUpgraded": {
+      "Cards": 5,
+      "Repeat": 3
+    }
+  },
+  "DEEP_STRETCH": {
+    "id": "CARD.DEEP_STRETCH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "StretchPower": 7
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "StretchPower": 10
+    }
+  },
+  "DEFEND_DEFECT": {
+    "id": "CARD.DEFEND_DEFECT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 8
+    }
+  },
+  "DEFEND_FOOL": {
+    "id": "CARD.DEFEND_FOOL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 8
+    }
+  },
+  "DEFEND_IRONCLAD": {
+    "id": "CARD.DEFEND_IRONCLAD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 8
+    }
+  },
+  "DEFEND_NECROBINDER": {
+    "id": "CARD.DEFEND_NECROBINDER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 8
+    }
+  },
+  "DEFEND_REGENT": {
+    "id": "CARD.DEFEND_REGENT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 8
+    }
+  },
+  "DEFEND_SILENT": {
+    "id": "CARD.DEFEND_SILENT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 8
+    }
+  },
+  "DEFILE": {
+    "id": "CARD.DEFILE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 13
+    },
+    "varsUpgraded": {
+      "Damage": 17
+    }
+  },
+  "DEFLECT": {
+    "id": "CARD.DEFLECT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 4
+    },
+    "varsUpgraded": {
+      "Block": 7
+    }
+  },
+  "DEFRAGMENT": {
+    "id": "CARD.DEFRAGMENT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "FocusPower": 1
+    },
+    "varsUpgraded": {
+      "FocusPower": 2
+    }
+  },
+  "DEFY": {
+    "id": "CARD.DEFY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 6,
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "Block": 9,
+      "WeakPower": 1
+    }
+  },
+  "DELAY": {
+    "id": "CARD.DELAY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 11,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Block": 13,
+      "Energy": 2
+    }
+  },
+  "DEMESNE": {
+    "id": "CARD.DEMESNE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Energy": 1
+    }
+  },
+  "DEMON_FORM": {
+    "id": "CARD.DEMON_FORM",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "StrengthPower": 3
+    },
+    "varsUpgraded": {
+      "StrengthPower": 4
+    }
+  },
+  "DEMONIC_SHIELD": {
+    "id": "CARD.DEMONIC_SHIELD",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "HpLoss": 1
+    },
+    "varsUpgraded": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "HpLoss": 1
+    }
+  },
+  "DEPRECATED_CARD": {
+    "id": "CARD.DEPRECATED_CARD",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DEVASTATE": {
+    "id": "CARD.DEVASTATE",
+    "energy": 1,
+    "starCost": 4,
+    "vars": {
+      "Damage": 35
+    },
+    "varsUpgraded": {
+      "Damage": 45
+    }
+  },
+  "DEVOUR_LIFE": {
+    "id": "CARD.DEVOUR_LIFE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "DevourLifePower": 1
+    },
+    "varsUpgraded": {
+      "DevourLifePower": 2
+    }
+  },
+  "DINGY_DAGGER": {
+    "id": "CARD.DINGY_DAGGER",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "Damage": 11
+    }
+  },
+  "DIRGE": {
+    "id": "CARD.DIRGE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Summon": 3
+    },
+    "varsUpgraded": {
+      "Summon": 4
+    }
+  },
+  "DISCOVERY": {
+    "id": "CARD.DISCOVERY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DISINTEGRATION": {
+    "id": "CARD.DISINTEGRATION",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "DisintegrationPower": 6
+    },
+    "varsUpgraded": {
+      "DisintegrationPower": 6
+    }
+  },
+  "DISLIKE_YOU": {
+    "id": "CARD.DISLIKE_YOU",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "DislikeYouPower": 50
+    },
+    "varsUpgraded": {
+      "Damage": 9,
+      "DislikeYouPower": 75
+    }
+  },
+  "DISMANTLE": {
+    "id": "CARD.DISMANTLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 10,
+      "HitCount": 2
+    }
+  },
+  "DISTRACTION": {
+    "id": "CARD.DISTRACTION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DIVINE_SHOT": {
+    "id": "CARD.DIVINE_SHOT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 40
+    },
+    "varsUpgraded": {
+      "Damage": 50
+    }
+  },
+  "DODGE_AND_ROLL": {
+    "id": "CARD.DODGE_AND_ROLL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 4
+    },
+    "varsUpgraded": {
+      "Block": 6
+    }
+  },
+  "DOMINATE": {
+    "id": "CARD.DOMINATE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StrengthPerVulnerable": 1,
+      "VulnerablePower": 1
+    },
+    "varsUpgraded": {
+      "StrengthPerVulnerable": 1,
+      "VulnerablePower": 2
+    }
+  },
+  "DOUBLE_ENERGY": {
+    "id": "CARD.DOUBLE_ENERGY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DOUBT": {
+    "id": "CARD.DOUBT",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "WeakPower": 1
+    }
+  },
+  "DOWSING": {
+    "id": "CARD.DOWSING",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Rooms": 4
+    },
+    "varsUpgraded": {
+      "Rooms": 4
+    }
+  },
+  "DRAIN_POWER": {
+    "id": "CARD.DRAIN_POWER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Damage": 12
+    }
+  },
+  "DRAMATIC_ENTRANCE": {
+    "id": "CARD.DRAMATIC_ENTRANCE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 11
+    },
+    "varsUpgraded": {
+      "Damage": 15
+    }
+  },
+  "DREDGE": {
+    "id": "CARD.DREDGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "DRUM_OF_BATTLE": {
+    "id": "CARD.DRUM_OF_BATTLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Energy": 3
+    }
+  },
+  "DUALCAST": {
+    "id": "CARD.DUALCAST",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "DUAL_WIELD": {
+    "id": "CARD.DUAL_WIELD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 2
+    }
+  },
+  "DYING_STAR": {
+    "id": "CARD.DYING_STAR",
+    "energy": 1,
+    "starCost": 3,
+    "vars": {
+      "Damage": 9,
+      "StrengthLoss": 9
+    },
+    "varsUpgraded": {
+      "Damage": 11,
+      "StrengthLoss": 11
+    }
+  },
+  "ECHO_FORM": {
+    "id": "CARD.ECHO_FORM",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "EchoForm": 1
+    },
+    "varsUpgraded": {
+      "EchoForm": 1
+    }
+  },
+  "ECHOING_SLASH": {
+    "id": "CARD.ECHOING_SLASH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 13
+    }
+  },
+  "ECSTASY": {
+    "id": "CARD.ECSTASY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1
+    }
+  },
+  "EIDOLON": {
+    "id": "CARD.EIDOLON",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ENCORE": {
+    "id": "CARD.ENCORE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "EncorePower": 1,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "EncorePower": 1,
+      "Energy": 1
+    }
+  },
+  "END_OF_DAYS": {
+    "id": "CARD.END_OF_DAYS",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "DoomPower": 29
+    },
+    "varsUpgraded": {
+      "DoomPower": 37
+    }
+  },
+  "ENERGY_SURGE": {
+    "id": "CARD.ENERGY_SURGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Energy": 3
+    }
+  },
+  "ENFEEBLING_TOUCH": {
+    "id": "CARD.ENFEEBLING_TOUCH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StrengthLoss": 8
+    },
+    "varsUpgraded": {
+      "StrengthLoss": 11
+    }
+  },
+  "ENLIGHTENMENT": {
+    "id": "CARD.ENLIGHTENMENT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ENNUI": {
+    "id": "CARD.ENNUI",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "EnnuiPower": 2
+    },
+    "varsUpgraded": {
+      "EnnuiPower": 3
+    }
+  },
+  "ENRAPTURE": {
+    "id": "CARD.ENRAPTURE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StretchPower": 6,
+      "VigorPower": 6
+    },
+    "varsUpgraded": {
+      "StretchPower": 9,
+      "VigorPower": 9
+    }
+  },
+  "ENSEMBLE": {
+    "id": "CARD.ENSEMBLE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Cards": 4
+    },
+    "varsUpgraded": {
+      "Cards": 5
+    }
+  },
+  "ENTHRALLED": {
+    "id": "CARD.ENTHRALLED",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ENTRENCH": {
+    "id": "CARD.ENTRENCH",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ENTROPY": {
+    "id": "CARD.ENTROPY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1
+    }
+  },
+  "ENVENOM": {
+    "id": "CARD.ENVENOM",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "EnvenomPower": 1
+    },
+    "varsUpgraded": {
+      "EnvenomPower": 2
+    }
+  },
+  "EPIC_RETRIEVAL": {
+    "id": "CARD.EPIC_RETRIEVAL",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 16,
+      "Energy": 3
+    },
+    "varsUpgraded": {
+      "Damage": 21,
+      "Energy": 4
+    }
+  },
+  "EQUILIBRIUM": {
+    "id": "CARD.EQUILIBRIUM",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 13,
+      "Equilibrium": 1
+    },
+    "varsUpgraded": {
+      "Block": 16,
+      "Equilibrium": 1
+    }
+  },
+  "ERADICATE": {
+    "id": "CARD.ERADICATE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 11
+    },
+    "varsUpgraded": {
+      "Damage": 14
+    }
+  },
+  "ESCAPE_PLAN": {
+    "id": "CARD.ESCAPE_PLAN",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 3
+    },
+    "varsUpgraded": {
+      "Block": 5
+    }
+  },
+  "ETERNAL_ARMOR": {
+    "id": "CARD.ETERNAL_ARMOR",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "PlatingPower": 9
+    },
+    "varsUpgraded": {
+      "PlatingPower": 12
+    }
+  },
+  "EVIL_EYE": {
+    "id": "CARD.EVIL_EYE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 8
+    },
+    "varsUpgraded": {
+      "Block": 11
+    }
+  },
+  "EXPECT_A_FIGHT": {
+    "id": "CARD.EXPECT_A_FIGHT",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Block": 15,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Block": 20,
+      "Energy": 1
+    }
+  },
+  "EXPERTISE": {
+    "id": "CARD.EXPERTISE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "EXPLOSIVE_ARROWS": {
+    "id": "CARD.EXPLOSIVE_ARROWS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "ExplosiveArrowsPower": 8
+    },
+    "varsUpgraded": {
+      "ExplosiveArrowsPower": 11
+    }
+  },
+  "EXPOSE": {
+    "id": "CARD.EXPOSE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Power": 2
+    },
+    "varsUpgraded": {
+      "Power": 3
+    }
+  },
+  "EXTERMINATE": {
+    "id": "CARD.EXTERMINATE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 3,
+      "HitCount": 4
+    },
+    "varsUpgraded": {
+      "Damage": 4,
+      "HitCount": 4
+    }
+  },
+  "FADE": {
+    "id": "CARD.FADE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "DexterityPower": 6
+    },
+    "varsUpgraded": {
+      "DexterityPower": 9
+    }
+  },
+  "FALLING_STAR": {
+    "id": "CARD.FALLING_STAR",
+    "energy": 0,
+    "starCost": 2,
+    "vars": {
+      "Damage": 8,
+      "VulnerablePower": 1,
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 12,
+      "VulnerablePower": 1,
+      "WeakPower": 1
+    }
+  },
+  "FAN_OF_KNIVES": {
+    "id": "CARD.FAN_OF_KNIVES",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Shivs": 4
+    },
+    "varsUpgraded": {
+      "Shivs": 5
+    }
+  },
+  "FASTEN": {
+    "id": "CARD.FASTEN",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "ExtraBlock": 4
+    },
+    "varsUpgraded": {
+      "ExtraBlock": 6
+    }
+  },
+  "FEAR": {
+    "id": "CARD.FEAR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "VulnerablePower": 2
+    },
+    "varsUpgraded": {
+      "VulnerablePower": 3
+    }
+  },
+  "FEED": {
+    "id": "CARD.FEED",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10,
+      "MaxHp": 3
+    },
+    "varsUpgraded": {
+      "Damage": 12,
+      "MaxHp": 4
+    }
+  },
+  "FEEDING_FRENZY": {
+    "id": "CARD.FEEDING_FRENZY",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "StrengthPower": 5
+    },
+    "varsUpgraded": {
+      "StrengthPower": 7
+    }
+  },
+  "FEEL_NO_PAIN": {
+    "id": "CARD.FEEL_NO_PAIN",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Power": 3
+    },
+    "varsUpgraded": {
+      "Power": 4
+    }
+  },
+  "FERAL": {
+    "id": "CARD.FERAL",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "FeralPower": 1
+    },
+    "varsUpgraded": {
+      "FeralPower": 1
+    }
+  },
+  "FETCH": {
+    "id": "CARD.FETCH",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "OstyDamage": 3
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "OstyDamage": 6
+    }
+  },
+  "FIEND_FIRE": {
+    "id": "CARD.FIEND_FIRE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 10
+    }
+  },
+  "FIGHT_ME": {
+    "id": "CARD.FIGHT_ME",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 5,
+      "EnemyStrength": 1,
+      "HitCount": 2,
+      "StrengthPower": 3
+    },
+    "varsUpgraded": {
+      "Damage": 6,
+      "EnemyStrength": 1,
+      "HitCount": 2,
+      "StrengthPower": 4
+    }
+  },
+  "FIGHT_THROUGH": {
+    "id": "CARD.FIGHT_THROUGH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 13
+    },
+    "varsUpgraded": {
+      "Block": 17
+    }
+  },
+  "FINESSE": {
+    "id": "CARD.FINESSE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 4,
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Block": 7,
+      "Cards": 1
+    }
+  },
+  "FINISHER": {
+    "id": "CARD.FINISHER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 8
+    }
+  },
+  "FISTICUFFS": {
+    "id": "CARD.FISTICUFFS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "FLAK_CANNON": {
+    "id": "CARD.FLAK_CANNON",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 8
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 11
+    }
+  },
+  "FLAME_BARRIER": {
+    "id": "CARD.FLAME_BARRIER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 12,
+      "DamageBack": 4
+    },
+    "varsUpgraded": {
+      "Block": 16,
+      "DamageBack": 6
+    }
+  },
+  "FLANKING": {
+    "id": "CARD.FLANKING",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "FLASH_OF_STEEL": {
+    "id": "CARD.FLASH_OF_STEEL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 5
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Damage": 8
+    }
+  },
+  "FLATTEN": {
+    "id": "CARD.FLATTEN",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "OstyDamage": 12
+    },
+    "varsUpgraded": {
+      "OstyDamage": 16
+    }
+  },
+  "FLECHETTES": {
+    "id": "CARD.FLECHETTES",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 5
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 7
+    }
+  },
+  "FLICK_FLACK": {
+    "id": "CARD.FLICK_FLACK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "FLORESCENCE": {
+    "id": "CARD.FLORESCENCE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "FOCUSED_STRIKE": {
+    "id": "CARD.FOCUSED_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 9,
+      "FocusPower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 11,
+      "FocusPower": 2
+    }
+  },
+  "FOLLY": {
+    "id": "CARD.FOLLY",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "FOOLISH_SHOT": {
+    "id": "CARD.FOOLISH_SHOT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 15
+    },
+    "varsUpgraded": {
+      "Damage": 20
+    }
+  },
+  "FOOTWORK": {
+    "id": "CARD.FOOTWORK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "DexterityPower": 2
+    },
+    "varsUpgraded": {
+      "DexterityPower": 3
+    }
+  },
+  "FORBIDDEN_GRIMOIRE": {
+    "id": "CARD.FORBIDDEN_GRIMOIRE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "FOREGONE_CONCLUSION": {
+    "id": "CARD.FOREGONE_CONCLUSION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "FORGOTTEN_RITUAL": {
+    "id": "CARD.FORGOTTEN_RITUAL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 3
+    },
+    "varsUpgraded": {
+      "Energy": 4
+    }
+  },
+  "FRANTIC_ESCAPE": {
+    "id": "CARD.FRANTIC_ESCAPE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "FRIENDSHIP": {
+    "id": "CARD.FRIENDSHIP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 1,
+      "StrengthPower": 2
+    },
+    "varsUpgraded": {
+      "Energy": 1,
+      "StrengthPower": 1
+    }
+  },
+  "FTL": {
+    "id": "CARD.FTL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 5,
+      "PlayMax": 3
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Damage": 6,
+      "PlayMax": 4
+    }
+  },
+  "FUEL": {
+    "id": "CARD.FUEL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 2
+    }
+  },
+  "FURNACE": {
+    "id": "CARD.FURNACE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Forge": 5
+    },
+    "varsUpgraded": {
+      "Forge": 7
+    }
+  },
+  "FUSION": {
+    "id": "CARD.FUSION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "GAMMA_BLAST": {
+    "id": "CARD.GAMMA_BLAST",
+    "energy": 0,
+    "starCost": 3,
+    "vars": {
+      "Damage": 13,
+      "VulnerablePower": 2,
+      "WeakPower": 2
+    },
+    "varsUpgraded": {
+      "Damage": 18,
+      "VulnerablePower": 2,
+      "WeakPower": 2
+    }
+  },
+  "GANG_UP": {
+    "id": "CARD.GANG_UP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 5,
+      "CalculationBase": 5,
+      "ExtraDamage": 5
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 5,
+      "CalculationBase": 5,
+      "ExtraDamage": 7
+    }
+  },
+  "GATHER_LIGHT": {
+    "id": "CARD.GATHER_LIGHT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 8,
+      "Stars": 1
+    },
+    "varsUpgraded": {
+      "Block": 11,
+      "Stars": 1
+    }
+  },
+  "GENESIS": {
+    "id": "CARD.GENESIS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "StarsPerTurn": 2
+    },
+    "varsUpgraded": {
+      "StarsPerTurn": 3
+    }
+  },
+  "GENETIC_ALGORITHM": {
+    "id": "CARD.GENETIC_ALGORITHM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 1,
+      "Increase": 3
+    },
+    "varsUpgraded": {
+      "Block": 1,
+      "Increase": 4
+    }
+  },
+  "GIANT_ROCK": {
+    "id": "CARD.GIANT_ROCK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 20
+    },
+    "varsUpgraded": {
+      "Damage": 24
+    }
+  },
+  "GLACIER": {
+    "id": "CARD.GLACIER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 6
+    },
+    "varsUpgraded": {
+      "Block": 9
+    }
+  },
+  "GLASSWORK": {
+    "id": "CARD.GLASSWORK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 8
+    }
+  },
+  "GLIMMER": {
+    "id": "CARD.GLIMMER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3,
+      "PutBack": 1
+    },
+    "varsUpgraded": {
+      "Cards": 4,
+      "PutBack": 1
+    }
+  },
+  "GLIMPSE_BEYOND": {
+    "id": "CARD.GLIMPSE_BEYOND",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "GLITTERSTREAM": {
+    "id": "CARD.GLITTERSTREAM",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 11,
+      "BlockNextTurn": 5
+    },
+    "varsUpgraded": {
+      "Block": 13,
+      "BlockNextTurn": 7
+    }
+  },
+  "GLOW": {
+    "id": "CARD.GLOW",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Stars": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Stars": 2
+    }
+  },
+  "GOD_BYRD": {
+    "id": "CARD.GOD_BYRD",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 30
+    },
+    "varsUpgraded": {
+      "Damage": 40
+    }
+  },
+  "GO_FOR_THE_EYES": {
+    "id": "CARD.GO_FOR_THE_EYES",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 3,
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 4,
+      "WeakPower": 2
+    }
+  },
+  "GOLD_AXE": {
+    "id": "CARD.GOLD_AXE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 1
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 1
+    }
+  },
+  "GRAND_FINALE": {
+    "id": "CARD.GRAND_FINALE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 60
+    },
+    "varsUpgraded": {
+      "Damage": 75
+    }
+  },
+  "GRAVEBLAST": {
+    "id": "CARD.GRAVEBLAST",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 4
+    },
+    "varsUpgraded": {
+      "Damage": 6
+    }
+  },
+  "GRAVE_WARDEN": {
+    "id": "CARD.GRAVE_WARDEN",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 8,
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Block": 11,
+      "Cards": 1
+    }
+  },
+  "GREED": {
+    "id": "CARD.GREED",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "GROWTH": {
+    "id": "CARD.GROWTH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 9
+    },
+    "varsUpgraded": {
+      "Block": 12
+    }
+  },
+  "GUARDS": {
+    "id": "CARD.GUARDS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "GUIDING_STAR": {
+    "id": "CARD.GUIDING_STAR",
+    "energy": 1,
+    "starCost": 1,
+    "vars": {
+      "Cards": 2,
+      "Damage": 12
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Damage": 13
+    }
+  },
+  "GUILTY": {
+    "id": "CARD.GUILTY",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Combats": 5
+    },
+    "varsUpgraded": {
+      "Combats": 5
+    }
+  },
+  "GUNK_UP": {
+    "id": "CARD.GUNK_UP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 4,
+      "HitCount": 3
+    },
+    "varsUpgraded": {
+      "Damage": 5,
+      "HitCount": 3
+    }
+  },
+  "HAILSTORM": {
+    "id": "CARD.HAILSTORM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "HailstormPower": 6
+    },
+    "varsUpgraded": {
+      "HailstormPower": 8
+    }
+  },
+  "HAMMER_TIME": {
+    "id": "CARD.HAMMER_TIME",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "HAND_OF_GREED": {
+    "id": "CARD.HAND_OF_GREED",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 20,
+      "Gold": 20
+    },
+    "varsUpgraded": {
+      "Damage": 25,
+      "Gold": 25
+    }
+  },
+  "HAND_TRICK": {
+    "id": "CARD.HAND_TRICK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 7
+    },
+    "varsUpgraded": {
+      "Block": 10
+    }
+  },
+  "HANG": {
+    "id": "CARD.HANG",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 13
+    }
+  },
+  "HARMONIC_SHIELD": {
+    "id": "CARD.HARMONIC_SHIELD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5,
+      "CalculatedBlockGains": 1,
+      "CalculationBase": 1,
+      "CalculationExtra": 1
+    },
+    "varsUpgraded": {
+      "Block": 7,
+      "CalculatedBlockGains": 1,
+      "CalculationBase": 1,
+      "CalculationExtra": 1
+    }
+  },
+  "HAUNT": {
+    "id": "CARD.HAUNT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "HpLoss": 7
+    },
+    "varsUpgraded": {
+      "HpLoss": 9
+    }
+  },
+  "HAVOC": {
+    "id": "CARD.HAVOC",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "HAZE": {
+    "id": "CARD.HAZE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "PoisonPower": 4,
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "PoisonPower": 6,
+      "WeakPower": 2
+    }
+  },
+  "HEADBUTT": {
+    "id": "CARD.HEADBUTT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 9
+    },
+    "varsUpgraded": {
+      "Damage": 12
+    }
+  },
+  "HEAVENLY_DRILL": {
+    "id": "CARD.HEAVENLY_DRILL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "Energy": 4
+    },
+    "varsUpgraded": {
+      "Damage": 10,
+      "Energy": 4
+    }
+  },
+  "HEAVY_SHOT": {
+    "id": "CARD.HEAVY_SHOT",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "AimMultiplier": 3,
+      "Damage": 16
+    },
+    "varsUpgraded": {
+      "AimMultiplier": 4,
+      "Damage": 17
+    }
+  },
+  "HEGEMONY": {
+    "id": "CARD.HEGEMONY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 15,
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Damage": 18,
+      "Energy": 3
+    }
+  },
+  "HEIRLOOM_HAMMER": {
+    "id": "CARD.HEIRLOOM_HAMMER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 20,
+      "Repeat": 1
+    },
+    "varsUpgraded": {
+      "Damage": 25,
+      "Repeat": 1
+    }
+  },
+  "HELIX_DRILL": {
+    "id": "CARD.HELIX_DRILL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 3
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 5
+    }
+  },
+  "HELLO_WORLD": {
+    "id": "CARD.HELLO_WORLD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "HELLRAISER": {
+    "id": "CARD.HELLRAISER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "HEMOKINESIS": {
+    "id": "CARD.HEMOKINESIS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 15,
+      "HpLoss": 2
+    },
+    "varsUpgraded": {
+      "Damage": 20,
+      "HpLoss": 2
+    }
+  },
+  "HIBERNATE": {
+    "id": "CARD.HIBERNATE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Repeat": 2
+    },
+    "varsUpgraded": {
+      "Repeat": 3
+    }
+  },
+  "HIDDEN_CACHE": {
+    "id": "CARD.HIDDEN_CACHE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StarNextTurnPower": 3,
+      "Stars": 1
+    },
+    "varsUpgraded": {
+      "StarNextTurnPower": 4,
+      "Stars": 1
+    }
+  },
+  "HIDDEN_DAGGERS": {
+    "id": "CARD.HIDDEN_DAGGERS",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Shivs": 2
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Shivs": 2
+    }
+  },
+  "HIDDEN_GEM": {
+    "id": "CARD.HIDDEN_GEM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Replay": 2
+    },
+    "varsUpgraded": {
+      "Replay": 3
+    }
+  },
+  "HIDDEN_ROOTS": {
+    "id": "CARD.HIDDEN_ROOTS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "HiddenRootsPower": 3
+    },
+    "varsUpgraded": {
+      "HiddenRootsPower": 4
+    }
+  },
+  "HIGH_FIVE": {
+    "id": "CARD.HIGH_FIVE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "OstyDamage": 11,
+      "VulnerablePower": 2
+    },
+    "varsUpgraded": {
+      "OstyDamage": 13,
+      "VulnerablePower": 3
+    }
+  },
+  "HOBBLING_SHOT": {
+    "id": "CARD.HOBBLING_SHOT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 12,
+      "Power": 1
+    },
+    "varsUpgraded": {
+      "Damage": 14,
+      "Power": 2
+    }
+  },
+  "HOLOGRAM": {
+    "id": "CARD.HOLOGRAM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 3
+    },
+    "varsUpgraded": {
+      "Block": 5
+    }
+  },
+  "HONING": {
+    "id": "CARD.HONING",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "HoningPower": 100
+    },
+    "varsUpgraded": {
+      "HoningPower": 100
+    }
+  },
+  "HOTFIX": {
+    "id": "CARD.HOTFIX",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "FocusPower": 2
+    },
+    "varsUpgraded": {
+      "FocusPower": 2
+    }
+  },
+  "HOWL_FROM_BEYOND": {
+    "id": "CARD.HOWL_FROM_BEYOND",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 18
+    },
+    "varsUpgraded": {
+      "Damage": 24
+    }
+  },
+  "HUDDLE_UP": {
+    "id": "CARD.HUDDLE_UP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "HYPERBEAM": {
+    "id": "CARD.HYPERBEAM",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 24,
+      "FocusPower": 3
+    },
+    "varsUpgraded": {
+      "Damage": 30,
+      "FocusPower": 3
+    }
+  },
+  "I_AM_INVINCIBLE": {
+    "id": "CARD.I_AM_INVINCIBLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 10
+    },
+    "varsUpgraded": {
+      "Block": 13
+    }
+  },
+  "ICE_LANCE": {
+    "id": "CARD.ICE_LANCE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 19,
+      "Repeat": 3
+    },
+    "varsUpgraded": {
+      "Damage": 24,
+      "Repeat": 3
+    }
+  },
+  "IGNITION": {
+    "id": "CARD.IGNITION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "IMITATION_LEARNING": {
+    "id": "CARD.IMITATION_LEARNING",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "ImitationLearningPower": 2
+    },
+    "varsUpgraded": {
+      "ImitationLearningPower": 3
+    }
+  },
+  "IMPATIENCE": {
+    "id": "CARD.IMPATIENCE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "IMPERVIOUS": {
+    "id": "CARD.IMPERVIOUS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 30
+    },
+    "varsUpgraded": {
+      "Block": 40
+    }
+  },
+  "INFECTION": {
+    "id": "CARD.INFECTION",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Damage": 3
+    },
+    "varsUpgraded": {
+      "Damage": 3
+    }
+  },
+  "INFERNAL_BLADE": {
+    "id": "CARD.INFERNAL_BLADE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "INFERNO": {
+    "id": "CARD.INFERNO",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "InfernoPower": 6
+    },
+    "varsUpgraded": {
+      "InfernoPower": 9
+    }
+  },
+  "INFINITE_BLADES": {
+    "id": "CARD.INFINITE_BLADES",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "INFLAME": {
+    "id": "CARD.INFLAME",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StrengthPower": 2
+    },
+    "varsUpgraded": {
+      "StrengthPower": 3
+    }
+  },
+  "INJURY": {
+    "id": "CARD.INJURY",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "INTERCEPT": {
+    "id": "CARD.INTERCEPT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 9
+    },
+    "varsUpgraded": {
+      "Block": 13
+    }
+  },
+  "INVOKE": {
+    "id": "CARD.INVOKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 2,
+      "Summon": 2
+    },
+    "varsUpgraded": {
+      "Energy": 3,
+      "Summon": 3
+    }
+  },
+  "IRON_WAVE": {
+    "id": "CARD.IRON_WAVE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5,
+      "Damage": 5
+    },
+    "varsUpgraded": {
+      "Block": 7,
+      "Damage": 7
+    }
+  },
+  "ITERATION": {
+    "id": "CARD.ITERATION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "IterationPower": 2
+    },
+    "varsUpgraded": {
+      "IterationPower": 3
+    }
+  },
+  "JACK_OF_ALL_TRADES": {
+    "id": "CARD.JACK_OF_ALL_TRADES",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 2
+    }
+  },
+  "JACKPOT": {
+    "id": "CARD.JACKPOT",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Cards": 3,
+      "Damage": 25
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Damage": 30
+    }
+  },
+  "JEST": {
+    "id": "CARD.JEST",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 15,
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Block": 19,
+      "Cards": 1
+    }
+  },
+  "JOY": {
+    "id": "CARD.JOY",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Energy": 2
+    }
+  },
+  "JUDGEMENT": {
+    "id": "CARD.JUDGEMENT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Threshold": 30
+    },
+    "varsUpgraded": {
+      "Threshold": 40
+    }
+  },
+  "JUGGERNAUT": {
+    "id": "CARD.JUGGERNAUT",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "JuggernautPower": 6
+    },
+    "varsUpgraded": {
+      "JuggernautPower": 8
+    }
+  },
+  "JUGGLING": {
+    "id": "CARD.JUGGLING",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "JUSTICE": {
+    "id": "CARD.JUSTICE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 30
+    },
+    "varsUpgraded": {
+      "Damage": 35
+    }
+  },
+  "KI_CHANT": {
+    "id": "CARD.KI_CHANT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "KI_HOP": {
+    "id": "CARD.KI_HOP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Damage": 8
+    }
+  },
+  "KINGLY_KICK": {
+    "id": "CARD.KINGLY_KICK",
+    "energy": 4,
+    "starCost": null,
+    "vars": {
+      "Damage": 27
+    },
+    "varsUpgraded": {
+      "Damage": 35
+    }
+  },
+  "KINGLY_PUNCH": {
+    "id": "CARD.KINGLY_PUNCH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "Increase": 4
+    },
+    "varsUpgraded": {
+      "Damage": 10,
+      "Increase": 6
+    }
+  },
+  "KI_REST": {
+    "id": "CARD.KI_REST",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Energy": 4
+    },
+    "varsUpgraded": {
+      "Energy": 5
+    }
+  },
+  "KI_VERSE": {
+    "id": "CARD.KI_VERSE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "KiVersePower": 1
+    },
+    "varsUpgraded": {
+      "KiVersePower": 2
+    }
+  },
+  "KI_WHIP": {
+    "id": "CARD.KI_WHIP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 5,
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Damage": 6,
+      "Energy": 3
+    }
+  },
+  "KNIFE_TRAP": {
+    "id": "CARD.KNIFE_TRAP",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "CalculatedShivs": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    },
+    "varsUpgraded": {
+      "CalculatedShivs": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    }
+  },
+  "KNOCKDOWN": {
+    "id": "CARD.KNOCKDOWN",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 10,
+      "KnockdownPower": 2
+    },
+    "varsUpgraded": {
+      "Damage": 14,
+      "KnockdownPower": 3
+    }
+  },
+  "KNOCKOUT_BLOW": {
+    "id": "CARD.KNOCKOUT_BLOW",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 30,
+      "Stars": 5
+    },
+    "varsUpgraded": {
+      "Damage": 38,
+      "Stars": 5
+    }
+  },
+  "KNOW_THY_PLACE": {
+    "id": "CARD.KNOW_THY_PLACE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "VulnerablePower": 1,
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "VulnerablePower": 1,
+      "WeakPower": 1
+    }
+  },
+  "LANTERN_KEY": {
+    "id": "CARD.LANTERN_KEY",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "LARGESSE": {
+    "id": "CARD.LARGESSE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "LEADING_STRIKE": {
+    "id": "CARD.LEADING_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 3,
+      "Shivs": 2
+    },
+    "varsUpgraded": {
+      "Damage": 6,
+      "Shivs": 2
+    }
+  },
+  "LEAP": {
+    "id": "CARD.LEAP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 9
+    },
+    "varsUpgraded": {
+      "Block": 12
+    }
+  },
+  "LEGION_OF_BONE": {
+    "id": "CARD.LEGION_OF_BONE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Summon": 6
+    },
+    "varsUpgraded": {
+      "Summon": 8
+    }
+  },
+  "LEG_SWEEP": {
+    "id": "CARD.LEG_SWEEP",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 11,
+      "WeakPower": 2
+    },
+    "varsUpgraded": {
+      "Block": 14,
+      "WeakPower": 3
+    }
+  },
+  "LETHALITY": {
+    "id": "CARD.LETHALITY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "LethalityPower": 50
+    },
+    "varsUpgraded": {
+      "LethalityPower": 75
+    }
+  },
+  "LIFT": {
+    "id": "CARD.LIFT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 11
+    },
+    "varsUpgraded": {
+      "Block": 16
+    }
+  },
+  "LIGHTNING_ROD": {
+    "id": "CARD.LIGHTNING_ROD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 4,
+      "LightningRodPower": 2
+    },
+    "varsUpgraded": {
+      "Block": 7,
+      "LightningRodPower": 2
+    }
+  },
+  "LOCKED_IN": {
+    "id": "CARD.LOCKED_IN",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "LOOP": {
+    "id": "CARD.LOOP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Loop": 1
+    },
+    "varsUpgraded": {
+      "Loop": 2
+    }
+  },
+  "LOST_LUTE": {
+    "id": "CARD.LOST_LUTE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "LostLutePower": 1
+    },
+    "varsUpgraded": {
+      "LostLutePower": 1
+    }
+  },
+  "LULLABY": {
+    "id": "CARD.LULLABY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "LullabyPower": 16
+    },
+    "varsUpgraded": {
+      "LullabyPower": 20
+    }
+  },
+  "LUMINESCE": {
+    "id": "CARD.LUMINESCE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Energy": 3
+    }
+  },
+  "LUNAR_BLAST": {
+    "id": "CARD.LUNAR_BLAST",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 4
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 5
+    }
+  },
+  "MACHINE_LEARNING": {
+    "id": "CARD.MACHINE_LEARNING",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1
+    }
+  },
+  "MAD_SCIENCE": {
+    "id": "CARD.MAD_SCIENCE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 8,
+      "ChokingDamage": 6,
+      "CuriousReduction": 1,
+      "Damage": 12,
+      "EnergizedEnergy": 2,
+      "ExpertiseDexterity": 2,
+      "ExpertiseStrength": 2,
+      "SappingVulnerable": 2,
+      "SappingWeak": 2,
+      "ViolenceHits": 3,
+      "WisdomCards": 3
+    },
+    "varsUpgraded": {
+      "Block": 8,
+      "ChokingDamage": 6,
+      "CuriousReduction": 1,
+      "Damage": 12,
+      "EnergizedEnergy": 2,
+      "ExpertiseDexterity": 2,
+      "ExpertiseStrength": 2,
+      "SappingVulnerable": 2,
+      "SappingWeak": 2,
+      "ViolenceHits": 3,
+      "WisdomCards": 3
+    }
+  },
+  "MAKE_IT_SO": {
+    "id": "CARD.MAKE_IT_SO",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 3,
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Damage": 9
+    }
+  },
+  "MALAISE": {
+    "id": "CARD.MALAISE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "MANGLE": {
+    "id": "CARD.MANGLE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 20,
+      "StrengthLoss": 10
+    },
+    "varsUpgraded": {
+      "Damage": 26,
+      "StrengthLoss": 15
+    }
+  },
+  "MANIFEST_AUTHORITY": {
+    "id": "CARD.MANIFEST_AUTHORITY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 7
+    },
+    "varsUpgraded": {
+      "Block": 8
+    }
+  },
+  "MASTER_OF_STRATEGY": {
+    "id": "CARD.MASTER_OF_STRATEGY",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "MASTER_PLANNER": {
+    "id": "CARD.MASTER_PLANNER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "MAUL": {
+    "id": "CARD.MAUL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 5,
+      "HitCount": 2,
+      "Increase": 2
+    },
+    "varsUpgraded": {
+      "Damage": 6,
+      "HitCount": 2,
+      "Increase": 3
+    }
+  },
+  "MAYHEM": {
+    "id": "CARD.MAYHEM",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "MELANCHOLY": {
+    "id": "CARD.MELANCHOLY",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Block": 13,
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Block": 17,
+      "Energy": 1
+    }
+  },
+  "MELODIC_SHOT": {
+    "id": "CARD.MELODIC_SHOT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 1,
+      "CalculationBase": 1,
+      "CalculationExtra": 1,
+      "Damage": 12
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 1,
+      "CalculationBase": 1,
+      "CalculationExtra": 1,
+      "Damage": 14
+    }
+  },
+  "MEMENTO_MORI": {
+    "id": "CARD.MEMENTO_MORI",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 19
+    },
+    "varsUpgraded": {
+      "Damage": 23
+    }
+  },
+  "METAMORPHOSIS": {
+    "id": "CARD.METAMORPHOSIS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 5
+    }
+  },
+  "METEOR_SHOWER": {
+    "id": "CARD.METEOR_SHOWER",
+    "energy": 0,
+    "starCost": 2,
+    "vars": {
+      "Damage": 14,
+      "VulnerablePower": 2,
+      "WeakPower": 2
+    },
+    "varsUpgraded": {
+      "Damage": 21,
+      "VulnerablePower": 2,
+      "WeakPower": 2
+    }
+  },
+  "METEOR_STRIKE": {
+    "id": "CARD.METEOR_STRIKE",
+    "energy": 5,
+    "starCost": null,
+    "vars": {
+      "Damage": 24
+    },
+    "varsUpgraded": {
+      "Damage": 30
+    }
+  },
+  "MIDNIGHT": {
+    "id": "CARD.MIDNIGHT",
+    "energy": 12,
+    "starCost": null,
+    "vars": {
+      "Damage": 60
+    },
+    "varsUpgraded": {
+      "Damage": 72
+    }
+  },
+  "MIGHTY_SHIELD": {
+    "id": "CARD.MIGHTY_SHIELD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 20,
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Block": 25,
+      "Cards": 3
+    }
+  },
+  "MIGHTY_WEAPON": {
+    "id": "CARD.MIGHTY_WEAPON",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Damage": 25
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Damage": 30
+    }
+  },
+  "MIMIC": {
+    "id": "CARD.MIMIC",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    },
+    "varsUpgraded": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    }
+  },
+  "MIND_BLAST": {
+    "id": "CARD.MIND_BLAST",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 1
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 1
+    }
+  },
+  "MIND_ROT": {
+    "id": "CARD.MIND_ROT",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "MindRotPower": 1
+    },
+    "varsUpgraded": {
+      "MindRotPower": 1
+    }
+  },
+  "MINION_DIVE_BOMB": {
+    "id": "CARD.MINION_DIVE_BOMB",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 11
+    },
+    "varsUpgraded": {
+      "Damage": 13
+    }
+  },
+  "MINION_SACRIFICE": {
+    "id": "CARD.MINION_SACRIFICE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 7
+    },
+    "varsUpgraded": {
+      "Block": 10
+    }
+  },
+  "MINION_STRIKE": {
+    "id": "CARD.MINION_STRIKE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Damage": 9
+    }
+  },
+  "MIRAGE": {
+    "id": "CARD.MIRAGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    },
+    "varsUpgraded": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    }
+  },
+  "MISERY": {
+    "id": "CARD.MISERY",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "MOCK_ATTACK_CARD": {
+    "id": "CARD.MOCK_ATTACK_CARD",
+    "energy": 1,
+    "starCost": 0,
+    "vars": {
+      "Block": 0,
+      "Damage": 6,
+      "OstyDamage": 6
+    },
+    "varsUpgraded": {
+      "Block": 0,
+      "Damage": 9,
+      "OstyDamage": 6
+    }
+  },
+  "MOCK_CURSE_CARD": {
+    "id": "CARD.MOCK_CURSE_CARD",
+    "energy": -1,
+    "starCost": 0,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "MOCK_POWER_CARD": {
+    "id": "CARD.MOCK_POWER_CARD",
+    "energy": 1,
+    "starCost": 0,
+    "vars": {
+      "Block": 0,
+      "StrengthPower": 2
+    },
+    "varsUpgraded": {
+      "Block": 0,
+      "StrengthPower": 3
+    }
+  },
+  "MOCK_QUEST_CARD": {
+    "id": "CARD.MOCK_QUEST_CARD",
+    "energy": -1,
+    "starCost": 0,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "MOCK_SKILL_CARD": {
+    "id": "CARD.MOCK_SKILL_CARD",
+    "energy": 1,
+    "starCost": 0,
+    "vars": {
+      "Block": 5,
+      "Discard": 0,
+      "Draw": 0,
+      "Energy": 0,
+      "Forge": 0,
+      "Stars": 0,
+      "Summon": 0
+    },
+    "varsUpgraded": {
+      "Block": 8,
+      "Discard": 0,
+      "Draw": 0,
+      "Energy": 0,
+      "Forge": 0,
+      "Stars": 0,
+      "Summon": 0
+    }
+  },
+  "MOCK_STATUS_CARD": {
+    "id": "CARD.MOCK_STATUS_CARD",
+    "energy": -1,
+    "starCost": 0,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "MOCK_TURN_END_IN_HAND_RECORDER_CARD": {
+    "id": "CARD.MOCK_TURN_END_IN_HAND_RECORDER_CARD",
+    "energy": 1,
+    "starCost": 0,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "MODDED": {
+    "id": "CARD.MODDED",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Repeat": 1
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Repeat": 1
+    }
+  },
+  "MOLTEN_FIST": {
+    "id": "CARD.MOLTEN_FIST",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 14
+    }
+  },
+  "MOMENTUM_STRIKE": {
+    "id": "CARD.MOMENTUM_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 11
+    },
+    "varsUpgraded": {
+      "Damage": 15
+    }
+  },
+  "MONARCHS_GAZE": {
+    "id": "CARD.MONARCHS_GAZE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "StrengthLoss": 1
+    },
+    "varsUpgraded": {
+      "StrengthLoss": 1
+    }
+  },
+  "MONOLOGUE": {
+    "id": "CARD.MONOLOGUE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Power": 1
+    },
+    "varsUpgraded": {
+      "Power": 1
+    }
+  },
+  "MOTIF": {
+    "id": "CARD.MOTIF",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "MotifPower": 1
+    },
+    "varsUpgraded": {
+      "MotifPower": 1
+    }
+  },
+  "MOURNING_BLOW": {
+    "id": "CARD.MOURNING_BLOW",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 15
+    }
+  },
+  "MULTI_CAST": {
+    "id": "CARD.MULTI_CAST",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "MURDER": {
+    "id": "CARD.MURDER",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 1,
+      "CalculationBase": 1,
+      "ExtraDamage": 1
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 1,
+      "CalculationBase": 1,
+      "ExtraDamage": 1
+    }
+  },
+  "MY_SHINIES": {
+    "id": "CARD.MY_SHINIES",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 1,
+      "CalculationBase": 1,
+      "CalculationExtra": 1,
+      "Damage": 2,
+      "Gold": 25
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 1,
+      "CalculationBase": 1,
+      "CalculationExtra": 1,
+      "Damage": 3,
+      "Gold": 25
+    }
+  },
+  "MYTHIC_FORM": {
+    "id": "CARD.MYTHIC_FORM",
+    "energy": 3,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "NAIL": {
+    "id": "CARD.NAIL",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 25,
+      "Power": 2
+    },
+    "varsUpgraded": {
+      "Damage": 30,
+      "Power": 3
+    }
+  },
+  "NECRO_MASTERY": {
+    "id": "CARD.NECRO_MASTERY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Summon": 5
+    },
+    "varsUpgraded": {
+      "Summon": 8
+    }
+  },
+  "NEGATIVE_PULSE": {
+    "id": "CARD.NEGATIVE_PULSE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5,
+      "DoomPower": 7
+    },
+    "varsUpgraded": {
+      "Block": 6,
+      "DoomPower": 11
+    }
+  },
+  "NEOWS_FURY": {
+    "id": "CARD.NEOWS_FURY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Damage": 14
+    }
+  },
+  "NEUROSURGE": {
+    "id": "CARD.NEUROSURGE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Energy": 3,
+      "NeurosurgePower": 3
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Energy": 4,
+      "NeurosurgePower": 3
+    }
+  },
+  "NEUTRALIZE": {
+    "id": "CARD.NEUTRALIZE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 3,
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 4,
+      "WeakPower": 2
+    }
+  },
+  "NEUTRON_AEGIS": {
+    "id": "CARD.NEUTRON_AEGIS",
+    "energy": 1,
+    "starCost": 5,
+    "vars": {
+      "PlatingPower": 8
+    },
+    "varsUpgraded": {
+      "PlatingPower": 11
+    }
+  },
+  "NIGHTMARE": {
+    "id": "CARD.NIGHTMARE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "NOCK": {
+    "id": "CARD.NOCK",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "AimPower": 5
+    },
+    "varsUpgraded": {
+      "AimPower": 7
+    }
+  },
+  "NO_ESCAPE": {
+    "id": "CARD.NO_ESCAPE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDoom": 10,
+      "CalculationBase": 10,
+      "CalculationExtra": 5,
+      "DoomThreshold": 10
+    },
+    "varsUpgraded": {
+      "CalculatedDoom": 15,
+      "CalculationBase": 15,
+      "CalculationExtra": 5,
+      "DoomThreshold": 10
+    }
+  },
+  "NORMALITY": {
+    "id": "CARD.NORMALITY",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "CalculatedCards": 3,
+      "CalculationBase": 3,
+      "CalculationExtra": -1
+    },
+    "varsUpgraded": {
+      "CalculatedCards": 3,
+      "CalculationBase": 3,
+      "CalculationExtra": -1
+    }
+  },
+  "NOSTALGIA": {
+    "id": "CARD.NOSTALGIA",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "NOT_YET": {
+    "id": "CARD.NOT_YET",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Heal": 10
+    },
+    "varsUpgraded": {
+      "Heal": 13
+    }
+  },
+  "NOXIOUS_FUMES": {
+    "id": "CARD.NOXIOUS_FUMES",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "PoisonPerTurn": 2
+    },
+    "varsUpgraded": {
+      "PoisonPerTurn": 3
+    }
+  },
+  "NULL": {
+    "id": "CARD.NULL",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 10,
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 13,
+      "WeakPower": 2
+    }
+  },
+  "OBLIVION": {
+    "id": "CARD.OBLIVION",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "DoomPower": 3
+    },
+    "varsUpgraded": {
+      "DoomPower": 4
+    }
+  },
+  "OFFERING": {
+    "id": "CARD.OFFERING",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 3,
+      "Energy": 2,
+      "HpLoss": 6
+    },
+    "varsUpgraded": {
+      "Cards": 5,
+      "Energy": 2,
+      "HpLoss": 6
+    }
+  },
+  "OMNISLICE": {
+    "id": "CARD.OMNISLICE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 8
+    },
+    "varsUpgraded": {
+      "Damage": 11
+    }
+  },
+  "ONE_FOR_ALL": {
+    "id": "CARD.ONE_FOR_ALL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "OneForAllPower": 3
+    },
+    "varsUpgraded": {
+      "OneForAllPower": 4
+    }
+  },
+  "ONE_TWO_PUNCH": {
+    "id": "CARD.ONE_TWO_PUNCH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Attacks": 1
+    },
+    "varsUpgraded": {
+      "Attacks": 2
+    }
+  },
+  "OPTIMISM": {
+    "id": "CARD.OPTIMISM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 2
+    }
+  },
+  "ORBIT": {
+    "id": "CARD.ORBIT",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 1
+    }
+  },
+  "OUTBREAK": {
+    "id": "CARD.OUTBREAK",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "PoisonPower": 9
+    },
+    "varsUpgraded": {
+      "PoisonPower": 12
+    }
+  },
+  "OUTMANEUVER": {
+    "id": "CARD.OUTMANEUVER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Energy": 3
+    }
+  },
+  "OUTRAGE": {
+    "id": "CARD.OUTRAGE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 9
+    },
+    "varsUpgraded": {
+      "Damage": 13
+    }
+  },
+  "OVERCLOCK": {
+    "id": "CARD.OVERCLOCK",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "PACTS_END": {
+    "id": "CARD.PACTS_END",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 3,
+      "Damage": 18
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Damage": 24
+    }
+  },
+  "PAGESTORM": {
+    "id": "CARD.PAGESTORM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1
+    }
+  },
+  "PALE_BLUE_DOT": {
+    "id": "CARD.PALE_BLUE_DOT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CardPlay": 5,
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "CardPlay": 5,
+      "Cards": 2
+    }
+  },
+  "PANACHE": {
+    "id": "CARD.PANACHE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "PanacheDamage": 10
+    },
+    "varsUpgraded": {
+      "PanacheDamage": 14
+    }
+  },
+  "PANIC_BUTTON": {
+    "id": "CARD.PANIC_BUTTON",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 30,
+      "Turns": 2
+    },
+    "varsUpgraded": {
+      "Block": 40,
+      "Turns": 2
+    }
+  },
+  "PARRY": {
+    "id": "CARD.PARRY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "ParryPower": 10
+    },
+    "varsUpgraded": {
+      "ParryPower": 14
+    }
+  },
+  "PARSE": {
+    "id": "CARD.PARSE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "PARTICLE_WALL": {
+    "id": "CARD.PARTICLE_WALL",
+    "energy": 0,
+    "starCost": 2,
+    "vars": {
+      "Block": 9
+    },
+    "varsUpgraded": {
+      "Block": 12
+    }
+  },
+  "PATTER": {
+    "id": "CARD.PATTER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 8,
+      "VigorPower": 2
+    },
+    "varsUpgraded": {
+      "Block": 10,
+      "VigorPower": 3
+    }
+  },
+  "PECK": {
+    "id": "CARD.PECK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 2,
+      "HitCount": 3
+    },
+    "varsUpgraded": {
+      "Damage": 2,
+      "HitCount": 4
+    }
+  },
+  "PERFECTED_STRIKE": {
+    "id": "CARD.PERFECTED_STRIKE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 6,
+      "CalculationBase": 6,
+      "ExtraDamage": 2
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 6,
+      "CalculationBase": 6,
+      "ExtraDamage": 3
+    }
+  },
+  "PHANTOM_BLADES": {
+    "id": "CARD.PHANTOM_BLADES",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "PhantomBladesPower": 8
+    },
+    "varsUpgraded": {
+      "PhantomBladesPower": 11
+    }
+  },
+  "PHOTON_CUT": {
+    "id": "CARD.PHOTON_CUT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 10,
+      "PutBack": 1
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Damage": 13,
+      "PutBack": 1
+    }
+  },
+  "PIERCING_WAIL": {
+    "id": "CARD.PIERCING_WAIL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StrengthLoss": 6
+    },
+    "varsUpgraded": {
+      "StrengthLoss": 8
+    }
+  },
+  "PILLAGE": {
+    "id": "CARD.PILLAGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "PILLAR_OF_CREATION": {
+    "id": "CARD.PILLAR_OF_CREATION",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 2
+    },
+    "varsUpgraded": {
+      "Block": 3
+    }
+  },
+  "PINPOINT": {
+    "id": "CARD.PINPOINT",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 15
+    },
+    "varsUpgraded": {
+      "Damage": 19
+    }
+  },
+  "PLOT": {
+    "id": "CARD.PLOT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "POISONED_STAB": {
+    "id": "CARD.POISONED_STAB",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6,
+      "PoisonPower": 3
+    },
+    "varsUpgraded": {
+      "Damage": 8,
+      "PoisonPower": 4
+    }
+  },
+  "POKE": {
+    "id": "CARD.POKE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "OstyDamage": 6
+    },
+    "varsUpgraded": {
+      "OstyDamage": 9
+    }
+  },
+  "POMMEL_STRIKE": {
+    "id": "CARD.POMMEL_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 9
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Damage": 10
+    }
+  },
+  "POOR_SLEEP": {
+    "id": "CARD.POOR_SLEEP",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "POUNCE": {
+    "id": "CARD.POUNCE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "Damage": 20
+    }
+  },
+  "PRECISE_CUT": {
+    "id": "CARD.PRECISE_CUT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 13,
+      "CalculationBase": 13,
+      "ExtraDamage": 2
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 16,
+      "CalculationBase": 16,
+      "ExtraDamage": 2
+    }
+  },
+  "PREDATOR": {
+    "id": "CARD.PREDATOR",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 15
+    },
+    "varsUpgraded": {
+      "Damage": 20
+    }
+  },
+  "PREPARED": {
+    "id": "CARD.PREPARED",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 2
+    }
+  },
+  "PREP_TIME": {
+    "id": "CARD.PREP_TIME",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "PrepTimePower": 4
+    },
+    "varsUpgraded": {
+      "PrepTimePower": 6
+    }
+  },
+  "PRIMAL_FORCE": {
+    "id": "CARD.PRIMAL_FORCE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "PRODUCTION": {
+    "id": "CARD.PRODUCTION",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Energy": 3
+    }
+  },
+  "PROLONG": {
+    "id": "CARD.PROLONG",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "PROPHESIZE": {
+    "id": "CARD.PROPHESIZE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 6
+    },
+    "varsUpgraded": {
+      "Cards": 9
+    }
+  },
+  "PROTECTOR": {
+    "id": "CARD.PROTECTOR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 10,
+      "CalculationBase": 10,
+      "ExtraDamage": 1
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 15,
+      "CalculationBase": 15,
+      "ExtraDamage": 1
+    }
+  },
+  "PROWESS": {
+    "id": "CARD.PROWESS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "DexterityPower": 1,
+      "StrengthPower": 1
+    },
+    "varsUpgraded": {
+      "DexterityPower": 2,
+      "StrengthPower": 2
+    }
+  },
+  "PULL_AGGRO": {
+    "id": "CARD.PULL_AGGRO",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 7,
+      "Summon": 4
+    },
+    "varsUpgraded": {
+      "Block": 9,
+      "Summon": 5
+    }
+  },
+  "PULL_FROM_BELOW": {
+    "id": "CARD.PULL_FROM_BELOW",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 5
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 7
+    }
+  },
+  "PUNCH_OF_JOY": {
+    "id": "CARD.PUNCH_OF_JOY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Damage": 16
+    }
+  },
+  "PURITY": {
+    "id": "CARD.PURITY",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 5
+    }
+  },
+  "PUTREFY": {
+    "id": "CARD.PUTREFY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Power": 2
+    },
+    "varsUpgraded": {
+      "Power": 3
+    }
+  },
+  "PYRE": {
+    "id": "CARD.PYRE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 2
+    }
+  },
+  "QUADCAST": {
+    "id": "CARD.QUADCAST",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Repeat": 4
+    },
+    "varsUpgraded": {
+      "Repeat": 4
+    }
+  },
+  "QUASAR": {
+    "id": "CARD.QUASAR",
+    "energy": 0,
+    "starCost": 2,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "QUICK_SHOT": {
+    "id": "CARD.QUICK_SHOT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 13
+    }
+  },
+  "QUIETUS": {
+    "id": "CARD.QUIETUS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "QuietusPower": 2
+    },
+    "varsUpgraded": {
+      "QuietusPower": 3
+    }
+  },
+  "QUIVER": {
+    "id": "CARD.QUIVER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Repeat": 1
+    },
+    "varsUpgraded": {
+      "Repeat": 1
+    }
+  },
+  "RADIATE": {
+    "id": "CARD.RADIATE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 3,
+      "Stars": 1
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 4,
+      "Stars": 1
+    }
+  },
+  "RAGE": {
+    "id": "CARD.RAGE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Power": 3
+    },
+    "varsUpgraded": {
+      "Power": 5
+    }
+  },
+  "RAINBOW": {
+    "id": "CARD.RAINBOW",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "RAIN_SHOT": {
+    "id": "CARD.RAIN_SHOT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 12
+    },
+    "varsUpgraded": {
+      "Damage": 15
+    }
+  },
+  "RALLY": {
+    "id": "CARD.RALLY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 12
+    },
+    "varsUpgraded": {
+      "Block": 17
+    }
+  },
+  "RAMPAGE": {
+    "id": "CARD.RAMPAGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10,
+      "Increase": 5
+    },
+    "varsUpgraded": {
+      "Damage": 10,
+      "Increase": 10
+    }
+  },
+  "RATTLE": {
+    "id": "CARD.RATTLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "OstyDamage": 7
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "OstyDamage": 9
+    }
+  },
+  "REANIMATE": {
+    "id": "CARD.REANIMATE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Summon": 20
+    },
+    "varsUpgraded": {
+      "Summon": 25
+    }
+  },
+  "REAP": {
+    "id": "CARD.REAP",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 27
+    },
+    "varsUpgraded": {
+      "Damage": 33
+    }
+  },
+  "REAPER_FORM": {
+    "id": "CARD.REAPER_FORM",
+    "energy": 3,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "REAVE": {
+    "id": "CARD.REAVE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Damage": 13
+    }
+  },
+  "REBOOT": {
+    "id": "CARD.REBOOT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 4
+    },
+    "varsUpgraded": {
+      "Cards": 6
+    }
+  },
+  "REBOUND": {
+    "id": "CARD.REBOUND",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 9
+    },
+    "varsUpgraded": {
+      "Damage": 12
+    }
+  },
+  "RECALL": {
+    "id": "CARD.RECALL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "REFINE_BLADE": {
+    "id": "CARD.REFINE_BLADE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 1,
+      "Forge": 8
+    },
+    "varsUpgraded": {
+      "Energy": 1,
+      "Forge": 12
+    }
+  },
+  "REFLECT": {
+    "id": "CARD.REFLECT",
+    "energy": 1,
+    "starCost": 3,
+    "vars": {
+      "Block": 15
+    },
+    "varsUpgraded": {
+      "Block": 20
+    }
+  },
+  "REFLEX": {
+    "id": "CARD.REFLEX",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "REFRACT": {
+    "id": "CARD.REFRACT",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 10,
+      "HitCount": 2,
+      "Repeat": 2
+    },
+    "varsUpgraded": {
+      "Damage": 13,
+      "HitCount": 2,
+      "Repeat": 2
+    }
+  },
+  "REGRET": {
+    "id": "CARD.REGRET",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "RELAX": {
+    "id": "CARD.RELAX",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Block": 16,
+      "Cards": 2,
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Block": 18,
+      "Cards": 3,
+      "Energy": 3
+    }
+  },
+  "REND": {
+    "id": "CARD.REND",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 10,
+      "CalculationBase": 10,
+      "ExtraDamage": 5
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 12,
+      "CalculationBase": 12,
+      "ExtraDamage": 8
+    }
+  },
+  "REPEAT_SHOT": {
+    "id": "CARD.REPEAT_SHOT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 13
+    },
+    "varsUpgraded": {
+      "Damage": 16
+    }
+  },
+  "RESONANCE": {
+    "id": "CARD.RESONANCE",
+    "energy": 1,
+    "starCost": 2,
+    "vars": {
+      "StrengthPower": 1
+    },
+    "varsUpgraded": {
+      "StrengthPower": 2
+    }
+  },
+  "RESTLESSNESS": {
+    "id": "CARD.RESTLESSNESS",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Energy": 3
+    }
+  },
+  "RHYTHM_STRIKE": {
+    "id": "CARD.RHYTHM_STRIKE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 1,
+      "CalculationBase": 1,
+      "CalculationExtra": 1,
+      "Damage": 4
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 1,
+      "CalculationBase": 1,
+      "CalculationExtra": 1,
+      "Damage": 5
+    }
+  },
+  "RICOCHET": {
+    "id": "CARD.RICOCHET",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 3,
+      "HitCount": 4
+    },
+    "varsUpgraded": {
+      "Damage": 3,
+      "HitCount": 5
+    }
+  },
+  "RIGHT_HAND_HAND": {
+    "id": "CARD.RIGHT_HAND_HAND",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 2,
+      "OstyDamage": 4
+    },
+    "varsUpgraded": {
+      "Energy": 2,
+      "OstyDamage": 6
+    }
+  },
+  "RIP_AND_TEAR": {
+    "id": "CARD.RIP_AND_TEAR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 7,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 9,
+      "HitCount": 2
+    }
+  },
+  "ROCKET_PUNCH": {
+    "id": "CARD.ROCKET_PUNCH",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 13
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Damage": 14
+    }
+  },
+  "ROLLING_BOULDER": {
+    "id": "CARD.ROLLING_BOULDER",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "IncrementAmount": 5,
+      "RollingBoulderPower": 5
+    },
+    "varsUpgraded": {
+      "IncrementAmount": 5,
+      "RollingBoulderPower": 10
+    }
+  },
+  "ROYAL_GAMBLE": {
+    "id": "CARD.ROYAL_GAMBLE",
+    "energy": 0,
+    "starCost": 5,
+    "vars": {
+      "Stars": 9
+    },
+    "varsUpgraded": {
+      "Stars": 9
+    }
+  },
+  "ROYALTIES": {
+    "id": "CARD.ROYALTIES",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Gold": 30
+    },
+    "varsUpgraded": {
+      "Gold": 40
+    }
+  },
+  "RUMMAGE": {
+    "id": "CARD.RUMMAGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "RUPTURE": {
+    "id": "CARD.RUPTURE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StrengthPower": 1
+    },
+    "varsUpgraded": {
+      "StrengthPower": 2
+    }
+  },
+  "SACRIFICE": {
+    "id": "CARD.SACRIFICE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    },
+    "varsUpgraded": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    }
+  },
+  "SADNESS": {
+    "id": "CARD.SADNESS",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "SALVO": {
+    "id": "CARD.SALVO",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 14
+    }
+  },
+  "SCAVENGE": {
+    "id": "CARD.SCAVENGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Energy": 3
+    }
+  },
+  "SCOURGE": {
+    "id": "CARD.SCOURGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "DoomPower": 13
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "DoomPower": 16
+    }
+  },
+  "SCRAPE": {
+    "id": "CARD.SCRAPE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 4,
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "Cards": 5,
+      "Damage": 10
+    }
+  },
+  "SCRAWL": {
+    "id": "CARD.SCRAWL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "SCULPTING_STRIKE": {
+    "id": "CARD.SCULPTING_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 9
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Damage": 12
+    }
+  },
+  "SEANCE": {
+    "id": "CARD.SEANCE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1
+    }
+  },
+  "SECOND_WIND": {
+    "id": "CARD.SECOND_WIND",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 5
+    },
+    "varsUpgraded": {
+      "Block": 7
+    }
+  },
+  "SECRET_TECHNIQUE": {
+    "id": "CARD.SECRET_TECHNIQUE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "SECRET_WEAPON": {
+    "id": "CARD.SECRET_WEAPON",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "SEEKER_STRIKE": {
+    "id": "CARD.SEEKER_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3,
+      "Damage": 9
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Damage": 12
+    }
+  },
+  "SEEKING_EDGE": {
+    "id": "CARD.SEEKING_EDGE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Forge": 7
+    },
+    "varsUpgraded": {
+      "Forge": 11
+    }
+  },
+  "SELF_DEPRECATE": {
+    "id": "CARD.SELF_DEPRECATE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Joy": 1,
+      "Sadness": 1
+    },
+    "varsUpgraded": {
+      "Joy": 2,
+      "Sadness": 1
+    }
+  },
+  "SENTRY_MODE": {
+    "id": "CARD.SENTRY_MODE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "SentryModePower": 1
+    },
+    "varsUpgraded": {
+      "SentryModePower": 1
+    }
+  },
+  "SERPENT_FORM": {
+    "id": "CARD.SERPENT_FORM",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "SerpentFormPower": 4
+    },
+    "varsUpgraded": {
+      "SerpentFormPower": 6
+    }
+  },
+  "SERRATED_ARROWS": {
+    "id": "CARD.SERRATED_ARROWS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "SerratedArrowsPower": 50
+    },
+    "varsUpgraded": {
+      "SerratedArrowsPower": 75
+    }
+  },
+  "SETUP_STRIKE": {
+    "id": "CARD.SETUP_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 7,
+      "StrengthPower": 3
+    },
+    "varsUpgraded": {
+      "Damage": 9,
+      "StrengthPower": 4
+    }
+  },
+  "SEVEN_STARS": {
+    "id": "CARD.SEVEN_STARS",
+    "energy": 2,
+    "starCost": 7,
+    "vars": {
+      "Damage": 7,
+      "HitCount": 7
+    },
+    "varsUpgraded": {
+      "Damage": 7,
+      "HitCount": 7
+    }
+  },
+  "SEVERANCE": {
+    "id": "CARD.SEVERANCE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 13
+    },
+    "varsUpgraded": {
+      "Damage": 18
+    }
+  },
+  "SHADOWMELD": {
+    "id": "CARD.SHADOWMELD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Power": 1
+    },
+    "varsUpgraded": {
+      "Power": 1
+    }
+  },
+  "SHADOW_SHIELD": {
+    "id": "CARD.SHADOW_SHIELD",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 11
+    },
+    "varsUpgraded": {
+      "Block": 15
+    }
+  },
+  "SHADOW_STEP": {
+    "id": "CARD.SHADOW_STEP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "SHAME": {
+    "id": "CARD.SHAME",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Frail": 1
+    },
+    "varsUpgraded": {
+      "Frail": 1
+    }
+  },
+  "SHARED_FATE": {
+    "id": "CARD.SHARED_FATE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "EnemyStrengthLoss": 2,
+      "PlayerStrengthLoss": 2
+    },
+    "varsUpgraded": {
+      "EnemyStrengthLoss": 3,
+      "PlayerStrengthLoss": 2
+    }
+  },
+  "SHATTER": {
+    "id": "CARD.SHATTER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 7
+    },
+    "varsUpgraded": {
+      "Damage": 11
+    }
+  },
+  "SHINING_STRIKE": {
+    "id": "CARD.SHINING_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "Stars": 2
+    },
+    "varsUpgraded": {
+      "Damage": 11,
+      "Stars": 2
+    }
+  },
+  "SHIV": {
+    "id": "CARD.SHIV",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 4
+    },
+    "varsUpgraded": {
+      "Damage": 6
+    }
+  },
+  "SHOCKWAVE": {
+    "id": "CARD.SHOCKWAVE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Power": 3
+    },
+    "varsUpgraded": {
+      "Power": 5
+    }
+  },
+  "SHOW_OFF": {
+    "id": "CARD.SHOW_OFF",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "AimPower": 5,
+      "BaseAim": 5,
+      "ShowOffPower": 3
+    },
+    "varsUpgraded": {
+      "AimPower": 5,
+      "BaseAim": 5,
+      "ShowOffPower": 4
+    }
+  },
+  "SHROUD": {
+    "id": "CARD.SHROUD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 3
+    },
+    "varsUpgraded": {
+      "Block": 4
+    }
+  },
+  "SHRUG_IT_OFF": {
+    "id": "CARD.SHRUG_IT_OFF",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 8,
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Block": 11,
+      "Cards": 1
+    }
+  },
+  "SIC_EM": {
+    "id": "CARD.SIC_EM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "OstyDamage": 5,
+      "SicEmPower": 3
+    },
+    "varsUpgraded": {
+      "OstyDamage": 6,
+      "SicEmPower": 4
+    }
+  },
+  "SIDESTEP": {
+    "id": "CARD.SIDESTEP",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 2
+    }
+  },
+  "SIGNAL_BOOST": {
+    "id": "CARD.SIGNAL_BOOST",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "SignalBoostPower": 1
+    },
+    "varsUpgraded": {
+      "SignalBoostPower": 1
+    }
+  },
+  "SIMPLETON": {
+    "id": "CARD.SIMPLETON",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "SimpletonPower": 1
+    },
+    "varsUpgraded": {
+      "SimpletonPower": 2
+    }
+  },
+  "SKEWER": {
+    "id": "CARD.SKEWER",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 8
+    },
+    "varsUpgraded": {
+      "Damage": 11
+    }
+  },
+  "SKIM": {
+    "id": "CARD.SKIM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "SKY_SHOT": {
+    "id": "CARD.SKY_SHOT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 30
+    },
+    "varsUpgraded": {
+      "Damage": 40
+    }
+  },
+  "SLEIGHT_OF_FLESH": {
+    "id": "CARD.SLEIGHT_OF_FLESH",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "SleightOfFleshPower": 9
+    },
+    "varsUpgraded": {
+      "SleightOfFleshPower": 13
+    }
+  },
+  "SLICE": {
+    "id": "CARD.SLICE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "SLIMED": {
+    "id": "CARD.SLIMED",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1
+    }
+  },
+  "SLOTH": {
+    "id": "CARD.SLOTH",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "SlothPower": 3
+    },
+    "varsUpgraded": {
+      "SlothPower": 3
+    }
+  },
+  "SMOKESTACK": {
+    "id": "CARD.SMOKESTACK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "SmokestackPower": 5
+    },
+    "varsUpgraded": {
+      "SmokestackPower": 7
+    }
+  },
+  "SNAKEBITE": {
+    "id": "CARD.SNAKEBITE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "PoisonPower": 7
+    },
+    "varsUpgraded": {
+      "PoisonPower": 10
+    }
+  },
+  "SNAP": {
+    "id": "CARD.SNAP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "OstyDamage": 7
+    },
+    "varsUpgraded": {
+      "OstyDamage": 10
+    }
+  },
+  "SNEAKY": {
+    "id": "CARD.SNEAKY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "SneakyPower": 1
+    },
+    "varsUpgraded": {
+      "SneakyPower": 2
+    }
+  },
+  "SOLAR_STRIKE": {
+    "id": "CARD.SOLAR_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 9,
+      "Stars": 1
+    },
+    "varsUpgraded": {
+      "Damage": 10,
+      "Stars": 2
+    }
+  },
+  "SONG_PATH": {
+    "id": "CARD.SONG_PATH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "SongPathPower": 4
+    },
+    "varsUpgraded": {
+      "SongPathPower": 6
+    }
+  },
+  "SOOT": {
+    "id": "CARD.SOOT",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "SORROWFUL_STRIKE": {
+    "id": "CARD.SORROWFUL_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 13
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Damage": 17
+    }
+  },
+  "SOUL": {
+    "id": "CARD.SOUL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "SOULBOUND": {
+    "id": "CARD.SOULBOUND",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "SOUL_STORM": {
+    "id": "CARD.SOUL_STORM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 9,
+      "CalculationBase": 9,
+      "ExtraDamage": 4
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 9,
+      "CalculationBase": 9,
+      "ExtraDamage": 6
+    }
+  },
+  "SOVEREIGN_BLADE": {
+    "id": "CARD.SOVEREIGN_BLADE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 10,
+      "HitCount": 1
+    },
+    "varsUpgraded": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 10,
+      "HitCount": 1
+    }
+  },
+  "SOW": {
+    "id": "CARD.SOW",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 12
+    },
+    "varsUpgraded": {
+      "Damage": 16
+    }
+  },
+  "SPECTRUM_SHIFT": {
+    "id": "CARD.SPECTRUM_SHIFT",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 1
+    }
+  },
+  "SPEEDSTER": {
+    "id": "CARD.SPEEDSTER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "SpeedsterPower": 3
+    },
+    "varsUpgraded": {
+      "SpeedsterPower": 3
+    }
+  },
+  "SPINNER": {
+    "id": "CARD.SPINNER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "SpinnerPower": 1
+    },
+    "varsUpgraded": {
+      "SpinnerPower": 1
+    }
+  },
+  "SPIRIT_OF_ASH": {
+    "id": "CARD.SPIRIT_OF_ASH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "BlockOnExhaust": 4
+    },
+    "varsUpgraded": {
+      "BlockOnExhaust": 5
+    }
+  },
+  "SPITE": {
+    "id": "CARD.SPITE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 5,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 5,
+      "HitCount": 3
+    }
+  },
+  "SPLASH": {
+    "id": "CARD.SPLASH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "SPOILS_MAP": {
+    "id": "CARD.SPOILS_MAP",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Gold": 600
+    },
+    "varsUpgraded": {
+      "Gold": 600
+    }
+  },
+  "SPOILS_OF_BATTLE": {
+    "id": "CARD.SPOILS_OF_BATTLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Forge": 6
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "Forge": 9
+    }
+  },
+  "SPORE_MIND": {
+    "id": "CARD.SPORE_MIND",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "SPUR": {
+    "id": "CARD.SPUR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Heal": 5,
+      "Summon": 3
+    },
+    "varsUpgraded": {
+      "Heal": 7,
+      "Summon": 5
+    }
+  },
+  "SQUASH": {
+    "id": "CARD.SQUASH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10,
+      "VulnerablePower": 2
+    },
+    "varsUpgraded": {
+      "Damage": 12,
+      "VulnerablePower": 3
+    }
+  },
+  "SQUEEZE": {
+    "id": "CARD.SQUEEZE",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 25,
+      "CalculationBase": 25,
+      "ExtraDamage": 5
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 30,
+      "CalculationBase": 30,
+      "ExtraDamage": 6
+    }
+  },
+  "STACK": {
+    "id": "CARD.STACK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedBlock": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    },
+    "varsUpgraded": {
+      "CalculatedBlock": 3,
+      "CalculationBase": 3,
+      "CalculationExtra": 1
+    }
+  },
+  "STAMPEDE": {
+    "id": "CARD.STAMPEDE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Power": 1
+    },
+    "varsUpgraded": {
+      "Power": 1
+    }
+  },
+  "STARDUST": {
+    "id": "CARD.STARDUST",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 5
+    },
+    "varsUpgraded": {
+      "Damage": 7
+    }
+  },
+  "STEADY_CADENCE": {
+    "id": "CARD.STEADY_CADENCE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedCards": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    },
+    "varsUpgraded": {
+      "CalculatedCards": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    }
+  },
+  "STOKE": {
+    "id": "CARD.STOKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "STOMP": {
+    "id": "CARD.STOMP",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 12
+    },
+    "varsUpgraded": {
+      "Damage": 15
+    }
+  },
+  "STONE_ARMOR": {
+    "id": "CARD.STONE_ARMOR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "PlatingPower": 4
+    },
+    "varsUpgraded": {
+      "PlatingPower": 6
+    }
+  },
+  "STORM": {
+    "id": "CARD.STORM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StormPower": 1
+    },
+    "varsUpgraded": {
+      "StormPower": 2
+    }
+  },
+  "STORM_OF_STEEL": {
+    "id": "CARD.STORM_OF_STEEL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "STRANGLE": {
+    "id": "CARD.STRANGLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "StranglePower": 2
+    },
+    "varsUpgraded": {
+      "Damage": 10,
+      "StranglePower": 3
+    }
+  },
+  "STRATAGEM": {
+    "id": "CARD.STRATAGEM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "STRENGTH": {
+    "id": "CARD.STRENGTH",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "StrengthPower": 4
+    },
+    "varsUpgraded": {
+      "StrengthPower": 5
+    }
+  },
+  "STRIKE_DEFECT": {
+    "id": "CARD.STRIKE_DEFECT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "STRIKE_FOOL": {
+    "id": "CARD.STRIKE_FOOL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "STRIKE_IRONCLAD": {
+    "id": "CARD.STRIKE_IRONCLAD",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "STRIKE_NECROBINDER": {
+    "id": "CARD.STRIKE_NECROBINDER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "STRIKE_REGENT": {
+    "id": "CARD.STRIKE_REGENT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "STRIKE_SILENT": {
+    "id": "CARD.STRIKE_SILENT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Damage": 9
+    }
+  },
+  "SUBROUTINE": {
+    "id": "CARD.SUBROUTINE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "SUCKER_PUNCH": {
+    "id": "CARD.SUCKER_PUNCH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "WeakPower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 10,
+      "WeakPower": 2
+    }
+  },
+  "SUMMON_FORTH": {
+    "id": "CARD.SUMMON_FORTH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Forge": 8
+    },
+    "varsUpgraded": {
+      "Forge": 11
+    }
+  },
+  "SUNDER": {
+    "id": "CARD.SUNDER",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 26,
+      "Energy": 3
+    },
+    "varsUpgraded": {
+      "Damage": 34,
+      "Energy": 3
+    }
+  },
+  "SUPERCRITICAL": {
+    "id": "CARD.SUPERCRITICAL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 4
+    },
+    "varsUpgraded": {
+      "Energy": 6
+    }
+  },
+  "SUPERMASSIVE": {
+    "id": "CARD.SUPERMASSIVE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 5,
+      "CalculationBase": 5,
+      "ExtraDamage": 3
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 5,
+      "CalculationBase": 5,
+      "ExtraDamage": 4
+    }
+  },
+  "SUPPRESS": {
+    "id": "CARD.SUPPRESS",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 11,
+      "WeakPower": 3
+    },
+    "varsUpgraded": {
+      "Damage": 17,
+      "WeakPower": 5
+    }
+  },
+  "SURVIVOR": {
+    "id": "CARD.SURVIVOR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 8
+    },
+    "varsUpgraded": {
+      "Block": 11
+    }
+  },
+  "SWEEPING_BEAM": {
+    "id": "CARD.SWEEPING_BEAM",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1,
+      "Damage": 6
+    },
+    "varsUpgraded": {
+      "Cards": 1,
+      "Damage": 9
+    }
+  },
+  "SWEEPING_GAZE": {
+    "id": "CARD.SWEEPING_GAZE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "OstyDamage": 10
+    },
+    "varsUpgraded": {
+      "OstyDamage": 15
+    }
+  },
+  "SWORD_BOOMERANG": {
+    "id": "CARD.SWORD_BOOMERANG",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 3,
+      "HitCount": 3
+    },
+    "varsUpgraded": {
+      "Damage": 3,
+      "HitCount": 4
+    }
+  },
+  "SWORD_SAGE": {
+    "id": "CARD.SWORD_SAGE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "SwordSagePower": 1
+    },
+    "varsUpgraded": {
+      "SwordSagePower": 1
+    }
+  },
+  "SYNCHRONIZE": {
+    "id": "CARD.SYNCHRONIZE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedFocus": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    },
+    "varsUpgraded": {
+      "CalculatedFocus": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 2
+    }
+  },
+  "SYNTHESIS": {
+    "id": "CARD.SYNTHESIS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "Damage": 20
+    }
+  },
+  "TACTICIAN": {
+    "id": "CARD.TACTICIAN",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 2
+    }
+  },
+  "TAG_TEAM": {
+    "id": "CARD.TAG_TEAM",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 11
+    },
+    "varsUpgraded": {
+      "Damage": 15
+    }
+  },
+  "TANK": {
+    "id": "CARD.TANK",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "DamageDecrease": 0.5,
+      "DamageIncrease": 1.5
+    },
+    "varsUpgraded": {
+      "DamageDecrease": 0.5,
+      "DamageIncrease": 1.5
+    }
+  },
+  "TAUNT": {
+    "id": "CARD.TAUNT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 6,
+      "VulnerablePower": 1
+    },
+    "varsUpgraded": {
+      "Block": 7,
+      "VulnerablePower": 2
+    }
+  },
+  "TEAR_ASUNDER": {
+    "id": "CARD.TEAR_ASUNDER",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 5,
+      "Repeat": 1
+    },
+    "varsUpgraded": {
+      "CalculatedHits": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1,
+      "Damage": 7,
+      "Repeat": 1
+    }
+  },
+  "TEMPERANCE": {
+    "id": "CARD.TEMPERANCE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 20
+    },
+    "varsUpgraded": {
+      "Block": 25
+    }
+  },
+  "TEMPEST": {
+    "id": "CARD.TEMPEST",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "TERRAFORMING": {
+    "id": "CARD.TERRAFORMING",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "VigorPower": 7
+    },
+    "varsUpgraded": {
+      "VigorPower": 10
+    }
+  },
+  "TESLA_COIL": {
+    "id": "CARD.TESLA_COIL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 3
+    },
+    "varsUpgraded": {
+      "Damage": 4
+    }
+  },
+  "THE_BALL": {
+    "id": "CARD.THE_BALL",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10,
+      "Increase": 10
+    },
+    "varsUpgraded": {
+      "Damage": 10,
+      "Increase": 15
+    }
+  },
+  "THE_BOMB": {
+    "id": "CARD.THE_BOMB",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "BombDamage": 40,
+      "Turns": 3
+    },
+    "varsUpgraded": {
+      "BombDamage": 50,
+      "Turns": 3
+    }
+  },
+  "THE_CHARIOT": {
+    "id": "CARD.THE_CHARIOT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 25
+    },
+    "varsUpgraded": {
+      "Damage": 30
+    }
+  },
+  "THE_DEVIL": {
+    "id": "CARD.THE_DEVIL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "THE_EMPEROR": {
+    "id": "CARD.THE_EMPEROR",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 3
+    },
+    "varsUpgraded": {
+      "Energy": 4
+    }
+  },
+  "THE_EMPRESS": {
+    "id": "CARD.THE_EMPRESS",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Power": 3
+    },
+    "varsUpgraded": {
+      "Power": 4
+    }
+  },
+  "THE_FOOL": {
+    "id": "CARD.THE_FOOL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "THE_GAMBIT": {
+    "id": "CARD.THE_GAMBIT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 50
+    },
+    "varsUpgraded": {
+      "Block": 75
+    }
+  },
+  "THE_HANGED_MAN": {
+    "id": "CARD.THE_HANGED_MAN",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "HpLoss": 6
+    },
+    "varsUpgraded": {
+      "HpLoss": 3
+    }
+  },
+  "THE_HERMIT": {
+    "id": "CARD.THE_HERMIT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "THE_HIEROPHANT": {
+    "id": "CARD.THE_HIEROPHANT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "THE_HIGH_PRIESTESS": {
+    "id": "CARD.THE_HIGH_PRIESTESS",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 4
+    },
+    "varsUpgraded": {
+      "Cards": 5
+    }
+  },
+  "THE_HUNT": {
+    "id": "CARD.THE_HUNT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 15
+    }
+  },
+  "THE_LOVERS": {
+    "id": "CARD.THE_LOVERS",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "THE_MAGICIAN": {
+    "id": "CARD.THE_MAGICIAN",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Repeat": 3
+    },
+    "varsUpgraded": {
+      "Repeat": 4
+    }
+  },
+  "THE_MOON": {
+    "id": "CARD.THE_MOON",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "THE_SCYTHE": {
+    "id": "CARD.THE_SCYTHE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 13,
+      "Increase": 5
+    },
+    "varsUpgraded": {
+      "Damage": 13,
+      "Increase": 7
+    }
+  },
+  "THE_SEALED_THRONE": {
+    "id": "CARD.THE_SEALED_THRONE",
+    "energy": 1,
+    "starCost": 3,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "THE_SHOT": {
+    "id": "CARD.THE_SHOT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 20
+    },
+    "varsUpgraded": {
+      "Damage": 25
+    }
+  },
+  "THE_SMITH": {
+    "id": "CARD.THE_SMITH",
+    "energy": 1,
+    "starCost": 4,
+    "vars": {
+      "Forge": 30
+    },
+    "varsUpgraded": {
+      "Forge": 40
+    }
+  },
+  "THE_STAR": {
+    "id": "CARD.THE_STAR",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 3,
+      "Energy": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4,
+      "Energy": 4
+    }
+  },
+  "THE_SUN": {
+    "id": "CARD.THE_SUN",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Energy": 3
+    }
+  },
+  "THE_TOWER": {
+    "id": "CARD.THE_TOWER",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 1
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 2
+    }
+  },
+  "THE_WORLD": {
+    "id": "CARD.THE_WORLD",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 5
+    },
+    "varsUpgraded": {
+      "Cards": 7
+    }
+  },
+  "THINKING_AHEAD": {
+    "id": "CARD.THINKING_AHEAD",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 2
+    }
+  },
+  "THRASH": {
+    "id": "CARD.THRASH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 4,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 6,
+      "HitCount": 2
+    }
+  },
+  "THRUMMING_HATCHET": {
+    "id": "CARD.THRUMMING_HATCHET",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 11
+    },
+    "varsUpgraded": {
+      "Damage": 14
+    }
+  },
+  "THUNDER": {
+    "id": "CARD.THUNDER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "ThunderPower": 8
+    },
+    "varsUpgraded": {
+      "ThunderPower": 11
+    }
+  },
+  "THUNDERCLAP": {
+    "id": "CARD.THUNDERCLAP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 4,
+      "VulnerablePower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 7,
+      "VulnerablePower": 1
+    }
+  },
+  "TIMBER": {
+    "id": "CARD.TIMBER",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "Damage": 22,
+      "OnKillDamage": 30
+    },
+    "varsUpgraded": {
+      "Damage": 27,
+      "OnKillDamage": 35
+    }
+  },
+  "TIMES_UP": {
+    "id": "CARD.TIMES_UP",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 1
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 0,
+      "CalculationBase": 0,
+      "ExtraDamage": 1
+    }
+  },
+  "TOOLS_OF_THE_TRADE": {
+    "id": "CARD.TOOLS_OF_THE_TRADE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "TORIC_TOUGHNESS": {
+    "id": "CARD.TORIC_TOUGHNESS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 5,
+      "Turns": 2
+    },
+    "varsUpgraded": {
+      "Block": 7,
+      "Turns": 2
+    }
+  },
+  "TOXIC": {
+    "id": "CARD.TOXIC",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 5
+    },
+    "varsUpgraded": {
+      "Damage": 5
+    }
+  },
+  "TRACKING": {
+    "id": "CARD.TRACKING",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "TRANSFIGURE": {
+    "id": "CARD.TRANSFIGURE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 1
+    }
+  },
+  "TRASH_TO_TREASURE": {
+    "id": "CARD.TRASH_TO_TREASURE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "TREMBLE": {
+    "id": "CARD.TREMBLE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "VulnerablePower": 3
+    },
+    "varsUpgraded": {
+      "VulnerablePower": 4
+    }
+  },
+  "TRICK_SHOT": {
+    "id": "CARD.TRICK_SHOT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "Damage": 13
+    },
+    "varsUpgraded": {
+      "Cards": 3,
+      "Damage": 15
+    }
+  },
+  "TRUE_GRIT": {
+    "id": "CARD.TRUE_GRIT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 7
+    },
+    "varsUpgraded": {
+      "Block": 9
+    }
+  },
+  "TUNE": {
+    "id": "CARD.TUNE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "TunePower": 8
+    },
+    "varsUpgraded": {
+      "TunePower": 11
+    }
+  },
+  "TURBO": {
+    "id": "CARD.TURBO",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 2
+    },
+    "varsUpgraded": {
+      "Energy": 3
+    }
+  },
+  "TUTOR": {
+    "id": "CARD.TUTOR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "TWIN_SHOT": {
+    "id": "CARD.TWIN_SHOT",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 11,
+      "HitCount": 2
+    }
+  },
+  "TWIN_STRIKE": {
+    "id": "CARD.TWIN_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 5,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 7,
+      "HitCount": 2
+    }
+  },
+  "TYRANNY": {
+    "id": "CARD.TYRANNY",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "ULTIMATE_DEFEND": {
+    "id": "CARD.ULTIMATE_DEFEND",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Block": 11
+    },
+    "varsUpgraded": {
+      "Block": 15
+    }
+  },
+  "ULTIMATE_STRIKE": {
+    "id": "CARD.ULTIMATE_STRIKE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "Damage": 20
+    }
+  },
+  "UNDEATH": {
+    "id": "CARD.UNDEATH",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 7
+    },
+    "varsUpgraded": {
+      "Block": 9
+    }
+  },
+  "UNDERWORLD": {
+    "id": "CARD.UNDERWORLD",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "UNLEASH": {
+    "id": "CARD.UNLEASH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 6,
+      "CalculationBase": 6,
+      "ExtraDamage": 1
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 9,
+      "CalculationBase": 9,
+      "ExtraDamage": 1
+    }
+  },
+  "UNMOVABLE": {
+    "id": "CARD.UNMOVABLE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "UNRELENTING": {
+    "id": "CARD.UNRELENTING",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "Damage": 20
+    }
+  },
+  "UNTOUCHABLE": {
+    "id": "CARD.UNTOUCHABLE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 6
+    },
+    "varsUpgraded": {
+      "Block": 9
+    }
+  },
+  "UP_MY_SLEEVE": {
+    "id": "CARD.UP_MY_SLEEVE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Cards": 3
+    },
+    "varsUpgraded": {
+      "Cards": 4
+    }
+  },
+  "UPPERCUT": {
+    "id": "CARD.UPPERCUT",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 13,
+      "Power": 1
+    },
+    "varsUpgraded": {
+      "Damage": 13,
+      "Power": 2
+    }
+  },
+  "UPROAR": {
+    "id": "CARD.UPROAR",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 6,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 8,
+      "HitCount": 2
+    }
+  },
+  "UPROOT": {
+    "id": "CARD.UPROOT",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "VulnerablePower": 3
+    },
+    "varsUpgraded": {
+      "VulnerablePower": 4
+    }
+  },
+  "VEILPIERCER": {
+    "id": "CARD.VEILPIERCER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 13
+    }
+  },
+  "VENERATE": {
+    "id": "CARD.VENERATE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Stars": 2
+    },
+    "varsUpgraded": {
+      "Stars": 3
+    }
+  },
+  "VICIOUS": {
+    "id": "CARD.VICIOUS",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Cards": 1
+    },
+    "varsUpgraded": {
+      "Cards": 2
+    }
+  },
+  "VIOLENT_CHORD": {
+    "id": "CARD.VIOLENT_CHORD",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "ViolentChordPower": 7
+    },
+    "varsUpgraded": {
+      "ViolentChordPower": 9
+    }
+  },
+  "VITRIOL": {
+    "id": "CARD.VITRIOL",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2,
+      "WeakPower": 2
+    },
+    "varsUpgraded": {
+      "Cards": 2,
+      "WeakPower": 3
+    }
+  },
+  "VOID": {
+    "id": "CARD.VOID",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 1
+    }
+  },
+  "VOID_FORM": {
+    "id": "CARD.VOID_FORM",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "VoidFormPower": 2
+    },
+    "varsUpgraded": {
+      "VoidFormPower": 2
+    }
+  },
+  "VOLLEY": {
+    "id": "CARD.VOLLEY",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 10
+    },
+    "varsUpgraded": {
+      "Damage": 14
+    }
+  },
+  "VOLTAIC": {
+    "id": "CARD.VOLTAIC",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "CalculatedChannels": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    },
+    "varsUpgraded": {
+      "CalculatedChannels": 0,
+      "CalculationBase": 0,
+      "CalculationExtra": 1
+    }
+  },
+  "WAH_BLAST": {
+    "id": "CARD.WAH_BLAST",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 14
+    },
+    "varsUpgraded": {
+      "Damage": 18
+    }
+  },
+  "WAH_CHO": {
+    "id": "CARD.WAH_CHO",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 3,
+      "Damage": 3
+    },
+    "varsUpgraded": {
+      "Block": 5,
+      "Damage": 5
+    }
+  },
+  "WAH_CHO_KI": {
+    "id": "CARD.WAH_CHO_KI",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Block": 8,
+      "Cards": 1,
+      "Damage": 8
+    },
+    "varsUpgraded": {
+      "Block": 10,
+      "Cards": 2,
+      "Damage": 10
+    }
+  },
+  "WAH_HAMMER": {
+    "id": "CARD.WAH_HAMMER",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 9
+    },
+    "varsUpgraded": {
+      "Damage": 11
+    }
+  },
+  "WAH_KI": {
+    "id": "CARD.WAH_KI",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 3,
+      "HitCount": 2
+    },
+    "varsUpgraded": {
+      "Damage": 4,
+      "HitCount": 2
+    }
+  },
+  "WAH_SWEEP": {
+    "id": "CARD.WAH_SWEEP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 8
+    },
+    "varsUpgraded": {
+      "Damage": 11
+    }
+  },
+  "WAH_SYMPHONY": {
+    "id": "CARD.WAH_SYMPHONY",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "CalculatedDamage": 6,
+      "CalculationBase": 6,
+      "ExtraDamage": 4
+    },
+    "varsUpgraded": {
+      "CalculatedDamage": 6,
+      "CalculationBase": 6,
+      "ExtraDamage": 6
+    }
+  },
+  "WAH_TOUCH": {
+    "id": "CARD.WAH_TOUCH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 6,
+      "VulnerablePower": 1
+    },
+    "varsUpgraded": {
+      "Damage": 8,
+      "VulnerablePower": 2
+    }
+  },
+  "WASTE_AWAY": {
+    "id": "CARD.WASTE_AWAY",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "WasteAwayPower": 1
+    },
+    "varsUpgraded": {
+      "WasteAwayPower": 1
+    }
+  },
+  "WELL_LAID_PLANS": {
+    "id": "CARD.WELL_LAID_PLANS",
+    "energy": 2,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "WHEEL_OF_FORTUNE": {
+    "id": "CARD.WHEEL_OF_FORTUNE",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 7
+    },
+    "varsUpgraded": {
+      "Cards": 9
+    }
+  },
+  "WHIRLWIND": {
+    "id": "CARD.WHIRLWIND",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Damage": 5
+    },
+    "varsUpgraded": {
+      "Damage": 8
+    }
+  },
+  "WHISTLE": {
+    "id": "CARD.WHISTLE",
+    "energy": 2,
+    "starCost": null,
+    "vars": {
+      "Damage": 33
+    },
+    "varsUpgraded": {
+      "Damage": 44
+    }
+  },
+  "WHISTLING_ARROWS": {
+    "id": "CARD.WHISTLING_ARROWS",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Block": 3
+    },
+    "varsUpgraded": {
+      "Block": 4
+    }
+  },
+  "WHITE_NOISE": {
+    "id": "CARD.WHITE_NOISE",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "WISH": {
+    "id": "CARD.WISH",
+    "energy": 0,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "WISP": {
+    "id": "CARD.WISP",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 1
+    }
+  },
+  "WITHER": {
+    "id": "CARD.WITHER",
+    "energy": -1,
+    "starCost": null,
+    "vars": {
+      "Damage": 3
+    },
+    "varsUpgraded": {
+      "Damage": 3
+    }
+  },
+  "WOUND": {
+    "id": "CARD.WOUND",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "WRAITH_FORM": {
+    "id": "CARD.WRAITH_FORM",
+    "energy": 3,
+    "starCost": null,
+    "vars": {
+      "IntangiblePower": 2,
+      "WraithFormPower": 1
+    },
+    "varsUpgraded": {
+      "IntangiblePower": 3,
+      "WraithFormPower": 1
+    }
+  },
+  "WREST": {
+    "id": "CARD.WREST",
+    "energy": 0,
+    "starCost": null,
+    "vars": {
+      "Cards": 2
+    },
+    "varsUpgraded": {
+      "Cards": 3
+    }
+  },
+  "WRITHE": {
+    "id": "CARD.WRITHE",
+    "energy": -1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  },
+  "WROUGHT_IN_WAR": {
+    "id": "CARD.WROUGHT_IN_WAR",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Damage": 7,
+      "Forge": 7
+    },
+    "varsUpgraded": {
+      "Damage": 9,
+      "Forge": 9
+    }
+  },
+  "YAH": {
+    "id": "CARD.YAH",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "Energy": 1
+    },
+    "varsUpgraded": {
+      "Energy": 1
+    }
+  },
+  "YOGA": {
+    "id": "CARD.YOGA",
+    "energy": 1,
+    "starCost": null,
+    "vars": {
+      "StretchPower": 6
+    },
+    "varsUpgraded": {
+      "StretchPower": 8
+    }
+  },
+  "ZAP": {
+    "id": "CARD.ZAP",
+    "energy": 1,
+    "starCost": null,
+    "vars": {},
+    "varsUpgraded": {}
+  }
+}

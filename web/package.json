@@ -7,8 +7,10 @@
     "ingest": "tsx scripts/ingest.ts",
     "dev": "tsx scripts/ingest.ts && vite",
     "build": "tsc && vite build",
-    "build:pages": "tsc && vite build --base=/slay-the-spire-2-analytics/",
-    "extract-icons": "tsx scripts/extract-game-icons.ts",
+    "build:pages": "npm run compress-cards && tsc && vite build --base=/slay-the-spire-2-analytics/",
+    "compress-cards": "python3 ../scripts/compress_card_portraits.py",
+    "extract-icons": "tsx scripts/extract-game-icons.ts && npm run compress-cards",
+    "extract-card-stats": "dotnet build scripts/extract-card-stats/extract-card-stats.csproj -v q && dotnet exec scripts/extract-card-stats/bin/Debug/net9.0/extract-card-stats.dll shared/cardStats.json",
     "fetch-steam-names": "tsx scripts/fetch-steam-names.ts",
     "preview": "vite preview"
   },

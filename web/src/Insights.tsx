@@ -3,6 +3,7 @@ import {
   parseEncounterItemKey,
   runsMissingActEncounterData,
 } from "../shared/encounters";
+import { CardTooltip } from "./CardTooltip";
 import { GameIcon } from "./GameIcon";
 import { bossEncounterIconUrl, iconUrlForGameId } from "./gameIcons";
 import {
@@ -262,6 +263,7 @@ export function Insights({ runs }: InsightsProps) {
           winEmpty={emptyReason.wins}
           lossEmpty={emptyReason.losses}
           iconKind={skewIconKind(liftKind)}
+          cardTooltips={liftKind === "cards"}
         />
       </section>
     </div>
@@ -429,12 +431,14 @@ function LiftSkewGrid({
   winEmpty,
   lossEmpty,
   iconKind,
+  cardTooltips,
 }: {
   winRows: LiftStat[];
   lossRows: LiftStat[];
   winEmpty: string;
   lossEmpty: string;
   iconKind: "relic" | "boss" | null;
+  cardTooltips: boolean;
 }) {
   const rowCount = Math.max(winRows.length, lossRows.length);
   const bothEmpty = rowCount === 0;
@@ -472,6 +476,7 @@ function LiftSkewGrid({
                 <LiftSkewSide
                   row={winRows[i]}
                   iconKind={iconKind}
+                  cardTooltips={cardTooltips}
                   emptyNote={i === 0 && winRows.length === 0 ? winEmpty : null}
                 />
               </div>
@@ -479,6 +484,7 @@ function LiftSkewGrid({
                 <LiftSkewSide
                   row={lossRows[i]}
                   iconKind={iconKind}
+                  cardTooltips={cardTooltips}
                   emptyNote={
                     i === 0 && lossRows.length === 0 ? lossEmpty : null
                   }
@@ -519,10 +525,12 @@ function LiftSkewColHead() {
 function LiftSkewSide({
   row,
   iconKind,
+  cardTooltips,
   emptyNote,
 }: {
   row?: LiftStat;
   iconKind: "relic" | "boss" | null;
+  cardTooltips: boolean;
   emptyNote: string | null;
 }) {
   if (!row) {
@@ -542,7 +550,13 @@ function LiftSkewSide({
           alt={row.label}
         />
       ) : null}
-      <span className="lift-name">{row.label}</span>
+      {cardTooltips ? (
+        <CardTooltip cardId={row.id}>
+          <span className="lift-name lift-name--link">{row.label}</span>
+        </CardTooltip>
+      ) : (
+        <span className="lift-name">{row.label}</span>
+      )}
     </>
   );
 

@@ -1393,3 +1393,132 @@ button:disabled {
   background: rgba(201, 162, 39, 0.08);
   font-size: 0.9rem;
 }
+
+.card-tooltip-anchor {
+  display: inline;
+}
+
+.card-tooltip-floating {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.card-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  max-height: 420px;
+  padding: 0.55rem 0.65rem 0.65rem;
+  font-family: system-ui, sans-serif;
+  user-select: none;
+  background: #2a2318;
+  border: 2px solid #5c4a32;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.card-preview--attack {
+  border-color: #7a3838;
+}
+
+.card-preview--skill {
+  border-color: #3d5e47;
+}
+
+.card-preview--power {
+  border-color: #4a4578;
+}
+
+.card-preview-energy {
+  position: absolute;
+  top: 0.45rem;
+  left: 0.45rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #1a1510;
+  border: 2px solid #c9a227;
+  box-sizing: border-box;
+}
+
+.card-preview--pool-ironclad .card-preview-energy {
+  border-color: #c44;
+}
+
+.card-preview--pool-silent .card-preview-energy {
+  border-color: #6a6;
+}
+
+.card-preview--pool-defect .card-preview-energy {
+  border-color: #48a;
+}
+
+.card-preview--pool-necrobinder .card-preview-energy {
+  border-color: #a6a;
+}
+
+.card-preview--pool-regent .card-preview-energy {
+  border-color: #ca6;
+}
+
+.card-preview-energy-cost {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #f4e9c8;
+  line-height: 1;
+}
+
+.card-preview-portrait-wrap {
+  margin: 0.15rem 0 0.45rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1a1510;
+  border: 1px solid #4a4035;
+}
+
+.card-preview-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #1a1510;
+}
+
+.card-preview-portrait--empty {
+  min-height: 72px;
+}
+
+.card-preview-title {
+  margin: 0 0 0.35rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f4e9c8;
+  line-height: 1.15;
+}
+
+.card-preview-description {
+  flex: 1;
+  overflow: auto;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: #e6dcc8;
+  white-space: pre-wrap;
+}
+
+.card-preview-gold {
+  color: #f0c85a;
+}
+
+.lift-name--link {
+  cursor: help;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
