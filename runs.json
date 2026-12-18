@@ -1,5 +1,5 @@
 {
-  "loadedAt": "2026-12-18T04:13:48.982Z",
+  "loadedAt": "2026-12-18T18:23:32.853Z",
   "source": "/Users/samuelfendell/Library/Application Support/SlayTheSpire2/steam/76561197993307435/profile1/saves/history",
   "profilePlayerIds": [
     "76561197993307435",
@@ -1082,6 +1082,78 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198384945082": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HIGHLANDER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "gold"
+          },
+          {
+            "id": "TINY_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": -1,
@@ -2120,6 +2192,62 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561198061995012": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198384945082": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -2594,6 +2722,50 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198013085397": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": -1,
@@ -4744,6 +4916,62 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561198013085397": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -8346,6 +8574,38 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197997600588": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -8507,6 +8767,76 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561198013085397": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198061995012": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          }
+        ],
+        "76561197997600588": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -8629,6 +8959,44 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561198013085397": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198061995012": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197997600588": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -8810,6 +9178,124 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561198013085397": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197997600588": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561198061995012": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "ILIKESHINY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -8959,6 +9445,62 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561198013085397": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "gold"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561198061995012": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -9440,6 +9982,102 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197997600588": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "gold"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "silver"
+          },
+          {
+            "id": "RESTFUL",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -9601,6 +10239,82 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ILIKESHINY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "silver"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          },
+          {
+            "id": "SPEEDY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "SPEEDY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197997600588": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "SPEEDY",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -9977,6 +10691,32 @@
           "rarity": "gold"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -10144,6 +10884,70 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198331139993": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -10435,6 +11239,44 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -10738,6 +11580,70 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197997600588": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          },
+          {
+            "id": "HIGHLANDER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -11468,6 +12374,28 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561198013085397": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -11905,6 +12833,54 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "silver"
+          }
+        ],
+        "76561198061995012": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198013085397": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "silver"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -12063,6 +13039,48 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          },
+          {
+            "id": "SPEEDY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198061995012": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "SPEEDY",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -12222,6 +13240,48 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "SPEEDY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198061995012": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "SPEEDY",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -12491,6 +13551,54 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561198013085397": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ILIKESHINY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197997600588": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -12653,6 +13761,40 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [
         {
           "id": "MODIFIER.FLIGHT"
@@ -13065,6 +14207,76 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTFUL",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197997600588": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198013085397": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -13607,6 +14819,46 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "gold"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -14254,6 +15506,70 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "silver"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTFUL",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198038337255": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -14921,6 +16237,104 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198061995012": [
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ILIKESHINY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "gold"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -15262,6 +16676,28 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -17608,6 +19044,48 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "RESTFUL",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -17718,6 +19196,24 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -18752,6 +20248,28 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [
         {
           "id": "MODIFIER.DRAFT"
@@ -19647,6 +21165,44 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -19767,6 +21323,32 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -19836,6 +21418,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -20190,6 +21786,32 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -21086,6 +22708,36 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "ILIKESHINY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "ILIKESHINY",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [
         {
           "id": "MODIFIER.VINTAGE"
@@ -21784,6 +23436,32 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -22341,6 +24019,50 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561198061995012": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -23287,6 +25009,40 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [
         {
           "id": "MODIFIER.CHARACTER_CARDS",
@@ -23573,6 +25329,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -23864,6 +25634,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -24289,6 +26073,60 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTFUL",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -25397,6 +27235,58 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198013085397": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -25741,6 +27631,68 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "gold"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [
         {
           "id": "MODIFIER.HOARDER"
@@ -25915,6 +27867,68 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [
         {
           "id": "MODIFIER.SEALED_DECK"
@@ -26397,6 +28411,32 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561198013085397": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -26570,6 +28610,56 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [
         {
           "id": "MODIFIER.SPECIALIZED"
@@ -27869,6 +29959,36 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -28054,6 +30174,64 @@
           "rarity": "gold"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "CURSES",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "gold"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "CURSES",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "gold"
+          }
+        ]
+      },
       "modifiers": [
         {
           "id": "MODIFIER.CHARACTER_CARDS",
@@ -28150,6 +30328,18 @@
       "deathActIndex": 0,
       "badges": [],
       "runBadges": [],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [
         {
           "id": "MODIFIER.CHARACTER_CARDS",
@@ -29518,6 +31708,44 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTFUL",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -30362,6 +32590,56 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "SPEEDY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "silver"
+          },
+          {
+            "id": "SPEEDY",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -30456,6 +32734,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -30825,6 +33117,24 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -32599,6 +34909,36 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -33365,6 +35705,28 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -33505,6 +35867,48 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "PERFECT",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -33981,6 +36385,52 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -34065,6 +36515,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -35904,6 +38368,18 @@
       "deathActIndex": 1,
       "badges": [],
       "runBadges": [],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -36947,6 +39423,32 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -37193,6 +39695,28 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -38697,6 +41221,40 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -39277,6 +41835,56 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "gold"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -40028,6 +42636,32 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -40127,6 +42761,22 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -40448,6 +43098,28 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561197997600588": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -41286,6 +43958,60 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "KACHING",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "GLUTTON",
+            "rarity": "silver"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "BIG_DECK",
+            "rarity": "bronze"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -41665,6 +44391,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -42666,6 +45406,36 @@
           "rarity": "silver"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "CCCCOMBO",
+            "rarity": "bronze"
+          },
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -43346,6 +46116,56 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          },
+          {
+            "id": "HONED",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTFUL",
+            "rarity": "bronze"
+          },
+          {
+            "id": "TEAM_PLAYER",
+            "rarity": "silver"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "silver"
+          },
+          {
+            "id": "MONEY_MONEY",
+            "rarity": "bronze"
+          },
+          {
+            "id": "RESTLESS",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -43453,6 +46273,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -43556,6 +46390,24 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -44150,6 +47002,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561197993307435": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561199087200079": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -44808,6 +47674,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "DEBUFFER",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "DAMAGE_LEADER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -45496,6 +48376,24 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -45897,6 +48795,24 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          },
+          {
+            "id": "HEALER",
+            "rarity": "gold"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -47712,6 +50628,20 @@
           "rarity": "bronze"
         }
       ],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ],
+        "76561197993307435": [
+          {
+            "id": "ELITE",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
@@ -48024,6 +50954,14 @@
       "deathActIndex": 1,
       "badges": [],
       "runBadges": [],
+      "partyBadges": {
+        "76561199087200079": [
+          {
+            "id": "HEALER",
+            "rarity": "bronze"
+          }
+        ]
+      },
       "modifiers": [],
       "isCustomGame": false,
       "dreadStreak": null,
