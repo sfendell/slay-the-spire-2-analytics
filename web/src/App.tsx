@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { mergeRuns } from "../shared/parseRun";
 import { sanitizeProfilePlayerIds } from "../shared/partnerAscension";
 import type { CellSelection, Filters, RunSummary, RunsPayload } from "./types";
+import { CompactRunSummary } from "./CompactRunSummary";
 import { Drilldown } from "./Drilldown";
 import { Insights } from "./Insights";
 import { MultiplayerStats } from "./MultiplayerStats";
@@ -117,6 +118,16 @@ export function App() {
       applyPayload(normalized, reload);
       setUploadMsg(null);
     } catch {
+      if (import.meta.env.DEV) {
+        const stored = loadStoredPayload();
+        if (stored?.runs.length) {
+          applyPayload(stored, true);
+          setUploadMsg(
+            "Using saved browser runs (could not read local save folder).",
+          );
+          return;
+        }
+      }
       setUploadMsg("Could not read local saves (dev server only).");
     } finally {
       setReloading(false);
@@ -124,19 +135,21 @@ export function App() {
   }, [applyPayload]);
 
   useEffect(() => {
+    if (import.meta.env.DEV) {
+      // Prefer Mac save folder in dev; GitHub Pages uploads in localStorage
+      // are often partial and hide co-op partners.
+      void loadFromDisk().finally(() => setLoading(false));
+      return;
+    }
     const stored = loadStoredPayload();
     if (stored?.runs.length) {
       applyPayload(stored, true);
       setLoading(false);
       return;
     }
-  if (import.meta.env.DEV) {
-      void loadFromDisk().finally(() => setLoading(false));
-    } else {
-      setPayload(emptyPayload());
-      setFilters(defaultFilters([]));
-      setLoading(false);
-    }
+    setPayload(emptyPayload());
+    setFilters(defaultFilters([]));
+    setLoading(false);
   }, [applyPayload, loadFromDisk]);
 
   const handleUpload = useCallback(
@@ -330,8 +343,6 @@ export function App() {
         </p>
       ) : (
         <>
-          <StatsStrip summary={summary} />
-
           <div className="view-tabs">
             <button
               type="button"
@@ -505,7 +516,13 @@ export function App() {
             ) : (
               <>
             <main className="panel matrix-wrap">
-              <h2>Record matrix</h2>
+              <div className="matrix-title-row">
+                <h2>Record matrix</h2>
+                <CompactRunSummary
+                  wins={summary.wins}
+                  total={summary.total}
+                />
+              </div>
               <p className="hint">
                 Each cell shows wins–losses (abandoned = loss). Click a cell to
                 list matching runs and open one for details.
@@ -634,39 +651,6 @@ function Cell({
     >
       {body}
     </button>
-  );
-}
-
-function StatsStrip({
-  summary,
-}: {
-  summary: { wins: number; losses: number; total: number };
-}) {
-  const decided = summary.wins + summary.losses;
-  const rate = decided > 0 ? Math.round((summary.wins / decided) * 100) : 0;
-  return (
-    <div className="stats-strip stats-strip-3">
-      <Stat label="Wins" value={String(summary.wins)} tone="win" />
-      <Stat label="Losses" value={String(summary.losses)} tone="loss" />
-      <Stat label="Win rate" value={decided ? `${rate}%` : "—"} tone="accent" />
-    </div>
-  );
-}
-
-function Stat({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: string;
-  tone: "win" | "loss" | "muted" | "accent";
-}) {
-  return (
-    <div className={`stat stat-${tone}`}>
-      <span className="stat-label">{label}</span>
-      <span className="stat-value">{value}</span>
-    </div>
   );
 }
 
