@@ -952,59 +952,12 @@ button:disabled {
   min-width: 0;
 }
 
-.lift-name-wrap,
-.card-tooltip-host {
+.lift-name-wrap {
   display: flex;
   align-items: center;
   gap: 0.35rem;
   min-width: 0;
   flex: 1;
-}
-
-.card-tooltip-host {
-  position: relative;
-  cursor: help;
-}
-
-.card-tooltip {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 0.45rem);
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(4px);
-  transition:
-    opacity 0.12s ease,
-    transform 0.12s ease,
-    visibility 0.12s;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
-}
-
-.card-tooltip-host:hover .card-tooltip,
-.card-tooltip-host:focus-within .card-tooltip {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.card-tooltip-img {
-  display: block;
-  width: 200px;
-  height: auto;
-  border-radius: 6px;
-  background: #1a1520;
-}
-
-.card-tooltip-fallback {
-  display: block;
-  max-width: 12rem;
-  padding: 0.5rem 0.65rem;
-  font-size: 0.82rem;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 6px;
 }
 
 .mp-page {

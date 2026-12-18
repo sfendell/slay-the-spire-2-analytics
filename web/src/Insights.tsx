@@ -3,7 +3,6 @@ import {
   parseEncounterItemKey,
   runsMissingActEncounterData,
 } from "../shared/encounters";
-import { CardTooltip } from "./CardTooltip";
 import { GameIcon } from "./GameIcon";
 import { bossEncounterIconUrl, iconUrlForGameId } from "./gameIcons";
 import { deckCardsForAnalytics } from "../shared/startingCards";
@@ -224,11 +223,6 @@ export function Insights({ runs }: InsightsProps) {
           winEmpty={emptyReason.wins}
           lossEmpty={emptyReason.losses}
           iconKind={skewIconKind(liftKind)}
-          cardCharacter={
-            liftKind === "cards" && skewCharacter !== "all"
-              ? skewCharacter
-              : undefined
-          }
         />
       </section>
     </div>
@@ -396,14 +390,12 @@ function LiftSkewGrid({
   winEmpty,
   lossEmpty,
   iconKind,
-  cardCharacter,
 }: {
   winRows: LiftStat[];
   lossRows: LiftStat[];
   winEmpty: string;
   lossEmpty: string;
   iconKind: "relic" | "boss" | null;
-  cardCharacter?: string;
 }) {
   const rowCount = Math.max(winRows.length, lossRows.length);
   const bothEmpty = rowCount === 0;
@@ -441,7 +433,6 @@ function LiftSkewGrid({
                 <LiftSkewSide
                   row={winRows[i]}
                   iconKind={iconKind}
-                  cardCharacter={cardCharacter}
                   emptyNote={i === 0 && winRows.length === 0 ? winEmpty : null}
                 />
               </div>
@@ -449,7 +440,6 @@ function LiftSkewGrid({
                 <LiftSkewSide
                   row={lossRows[i]}
                   iconKind={iconKind}
-                  cardCharacter={cardCharacter}
                   emptyNote={
                     i === 0 && lossRows.length === 0 ? lossEmpty : null
                   }
@@ -490,12 +480,10 @@ function LiftSkewColHead() {
 function LiftSkewSide({
   row,
   iconKind,
-  cardCharacter,
   emptyNote,
 }: {
   row?: LiftStat;
   iconKind: "relic" | "boss" | null;
-  cardCharacter?: string;
   emptyNote: string | null;
 }) {
   if (!row) {
@@ -522,19 +510,9 @@ function LiftSkewSide({
   return (
     <div className="lift-skew-side">
       <div className="name-cell">
-        {row.id.startsWith("CARD.") ? (
-          <CardTooltip
-            cardId={row.id}
-            label={row.label}
-            characterId={cardCharacter}
-          >
-            {nameLabel}
-          </CardTooltip>
-        ) : (
-          <span className="lift-name-wrap" title={row.label}>
-            {nameLabel}
-          </span>
-        )}
+        <span className="lift-name-wrap" title={row.label}>
+          {nameLabel}
+        </span>
       </div>
       <span className="num lift-rate-cell">
         <span className="lift-rate-count">
