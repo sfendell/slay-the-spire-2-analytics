@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { mergeRuns } from "../shared/parseRun";
+import { sanitizeProfilePlayerIds } from "../shared/partnerAscension";
 import type { CellSelection, Filters, RunSummary, RunsPayload } from "./types";
 import { Drilldown } from "./Drilldown";
 import { Insights } from "./Insights";
+import { MultiplayerStats } from "./MultiplayerStats";
 import { UploadPanel } from "./UploadPanel";
 import {
   clearStoredRuns,
-  loadSteamId,
   loadStoredPayload,
   saveRunsToStorage,
-  saveSteamId,
 } from "./storage";
 import { parseUploadedFiles } from "./upload";
 import {
@@ -62,7 +62,8 @@ function emptyPayload(): RunsPayload {
   return {
     loadedAt: new Date().toISOString(),
     source: "No runs loaded",
-    steamId: loadSteamId() ?? null,
+    profilePlayerIds: [],
+    steamId: null,
     runs: [],
   };
 }
@@ -74,13 +75,6 @@ function toggleInSet(set: Set<string>, value: string, on: boolean): Set<string> 
   return next;
 }
 
-function parseSteamIdInput(raw: string): number | undefined {
-  const t = raw.trim();
-  if (!t) return undefined;
-  const n = Number(t);
-  return Number.isFinite(n) ? n : undefined;
-}
-
 export function App() {
   const [payload, setPayload] = useState<RunsPayload | null>(null);
   const [filters, setFilters] = useState<Filters | null>(null);
@@ -88,22 +82,24 @@ export function App() {
   const [reloading, setReloading] = useState(false);
   const [uploadBusy, setUploadBusy] = useState(false);
   const [uploadMsg, setUploadMsg] = useState<string | null>(null);
-  const [steamIdInput, setSteamIdInput] = useState(() => {
-    const id = loadSteamId();
-    return id != null ? String(id) : "";
-  });
   const [cellSelection, setCellSelection] = useState<CellSelection | null>(
     null,
   );
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
-  const [view, setView] = useState<"matrix" | "insights">("matrix");
+  const [view, setView] = useState<"matrix" | "insights" | "multiplayer">(
+    "matrix",
+  );
 
   const applyPayload = useCallback((next: RunsPayload, resetFilters: boolean) => {
-    setPayload(next);
-    setFilters((prev) =>
-      resetFilters || !prev ? defaultFilters(next.runs) : prev,
+    const profilePlayerIds = sanitizeProfilePlayerIds(
+      next.profilePlayerIds ?? [],
     );
-    saveRunsToStorage(next.runs);
+    const normalized = { ...next, profilePlayerIds };
+    setPayload(normalized);
+    setFilters((prev) =>
+      resetFilters || !prev ? defaultFilters(normalized.runs) : prev,
+    );
+    saveRunsToStorage(normalized.runs, profilePlayerIds);
   }, []);
 
   const loadFromDisk = useCallback(async (reload = false) => {
@@ -115,6 +111,7 @@ export function App() {
       const data = (await res.json()) as RunsPayload & { historyPath?: string };
       const normalized: RunsPayload = {
         ...data,
+        profilePlayerIds: sanitizeProfilePlayerIds(data.profilePlayerIds ?? []),
         source: data.source ?? data.historyPath ?? "Local saves",
       };
       applyPayload(normalized, reload);
@@ -142,22 +139,16 @@ export function App() {
     }
   }, [applyPayload, loadFromDisk]);
 
-  const handleSteamIdChange = (value: string) => {
-    setSteamIdInput(value);
-    const id = parseSteamIdInput(value);
-    saveSteamId(id);
-  };
-
   const handleUpload = useCallback(
     async (files: FileList | File[]) => {
       setUploadBusy(true);
       setUploadMsg(null);
       try {
-        const steamId = parseSteamIdInput(steamIdInput);
-        const { runs: parsed, skipped } = await parseUploadedFiles(
-          files,
-          steamId,
-        );
+        const base = payload ?? emptyPayload();
+        const { runs: parsed, skipped, profilePlayerIds } =
+          await parseUploadedFiles(files, {
+            profilePlayerIds: base.profilePlayerIds,
+          });
         if (!parsed.length) {
           setUploadMsg(
             skipped
@@ -166,12 +157,15 @@ export function App() {
           );
           return;
         }
-        const base = payload ?? emptyPayload();
         const merged = mergeRuns(base.runs, parsed);
         const next: RunsPayload = {
           loadedAt: new Date().toISOString(),
           source: `Uploaded ${parsed.length} run file(s)`,
-          steamId: steamId ?? null,
+          profilePlayerIds,
+          steamId:
+            profilePlayerIds.find(
+              (id) => id.length >= 16 && /^\d+$/.test(id),
+            ) ?? null,
           runs: merged,
         };
         applyPayload(next, base.runs.length === 0);
@@ -187,7 +181,7 @@ export function App() {
         setUploadBusy(false);
       }
     },
-    [applyPayload, payload, steamIdInput],
+    [applyPayload, payload],
   );
 
   const clearAll = () => {
@@ -201,6 +195,19 @@ export function App() {
   const filtered = useMemo(() => {
     if (!payload || !filters) return [];
     return payload.runs.filter((r) => runMatchesFilters(r, filters));
+  }, [payload, filters]);
+
+  const multiplayerRuns = useMemo(() => {
+    if (!payload || !filters) return [];
+    const mpFilters: Filters = {
+      ...filters,
+      includeMultiplayer: true,
+      minAscension: 0,
+      maxAscension: 20,
+    };
+    return payload.runs.filter(
+      (r) => (r.playerCount ?? 0) > 1 && runMatchesFilters(r, mpFilters),
+    );
   }, [payload, filters]);
 
   const summary = useMemo(() => {
@@ -292,8 +299,6 @@ export function App() {
         </div>
         <div className="hero-actions">
           <UploadPanel
-            steamIdInput={steamIdInput}
-            onSteamIdChange={handleSteamIdChange}
             onFiles={handleUpload}
             busy={uploadBusy}
             message={uploadMsg}
@@ -341,6 +346,13 @@ export function App() {
               onClick={() => setView("insights")}
             >
               Insights
+            </button>
+            <button
+              type="button"
+              className={view === "multiplayer" ? "tab on" : "tab"}
+              onClick={() => setView("multiplayer")}
+            >
+              Multiplayer statistics
             </button>
           </div>
 
@@ -485,6 +497,11 @@ export function App() {
             <div className="main-stack">
             {view === "insights" ? (
               <Insights runs={filtered} />
+            ) : view === "multiplayer" ? (
+              <MultiplayerStats
+                runs={multiplayerRuns}
+                profilePlayerIds={payload.profilePlayerIds}
+              />
             ) : (
               <>
             <main className="panel matrix-wrap">

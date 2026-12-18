@@ -19,6 +19,11 @@ export function relicIconUrl(relicId: string): string {
   return `${assetBase}relics/${relicSlug(relicId)}.png`;
 }
 
+/** Post-game badge id e.g. `DAMAGE_LEADER` → game_over_screen art. */
+export function coopBadgeIconUrl(badgeId: string): string {
+  return `${assetBase}badges/${badgeId.toLowerCase()}.png`;
+}
+
 /**
  * Colored combat top-bar boss portrait (`ui/run_history/*_boss`, 44px composite).
  * Act column does not change the art (same as in-game `NTopBarBossIcon`).

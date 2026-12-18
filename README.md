@@ -30,6 +30,14 @@ cd web && npm install && npm run dev
 
 [http://localhost:5173](http://localhost:5173) — in dev, the Vite server can also read your Mac save folder directly (`STS2_HISTORY_PATH`, `STS2_STEAM_ID`).
 
+**Steam display names** (multiplayer tab): ids are baked into `web/shared/steamPlayerNames.json`. Refresh from your local history:
+
+```bash
+cd web && npm run fetch-steam-names
+```
+
+Uses public Steam community XML by default, or `STEAM_WEB_API_KEY` when set. The catalog is bundled into the site so any upload that references those ids shows the same names.
+
 Redeploy after changes:
 
 ```bash

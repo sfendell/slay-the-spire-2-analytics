@@ -9,6 +9,7 @@
     "build": "tsc && vite build",
     "build:pages": "tsc && vite build --base=/slay-the-spire-2-analytics/",
     "extract-icons": "tsx scripts/extract-game-icons.ts",
+    "fetch-steam-names": "tsx scripts/fetch-steam-names.ts",
     "preview": "vite preview"
   },
   "dependencies": {

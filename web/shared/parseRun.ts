@@ -2,10 +2,16 @@ import {
   actIndexOfEncounterInMap,
   extractFacedEncounters,
 } from "./encounters";
+import {
+  idsEqual,
+  isLikelySteamId,
+  normalizePlayerId,
+  quoteSteamIdsInRunJson,
+} from "./steamIdString";
 import type { RunSummary } from "../src/types";
 
 type RawPlayer = {
-  id?: number;
+  id?: string | number;
   character?: string;
   deck?: unknown[];
   relics?: Array<{ id?: string }>;
@@ -33,13 +39,25 @@ type RawRun = {
   platform_type?: string;
 };
 
+export type ParseRunOptions = {
+  profilePlayerIds?: string[];
+  /** @deprecated use profilePlayerIds */
+  steamId?: string | number;
+};
+
 function pickPlayer(
   players: RawPlayer[] | undefined,
-  steamId: number | undefined,
+  options: ParseRunOptions | undefined,
 ): RawPlayer | null {
   if (!players?.length) return null;
-  if (steamId != null) {
-    const mine = players.find((p) => p.id === steamId);
+  const tryIds =
+    options?.profilePlayerIds?.length
+      ? options.profilePlayerIds
+      : options?.steamId != null
+        ? [normalizePlayerId(options.steamId)]
+        : [];
+  for (const pid of tryIds) {
+    const mine = players.find((p) => idsEqual(p.id, pid));
     if (mine) return mine;
   }
   return players[0];
@@ -62,18 +80,22 @@ export function isRunHistoryFilename(name: string): boolean {
 export function parseRunFromText(
   text: string,
   fileName: string,
-  steamId?: number,
+  options?: ParseRunOptions | number | string,
 ): RunSummary | null {
+  const opts: ParseRunOptions | undefined =
+    typeof options === "number" || typeof options === "string"
+      ? { steamId: options }
+      : options;
   if (!isRunHistoryFilename(fileName)) return null;
 
   let raw: RawRun;
   try {
-    raw = JSON.parse(text) as RawRun;
+    raw = JSON.parse(quoteSteamIdsInRunJson(text)) as RawRun;
   } catch {
     return null;
   }
 
-  const player = pickPlayer(raw.players, steamId);
+  const player = pickPlayer(raw.players, opts);
   const id = (fileName.split("/").pop() ?? fileName).replace(/\.run$/, "");
   const startFromName = /^\d+$/.test(id) ? Number(id) : null;
 
@@ -87,13 +109,18 @@ export function parseRunFromText(
         .filter((x): x is string => Boolean(x)) ?? [],
     ),
   ];
-  const badges =
+  const runBadges =
     player?.badges
       ?.map((b) => {
         if (!b.id) return null;
-        return b.rarity ? `${b.id} (${b.rarity})` : b.id;
+        return { id: b.id, rarity: b.rarity?.toLowerCase() ?? "unknown" };
       })
-      .filter((x): x is string => x != null) ?? [];
+      .filter((x): x is { id: string; rarity: string } => x != null) ?? [];
+  const badges = runBadges.map((b) =>
+    b.rarity && b.rarity !== "unknown"
+      ? `${b.id} (${b.rarity})`
+      : b.id,
+  );
 
   const map = raw.map_point_history;
   const faced = extractFacedEncounters(map);
@@ -113,6 +140,19 @@ export function parseRunFromText(
   const elitesFaced = [...new Set(faced.elites.map((e) => e.id))];
   const bossesFaced = [...new Set(faced.bosses.map((e) => e.id))];
 
+  const myPlayerId = player?.id;
+  const otherPlayerIds = [
+    ...new Set(
+      (raw.players ?? [])
+        .map((p) => p.id)
+        .filter(
+          (id): id is string | number =>
+            id != null && !idsEqual(id, myPlayerId) && isLikelySteamId(id),
+        )
+        .map((id) => normalizePlayerId(id)),
+    ),
+  ];
+
   return {
     id,
     startTime: raw.start_time ?? startFromName,
@@ -127,6 +167,7 @@ export function parseRunFromText(
     killedByEvent: raw.killed_by_event ?? "NONE.NONE",
     acts: raw.acts ?? [],
     playerCount: raw.players?.length ?? 0,
+    otherPlayerIds,
     seed: raw.seed ?? null,
     floorsVisited: countFloors(raw.map_point_history),
     deckSize: player?.deck?.length ?? 0,
@@ -140,6 +181,7 @@ export function parseRunFromText(
     actsReached: map?.length ?? raw.acts?.length ?? 0,
     deathActIndex: killAct,
     badges,
+    runBadges,
     modifiers: raw.modifiers ?? [],
     isCustomGame: Boolean(raw.is_custom_game),
     dreadStreak: raw.dread_streak ?? null,

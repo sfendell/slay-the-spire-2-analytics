@@ -1,3 +1,5 @@
+import { migrateRunBadges } from "../shared/badges";
+import { sanitizeProfilePlayerIds } from "../shared/partnerAscension";
 import type { FacedEncounter, RunSummary, RunsPayload } from "./types";
 
 function migrateEncounters(
@@ -32,41 +34,40 @@ export function normalizeRun(run: RunSummary): RunSummary {
       run.actsReached ?? Math.max(run.acts?.length ?? 0, 0),
     deathActIndex: run.deathActIndex ?? null,
     badges: run.badges ?? [],
+    runBadges: migrateRunBadges(run.badges, run.runBadges),
     modifiers: run.modifiers ?? [],
     acts: run.acts ?? [],
     isCustomGame: run.isCustomGame ?? false,
     dreadStreak: run.dreadStreak ?? null,
     platformType: run.platformType ?? null,
+    playerCount: run.playerCount ?? (run.otherPlayerIds?.length ? 2 : 1),
+    otherPlayerIds: run.otherPlayerIds ?? [],
   };
 }
 
 /** Bump when stored run shape changes so stale caches are not silently empty. */
-const RUNS_KEY = "sts2-analytics-runs-v4";
-const STEAM_KEY = "sts2-analytics-steam-id";
-
-export function loadSteamId(): number | undefined {
-  const raw = localStorage.getItem(STEAM_KEY);
-  if (!raw) return undefined;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : undefined;
-}
-
-export function saveSteamId(id: number | undefined): void {
-  if (id == null) localStorage.removeItem(STEAM_KEY);
-  else localStorage.setItem(STEAM_KEY, String(id));
-}
+const RUNS_KEY = "sts2-analytics-runs-v5";
 
 export function loadStoredPayload(): RunsPayload | null {
   try {
     const raw = localStorage.getItem(RUNS_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as RunSummary[];
-    if (!Array.isArray(parsed)) return null;
-    const runs = parsed.map(normalizeRun);
+    const parsed = JSON.parse(raw) as {
+      runs: RunSummary[];
+      profilePlayerIds?: string[];
+    };
+    if (!parsed || !Array.isArray(parsed.runs)) return null;
+    const runs = parsed.runs.map(normalizeRun);
+    const profilePlayerIds = sanitizeProfilePlayerIds(
+      parsed.profilePlayerIds ?? [],
+    );
     return {
       loadedAt: new Date().toISOString(),
       source: "Saved in this browser",
-      steamId: loadSteamId() ?? null,
+      profilePlayerIds,
+      steamId:
+        profilePlayerIds.find((id) => id.length >= 16 && /^\d+$/.test(id)) ??
+        null,
       runs,
     };
   } catch {
@@ -74,8 +75,14 @@ export function loadStoredPayload(): RunsPayload | null {
   }
 }
 
-export function saveRunsToStorage(runs: RunSummary[]): void {
-  localStorage.setItem(RUNS_KEY, JSON.stringify(runs));
+export function saveRunsToStorage(
+  runs: RunSummary[],
+  profilePlayerIds: string[],
+): void {
+  localStorage.setItem(
+    RUNS_KEY,
+    JSON.stringify({ runs, profilePlayerIds }),
+  );
 }
 
 export function clearStoredRuns(): void {

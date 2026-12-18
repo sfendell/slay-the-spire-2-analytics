@@ -2,10 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import {
+  inferProfilePlayerIds,
+  steamIdFromHistoryPath,
+} from "../shared/inferProfilePlayer";
+import {
   isRunHistoryFilename,
   parseRunFromText,
   sortRuns,
 } from "../shared/parseRun";
+import { isLikelySteamId, quoteSteamIdsInRunJson } from "../shared/steamIdString";
 import type { RunSummary } from "../src/types";
 
 export type { RunSummary };
@@ -13,7 +18,8 @@ export type { RunSummary };
 export type IngestResult = {
   loadedAt: string;
   source: string;
-  steamId: number | null;
+  profilePlayerIds: string[];
+  steamId: string | null;
   runs: RunSummary[];
 };
 
@@ -26,23 +32,46 @@ export function defaultHistoryPath(): string {
 
 export function ingestRuns(
   historyPath: string,
-  steamId?: number,
+  steamId?: string | number,
 ): IngestResult {
   const files = fs.existsSync(historyPath)
     ? fs.readdirSync(historyPath).filter((f) => isRunHistoryFilename(f))
     : [];
 
-  const runs: RunSummary[] = [];
+  const snapshots: { players?: { id?: string | number }[] }[] = [];
+  const texts: { f: string; text: string }[] = [];
   for (const f of files) {
     const text = fs.readFileSync(path.join(historyPath, f), "utf8");
-    const summary = parseRunFromText(text, f, steamId);
+    texts.push({ f, text });
+    try {
+      snapshots.push(
+        JSON.parse(quoteSteamIdsInRunJson(text)) as {
+          players?: { id?: string | number }[];
+        },
+      );
+    } catch {
+      /* skip */
+    }
+  }
+
+  const pathSteam = steamIdFromHistoryPath(historyPath);
+  const hints = [
+    ...(steamId != null ? [String(steamId)] : []),
+    ...(pathSteam != null ? [pathSteam] : []),
+  ];
+  const profilePlayerIds = inferProfilePlayerIds(snapshots, hints);
+
+  const runs: RunSummary[] = [];
+  for (const { f, text } of texts) {
+    const summary = parseRunFromText(text, f, { profilePlayerIds });
     if (summary) runs.push(summary);
   }
 
   return {
     loadedAt: new Date().toISOString(),
     source: historyPath,
-    steamId: steamId ?? null,
+    profilePlayerIds,
+    steamId: profilePlayerIds.find(isLikelySteamId) ?? null,
     runs: sortRuns(runs),
   };
 }
@@ -67,13 +96,14 @@ function historyFingerprint(historyPath: string): string {
 
 export function ingestRunsCached(
   historyPath: string,
-  steamId?: number,
+  steamId?: string | number,
 ): IngestResult {
   if (!fs.existsSync(historyPath)) {
     return {
       loadedAt: new Date().toISOString(),
       source: historyPath,
-      steamId: steamId ?? null,
+      profilePlayerIds: steamId != null ? [String(steamId)] : [],
+      steamId: steamId != null ? String(steamId) : null,
       runs: [],
     };
   }

@@ -8,16 +8,12 @@ import {
 } from "react";
 
 type UploadPanelProps = {
-  steamIdInput: string;
-  onSteamIdChange: (value: string) => void;
   onFiles: (files: FileList | File[]) => Promise<void>;
   busy: boolean;
   message: string | null;
 };
 
 export function UploadPanel({
-  steamIdInput,
-  onSteamIdChange,
   onFiles,
   busy,
   message,
@@ -130,17 +126,6 @@ export function UploadPanel({
                 <code>*.run.backup</code> and <code>*.corrupt</code> files.
               </p>
             </div>
-
-            <label className="field">
-              <span>Your Steam ID (optional, multiplayer)</span>
-              <input
-                type="text"
-                inputMode="numeric"
-                placeholder="76561198…"
-                value={steamIdInput}
-                onChange={(e) => onSteamIdChange(e.target.value)}
-              />
-            </label>
 
             <div
               className={`dropzone ${dragOver ? "drag-over" : ""}`}

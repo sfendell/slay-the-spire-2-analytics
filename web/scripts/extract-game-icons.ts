@@ -127,11 +127,15 @@ async function main(): Promise<void> {
 
   const relicDir = join(__dirname, "../public/assets/relics");
   const bossDir = join(__dirname, "../public/assets/bosses");
+  const cardDir = join(__dirname, "../public/assets/cards");
+  const badgeDir = join(__dirname, "../public/assets/badges");
   const tmpDir = join(__dirname, "../.icon-extract-tmp");
   rmSync(tmpDir, { recursive: true, force: true });
   mkdirSync(tmpDir, { recursive: true });
   mkdirSync(relicDir, { recursive: true });
   mkdirSync(bossDir, { recursive: true });
+  mkdirSync(cardDir, { recursive: true });
+  mkdirSync(badgeDir, { recursive: true });
   rmSync(bossDir, { recursive: true, force: true });
   mkdirSync(bossDir, { recursive: true });
 
@@ -153,6 +157,55 @@ async function main(): Promise<void> {
     const out = join(relicDir, `${slug}.png`);
     if (await ctexToPng(pck, ctexPath, out, tmpDir)) relicOk += 1;
     else relicFail += 1;
+  }
+
+  let cardOk = 0;
+  let cardFail = 0;
+
+  for (const entry of pck.getEntries()) {
+    const path = entry.getPath();
+    const m = path.match(
+      /^images\/packed\/card_portraits\/([a-z0-9_]+)\/([a-z0-9_]+)\.png\.import$/,
+    );
+    if (!m) continue;
+    const folder = m[1]!;
+    const slug = m[2]!;
+    const importText = (await entry.getContent()).toString("utf8");
+    const ctexPath = parseImportCtexPath(importText);
+    if (!ctexPath) {
+      cardFail += 1;
+      continue;
+    }
+    const outDir = join(cardDir, folder);
+    mkdirSync(outDir, { recursive: true });
+    const out = join(outDir, `${slug}.png`);
+    if (await ctexToPng(pck, ctexPath, out, tmpDir)) cardOk += 1;
+    else cardFail += 1;
+  }
+
+  const skipBadgeSlugs = new Set(["bronze", "silver", "gold", "tablet"]);
+  let badgeOk = 0;
+  let badgeFail = 0;
+
+  for (const entry of pck.getEntries()) {
+    const path = entry.getPath();
+    const m = path.match(
+      /^images\/ui\/game_over_screen\/badge_([a-z0-9_]+)\.png\.import$/,
+    );
+    if (m) {
+      const slug = m[1]!;
+      if (skipBadgeSlugs.has(slug)) continue;
+      const importText = (await entry.getContent()).toString("utf8");
+      const ctexPath = parseImportCtexPath(importText);
+      if (!ctexPath) {
+        badgeFail += 1;
+        continue;
+      }
+      const out = join(badgeDir, `${slug}.png`);
+      if (await ctexToPng(pck, ctexPath, out, tmpDir)) badgeOk += 1;
+      else badgeFail += 1;
+      continue;
+    }
   }
 
   let bossOk = 0;
@@ -199,6 +252,12 @@ async function main(): Promise<void> {
   rmSync(tmpDir, { recursive: true, force: true });
 
   console.log(`Relics: ${relicOk} ok, ${relicFail} failed → public/assets/relics/`);
+  console.log(
+    `Card portraits → public/assets/cards/ (${cardOk} ok, ${cardFail} failed)`,
+  );
+  console.log(
+    `Co-op badges → public/assets/badges/ (${badgeOk} ok, ${badgeFail} failed)`,
+  );
   console.log(
     `Boss top-bar icons → public/assets/bosses/ (${bossOk} ok, ${bossFail} failed, run_history composite)`,
   );

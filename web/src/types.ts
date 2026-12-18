@@ -1,5 +1,7 @@
 export type FacedEncounter = { id: string; actIndex: number };
 
+export type RunBadge = { id: string; rarity: string };
+
 export type RunSummary = {
   id: string;
   startTime: number | null;
@@ -14,6 +16,8 @@ export type RunSummary = {
   killedByEvent: string;
   acts: string[];
   playerCount: number;
+  /** Other human players in the same run (Steam ids), excluding your profile. */
+  otherPlayerIds: string[];
   seed: string | null;
   floorsVisited: number;
   deckSize: number;
@@ -31,6 +35,7 @@ export type RunSummary = {
   /** Act index where killed_by_encounter occurred, if known. */
   deathActIndex: number | null;
   badges: string[];
+  runBadges: RunBadge[];
   modifiers: string[];
   isCustomGame: boolean;
   dreadStreak: number | null;
@@ -40,7 +45,10 @@ export type RunSummary = {
 export type RunsPayload = {
   loadedAt: string;
   source: string;
-  steamId: number | null;
+  /** Player ids used when attributing deck/relics (solo id 1 + your Steam id). */
+  profilePlayerIds: string[];
+  /** @deprecated first Steam profile id, if any */
+  steamId: string | null;
   runs: RunSummary[];
 };
 

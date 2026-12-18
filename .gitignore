@@ -17,4 +17,4 @@ web/.icon-extract-tmp/
 scripts/bcdec/ctex2png
 *.save
 *.run
-*.tsbuildinfo
+*.tsbuildinfoweb/public/assets/cards/
